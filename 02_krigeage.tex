@@ -1,0 +1,1744 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+  ignorenonframetext,
+  aspectratio=32,
+  t]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+\usepackage{caption}
+% Make caption package work with longtable
+\makeatletter
+\def\fnum@table{\tablename~\thetable}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+% mpe-beamer-theme.tex — thème Beamer reprenant mpe_pres_revealjs.css
+% À inclure via  include-in-header: mpe-beamer-theme.tex
+
+%% ---------- Couleurs (classes du CSS) ----------
+\definecolor{jaune}{HTML}{F1D763}
+\definecolor{jauneb}{HTML}{FDC455}
+\definecolor{orange}{HTML}{F7A913}
+\definecolor{rouge}{HTML}{C94326}
+\definecolor{vert}{HTML}{1F908E}
+\definecolor{bleu}{HTML}{33658A}
+\definecolor{bleuf}{HTML}{0C324E}
+\definecolor{clair}{HTML}{99B6B2}
+\definecolor{alea}{HTML}{398D55}
+\definecolor{fixe}{HTML}{33658A}
+\definecolor{lien}{HTML}{B40F20}
+\definecolor{care}{HTML}{B40F20}
+\definecolor{highlight}{HTML}{B40F20}
+\definecolor{calloutbg}{HTML}{F0F2F0}
+\definecolor{tabgris}{HTML}{E4E8E4}
+
+%% ---------- Polices : Latin Modern (fournie avec toute distribution TeX) ----------
+% Texte en Latin Modern Sans, maths en Latin Modern classique.
+% Polices chargées par nom de fichier : fonctionne aussi avec TinyTeX /
+% dans un conteneur Docker, sans dépendre de fontconfig.
+% Alternative sobre type Helvetica : décommenter le bloc TeX Gyre Heros.
+\usepackage{iftex}
+\ifPDFTeX\else
+  \usepackage{fontspec}
+  \setsansfont{lmsans10-regular.otf}[
+    BoldFont       = lmsans10-bold.otf,
+    ItalicFont     = lmsans10-oblique.otf,
+    BoldItalicFont = lmsans10-boldoblique.otf]
+  % \setsansfont{texgyreheros-regular.otf}[Scale=0.92,
+  %   BoldFont = texgyreheros-bold.otf, ItalicFont = texgyreheros-italic.otf,
+  %   BoldItalicFont = texgyreheros-bolditalic.otf]
+  \setmonofont{lmmono10-regular.otf}[
+    BoldFont = lmmonolt10-bold.otf, ItalicFont = lmmono10-italic.otf]
+\fi
+\usefonttheme[onlymath]{serif}
+
+%% ---------- Couleurs Beamer ----------
+\setbeamercolor{normal text}{fg=black!85}
+\setbeamercolor{structure}{fg=bleu}
+\setbeamercolor{frametitle}{fg=rouge,bg=}              % h2 du CSS
+\setbeamercolor{title}{fg=bleu}
+\setbeamercolor{subtitle}{fg=vert}
+\setbeamercolor{author}{fg=bleuf}
+\setbeamercolor{institute}{fg=vert}
+\setbeamercolor{date}{fg=gray}
+\setbeamercolor{section title}{fg=bleu}                % h1 du CSS
+\setbeamercolor{block title}{fg=bleuf,bg=}             % h3 du CSS
+\setbeamercolor{block body}{bg=}
+\setbeamercolor{item}{fg=rouge}
+\setbeamercolor{alerted text}{fg=lien}
+\setbeamercolor{caption name}{fg=bleu}
+\setbeamercolor{page number in head/foot}{fg=gray}
+
+\setbeamerfont{frametitle}{size=\large}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{caption}{size=\scriptsize,shape=\itshape}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{caption}[default]
+\setbeamertemplate{footline}{%
+  \hfill\usebeamercolor[fg]{page number in head/foot}%
+  \scriptsize\insertframenumber\,/\,\inserttotalframenumber\hspace*{1.2em}%
+  \vspace*{1.2ex}}
+
+% Page de section (équivalent des slides "# Titre" en revealjs)
+\setbeamertemplate{section page}{%
+  \vspace*{\fill}
+  \begin{center}
+    {\usebeamercolor[fg]{section title}\usebeamerfont{title}\insertsectionhead\par}
+    \vspace{1ex}{\color{orange}\rule{0.4\linewidth}{1.5pt}}
+  \end{center}
+  \vspace*{\fill}}
+
+\AtBeginDocument{\hypersetup{colorlinks=true,urlcolor=lien,linkcolor=.}}
+
+%% ---------- Callouts (callout-note & co) ----------
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\tcbset{mpecalloutstyle/.style={enhanced, frame hidden, colback=calloutbg,
+    arc=0pt, outer arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+    before skip=4pt, after skip=6pt}}
+\newenvironment{mpecallout}[2][rouge]{%
+  \tcolorbox[mpecalloutstyle, borderline west={4pt}{0pt}{#1}]%
+  \if\relax\detokenize{#2}\relax\else
+    {\color{#1}\usebeamerfont{block title}#2\par}\smallskip
+  \fi}{\endtcolorbox}
+
+%% ---------- Barre d'onglets (panel-tabset) ----------
+\newcommand{\qtab}[1]{{\setlength{\fboxsep}{2.5pt}%
+  \colorbox{tabgris}{\strut\scriptsize\color{bleuf}#1}}}
+\newcommand{\qtabactive}[1]{{\setlength{\fboxsep}{2.5pt}%
+  \colorbox{rouge}{\strut\scriptsize\color{white}\bfseries #1}}}
+\newcommand{\qtabsep}{\hspace{2pt}\allowbreak}
+\newenvironment{qtabbar}{\par\vspace*{-0.8ex}\noindent\raggedright}%
+  {\par\vspace{-0.9ex}\noindent{\color{rouge}\rule{\linewidth}{0.6pt}}\par\medskip}
+
+%% ---------- Macros mathématiques (bloc ::: hidden de la version revealjs) ----------
+\providecommand\R{{\mathbb{R}}}
+\providecommand\Xbf{{\boldsymbol{X}}}
+\providecommand\norm[1]{\lVert#1\rVert}
+\providecommand\xcol[1]{\boldsymbol{x}^{#1}}
+\providecommand\xrow[1]{\boldsymbol{x}_{#1}}
+\providecommand\xbf{\boldsymbol{x}}
+\providecommand\ybf{\boldsymbol{y}}
+% Macros du cours de statistique spatiale
+\providecommand\E{{\mathbb{E}}}
+\renewcommand\P{{\mathbb{P}}}   % \P existe déjà en LaTeX (pied-de-mouche)
+\providecommand\Cov{{\mathbb{C}\text{ov}}}
+\providecommand\Var{{\mathbb{V}\text{ar}}}
+\providecommand\Zchap{\widehat{Z}}
+\providecommand\un{\mathbf{1}}
+% \class{couleur}{...} (extension HTML de MathJax) -> texte coloré en LaTeX
+\providecommand\class[2]{\textcolor{#1}{#2}}
+% Macro de bordure de flextable : définie ici car sa définition (avec #1)
+% dans une frame beamer fait planter LaTeX ; le filtre la retire des tableaux.
+\providecommand{\ascline}[3]{\noalign{\global\arrayrulewidth #1}\arrayrulecolor[HTML]{#2}\cline{#3}}
+
+%% ---------- Taille maximale des figures ----------
+% Les figures sont réduites pour tenir dans \mpefigmaxh de la hauteur de texte
+% (et dans la largeur de la colonne). Modifier la fraction si besoin, ou
+% localement dans une slide :  `\renewcommand{\mpefigmaxh}{0.4}`{=latex}
+\newcommand{\mpefigmaxh}{0.6}
+\makeatletter
+\AtBeginDocument{%
+  \@ifundefined{pandocbounded}{}{%
+    \renewcommand*\pandocbounded[1]{%
+      \sbox\pandoc@box{#1}%
+      \Gscale@div\@tempa{\mpefigmaxh\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+      \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+      \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
+      \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+      \else\usebox{\pandoc@box}\fi}}%
+  \@ifundefined{maxheight}{}{%
+    \def\maxheight{\ifdim\Gin@nat@height>\mpefigmaxh\textheight
+      \mpefigmaxh\textheight\else\Gin@nat@height\fi}}%
+}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Prédiction spatiale : le krigeage},
+  pdfauthor={Marie-Pierre Etienne},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{\texorpdfstring{Prédiction spatiale : le
+krigeage}{Prédiction spatiale : le krigeage}}
+\author{Marie-Pierre Etienne}
+\date{2026-12-21}
+\institute{https://marieetienne.github.io/statspat}
+
+\begin{document}
+\frame{\titlepage}
+
+
+\section{Introduction}\label{introduction}
+
+\begin{frame}{Sources}
+\protect\phantomsection\label{sources}
+Ce cours est construit principalement à partir de celui de Liliane Bel
+et des livres de {Gaetan et al.} (2010) et Cressie (2015).
+\end{frame}
+
+\begin{frame}{Champs aléatoires et processus}
+\protect\phantomsection\label{champs-aluxe9atoires-et-processus}
+\begin{columns}[T]
+\begin{column}{0.52\linewidth}
+Un \textcolor{rouge}{processus stochastique} est une famille de
+variables aléatoires indexée par un ensemble \(D\) :
+\[\{Z(s), \; s \in D\}\]
+
+\begin{itemize}
+\tightlist
+\item
+  \(D \subset {\mathbb{R}}\) (le temps) : on parle de
+  \textbf{processus},
+\item
+  \(D \subset {\mathbb{R}}^d\), \(d \geq 2\) (l'espace) : on parle de
+  \textbf{champ aléatoire}.
+\end{itemize}
+
+Une \textcolor{rouge}{réalisation} est
+
+une fonction \(s \mapsto z(s)\) sur tout \(D\) : une carte.
+
+La loi du champ est caractérisée par ses lois fini-dimensionnelles :
+celles de \((Z(s_1), \ldots, Z(s_n))\) pour tous \(n\) et tous
+\(s_1, \ldots, s_n\).
+
+\textcolor{rouge}{Champ gaussien} : toutes ces lois sont gaussiennes,
+donc la loi est entièrement déterminée par la moyenne \(\mu(s)\) et la
+covariance \(c(s, s')\).
+\end{column}
+
+\begin{column}{0.44\linewidth}
+\pandocbounded{\includegraphics[keepaspectratio]{02_krigeage_files/figure-beamer/realisations_champ-1.pdf}}
+\end{column}
+\end{columns}
+
+En statistique spatiale, on n'observe en général
+qu'\textcolor{rouge}{une seule réalisation}, et seulement en quelques
+sites (points noirs).
+\end{frame}
+
+\begin{frame}{Une question classique en statistique spatiale}
+\protect\phantomsection\label{une-question-classique-en-statistique-spatiale}
+On observe \(z(s_1), \ldots, z(s_n)\) aux sites \(s_1, \ldots, s_n\)
+d'un domaine \(D\) et on veut :
+
+\begin{itemize}
+\tightlist
+\item
+  \textcolor{rouge}{prédire} \(Z(s_0)\) en un site \(s_0\) non observé,
+\item
+  construire une \textcolor{rouge}{carte} de prédiction sur tout \(D\),
+\item
+  \textcolor{rouge}{quantifier l'incertitude} associée à cette carte.
+\end{itemize}
+
+\begin{block}{Exemples}
+\protect\phantomsection\label{exemples}
+\begin{itemize}
+\tightlist
+\item
+  \textbf{La température en France}
+\end{itemize}
+
+\pandocbounded{\includegraphics[keepaspectratio]{02_krigeage_files/figure-beamer/unnamed-chunk-1-1.pdf}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Pluies en Suisse} : \(n = 100\) stations, on veut une carte de
+  la pluie sur tout le territoire (voir le
+  \href{https://marieetienne.github.io/statspat/01_pluies.html\#/title-slide}{TD}).
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Pourquoi ne pas simplement interpoler ?}
+\protect\phantomsection\label{pourquoi-ne-pas-simplement-interpoler}
+Interpolateur par inverse de la distance :
+\[\widehat{Z}(s_0) = \sum_{i=1}^n \lambda_i Z(s_i), \qquad \lambda_i \propto \frac{1}{\|s_0 - s_i\|^p}\]
+
+\begin{block}{Limites}
+\protect\phantomsection\label{limites}
+\begin{itemize}
+\tightlist
+\item
+  Aucune mesure d'incertitude.
+\item
+  Le poids d'un site ne dépend pas de la position des
+  \textcolor{rouge}{autres} sites (deux sites collés comptent double).
+\item
+  Les poids ne s'adaptent pas à la structure de dépendance des données
+  (portée, régularité).
+\end{itemize}
+
+Le \textcolor{rouge}{krigeage} est une méthode d'interpolation qui
+choisit les poids à partir d'un \textbf{modèle de la dépendance
+spatiale}.
+\end{block}
+\end{frame}
+
+\section{Cadre : champ aléatoire du second
+ordre}\label{cadre-champ-aluxe9atoire-du-second-ordre}
+
+\begin{frame}{Champ aléatoire du second ordre}
+\protect\phantomsection\label{champ-aluxe9atoire-du-second-ordre}
+\begin{block}{Définition}
+\protect\phantomsection\label{duxe9finition}
+Un champ aléatoire \(\{Z(s), \; s \in D\}\),
+\(D \subset {\mathbb{R}}^d\), est dit \textcolor{rouge}{du second ordre}
+si \[\forall s \in D, \quad {\mathbb{E}}\left(Z(s)^2\right) < \infty.\]
+
+On peut alors définir :
+
+\begin{itemize}
+\tightlist
+\item
+  sa \textcolor{rouge}{fonction moyenne} :
+  \(\mu(s) = {\mathbb{E}}(Z(s))\),
+\item
+  sa \textcolor{rouge}{fonction de covariance} :
+  \(c(s, s') = {\mathbb{C}\text{ov}}(Z(s), Z(s'))\), (finie par
+  Cauchy-Schwarz.)
+\end{itemize}
+\end{block}
+
+\begin{block}{Propriétés de \(c\)}
+\protect\phantomsection\label{propriuxe9tuxe9s-de-c}
+\begin{itemize}
+\tightlist
+\item
+  \(c(s, s) = {\mathbb{V}\text{ar}}(Z(s)) \geq 0\) et
+  \(c(s, s') = c(s', s)\),
+\item
+  \(|c(s, s')| \leq \sqrt{c(s, s)\, c(s', s')}\),
+\item
+  \(c\) est semi-définie positive :
+  \(\sum_{i,j} a_i a_j \, c(s_i, s_j) = {\mathbb{V}\text{ar}}\left(\sum_i a_i Z(s_i)\right) \geq 0\).
+\end{itemize}
+
+\begin{mpecallout}[rouge]{}
+
+Le second ordre ne suppose rien sur la loi. Un champ gaussien est du
+second ordre, et sa loi est entièrement déterminée par \(\mu\) et \(c\).
+
+\end{mpecallout}
+\end{block}
+\end{frame}
+
+\begin{frame}{Ce dont on a besoin pour prédire}
+\protect\phantomsection\label{ce-dont-on-a-besoin-pour-pruxe9dire}
+On modélise \(Z\) comme un champ aléatoire du second ordre :
+
+\begin{itemize}
+\tightlist
+\item
+  moyenne \(\mu(s) = {\mathbb{E}}(Z(s))\),
+\item
+  covariance \(c(s, s') = {\mathbb{C}\text{ov}}(Z(s), Z(s'))\).
+\end{itemize}
+
+\begin{block}{Notations}
+\protect\phantomsection\label{notations}
+\begin{itemize}
+\tightlist
+\item
+  \(\mathbf{Z} = (Z(s_1), \ldots, Z(s_n))^T\),
+  \(\widehat{Z}_0 = \widehat{Z}(s_0)\)
+\item
+  \(\boldsymbol{\Sigma}\) : matrice \(n\times n\),
+  \(\Sigma_{ij} = c(s_i, s_j)\)
+\item
+  \(\boldsymbol{c_0}\) : vecteur de taille \(n\),
+  \(c_{0,i} = c(s_0, s_i)\)
+\item
+  \(\sigma_0^2 = {\mathbb{V}\text{ar}}(Z(s_0))\)
+\end{itemize}
+
+\textcolor{rouge}{Dans cette première partie du cours} : on suppose la
+moyenne et la covariance \textbf{connues}. La question de leur
+estimation est repoussée à la fin.
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Covariance utilisée dans les illustrations}
+\protect\phantomsection\label{covariance-utilisuxe9e-dans-les-illustrations}
+La covariance exponentielle est une forme de covariance classique dans
+les applications.
+
+Elle décroît avec la distance entre les sites :
+\[c(s, s') = \sigma^2 \exp\left(-\|s - s'\|/\rho\right) \; + \; \tau^2 \mathbb{1}_{s = s'}\]
+
+\begin{itemize}
+\tightlist
+\item
+  \(\sigma^2\) : variance du signal,
+\item
+  \(\rho\) : vitesse de décroissance de la corrélation avec la distance
+  (« portée »),
+\item
+  \(\tau^2\) : bruit de mesure (« pépite »).
+\end{itemize}
+
+On note \(C(h) = \sigma^2 e^{-h/\rho}\) (+ \(\tau^2\) si \(h = 0\)), de
+sorte que \(c(s, s') = C(\|s - s'\|)\) : la covariance ne dépend que de
+la distance. Ce choix n'est pas anodin, on y reviendra.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{cov\_exp }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(h, }\AttributeTok{sigma2 =} \DecValTok{1}\NormalTok{, }\AttributeTok{rho =} \DecValTok{1}\NormalTok{) sigma2 }\SpecialCharTok{*} \FunctionTok{exp}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{h }\SpecialCharTok{/}\NormalTok{ rho)}
+\NormalTok{cov\_gauss }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(h, }\AttributeTok{sigma2 =} \DecValTok{1}\NormalTok{, }\AttributeTok{rho =} \DecValTok{1}\NormalTok{) sigma2 }\SpecialCharTok{*} \FunctionTok{exp}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{(h }\SpecialCharTok{/}\NormalTok{ rho)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\section{Krigeage simple : le cas
+gaussien}\label{krigeage-simple-le-cas-gaussien}
+
+\begin{frame}{Hypothèses}
+\protect\phantomsection\label{hypothuxe8ses}
+\begin{itemize}
+\tightlist
+\item
+  \(\mu\) \textbf{connue} et \(C\) \textbf{connue},
+\item
+  \(Z\) est un \textcolor{rouge}{champ gaussien} : tout vecteur
+  \((Z(s_0), Z(s_1), \ldots, Z(s_n))\) est gaussien.
+\end{itemize}
+
+\[\begin{pmatrix} Z(s_0) \\ \mathbf{Z} \end{pmatrix} \sim
+\mathcal{N}\left( \begin{pmatrix} \mu_0 \\ \boldsymbol{\mu} \end{pmatrix},
+\begin{pmatrix} \sigma_0^2 & \boldsymbol{c_0}^T \\
+\boldsymbol{c_0} & \boldsymbol{\Sigma} \end{pmatrix} \right)\]
+
+\begin{block}{Question}
+\protect\phantomsection\label{question}
+Quelle est la loi de \(Z(s_0)\) sachant \(\mathbf{Z} = \mathbf{z}\) ?
+\end{block}
+\end{frame}
+
+\begin{frame}{Conditionnement gaussien}
+\protect\phantomsection\label{conditionnement-gaussien}
+\[Z(s_0) \mid \mathbf{Z} = \mathbf{z} \sim \mathcal{N}\left(
+\mu_0 + \boldsymbol{c_0}^T \boldsymbol{\Sigma}^{-1} (\mathbf{z} - \boldsymbol{\mu}),
+\; \sigma_0^2 - \boldsymbol{c_0}^T \boldsymbol{\Sigma}^{-1} \boldsymbol{c_0}
+\right)\]
+
+\textcolor{rouge}{Prédicteur de krigeage simple}
+\[\widehat{Z}_{KS}(s_0) = {\mathbb{E}}(Z(s_0) \mid \mathbf{Z}) = \mu + \boldsymbol{c_0}^T \boldsymbol{\Sigma}^{-1} (\mathbf{Z} - \mu \mathbf{1})\]
+
+\textcolor{rouge}{Variance de krigeage}
+\[\sigma^2_{KS}(s_0) = {\mathbb{V}\text{ar}}(Z(s_0) \mid \mathbf{Z}) = \sigma_0^2 - \boldsymbol{c_0}^T \boldsymbol{\Sigma}^{-1} \boldsymbol{c_0}\]
+
+\begin{block}{Interprétation}
+\protect\phantomsection\label{interpruxe9tation}
+\[\widehat{Z}_{KS}(s_0) = \mu + \sum_{i=1}^n \lambda_i (Z(s_i) - \mu(s_i)), \qquad \boldsymbol{\lambda} = \boldsymbol{\Sigma}^{-1} \boldsymbol{c_0}\]
+
+\begin{itemize}
+\tightlist
+\item
+  On part de la moyenne \(\mu\) et on la \textbf{corrige} en fonction
+  des écarts observés à la moyenne.
+\item
+  Les poids \(\lambda_i\) dépendent de la covariance entre \(s_0\) et
+  les sites (\(\boldsymbol{c_0}\)) \textbf{et} de la redondance entre
+  les sites (\(\boldsymbol{\Sigma}^{-1}\)).
+\item
+  Les données font \textbf{baisser} la variance :
+  \(\sigma^2_{KS}(s_0) \le \sigma_0^2\).
+\end{itemize}
+
+\textcolor{rouge}{Bonus du cadre gaussien} : on a la loi prédictive
+complète, donc des intervalles de prédiction
+\(\widehat{Z}_{KS}(s_0) \pm 1.96\, \sigma_{KS}(s_0)\), et toute quantité
+\(P(Z(s_0) > \zeta \mid \mathbf{Z})\).
+\end{block}
+\end{frame}
+
+\begin{frame}{Exercice 1 : une observation}
+\protect\phantomsection\label{exercice-1-une-observation}
+On observe un seul site \(s_1\). On suppose que la covariance entre 2
+sites ne dépend que de leur distance. On note \(c(s,s')=\tilde{c}(h)\),
+avec \(h=\|s - s'\|\)
+
+\begin{enumerate}
+\tightlist
+\item
+  Que représente \(c(0)\) dans ce cas ?
+\end{enumerate}
+
+On note \(r = c(\|s_0 - s_1\|) / c(0)\)
+
+\begin{enumerate}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Que représente \(r\) ?
+\item
+  Donner \(\widehat{Z}_{KS}(s_0)\) et \(\sigma^2_{KS}(s_0)\).
+\item
+  Que se passe-t-il quand \(s_0 \to s_1\) ? Quand
+  \(\|s_0 - s_1\| \to \infty\) ?
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Exercice 2: deux observations}
+\protect\phantomsection\label{exercice-2-deux-observations}
+On se place en 1D : \(s_0 = 0\), \(s_1 = 1\), \(s_2 = 2\),
+\(\mu(s) = 0\).
+
+Calculer les poids \(\lambda_1, \lambda_2\) pour
+
+\begin{enumerate}
+\item
+  une covariance exponentielle :
+  \[c(s, s') = \sigma^2 \exp\left(-\|s - s'\|/\rho\right)  \]
+\item
+  une covariance gaussienne.:
+  \[c(s, s') = \sigma^2 \exp\left(-\|s - s'\|^2/\rho^2\right)  \]
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{poids\_ks }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(s0, s, covf, ...) \{}
+\NormalTok{  Sigma }\OtherTok{\textless{}{-}} \FunctionTok{covf}\NormalTok{(}\FunctionTok{as.matrix}\NormalTok{(}\FunctionTok{dist}\NormalTok{(s)), ...)}
+\NormalTok{  c0 }\OtherTok{\textless{}{-}} \FunctionTok{covf}\NormalTok{(}\FunctionTok{abs}\NormalTok{(s }\SpecialCharTok{{-}}\NormalTok{ s0), ...)}
+  \FunctionTok{solve}\NormalTok{(Sigma, c0)}
+\NormalTok{\}}
+\FunctionTok{round}\NormalTok{(}\FunctionTok{poids\_ks}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{), cov\_exp, }\AttributeTok{rho =} \DecValTok{1}\NormalTok{), }\DecValTok{3}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+    1     2 
+0.368 0.000 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{round}\NormalTok{(}\FunctionTok{poids\_ks}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{), cov\_gauss, }\AttributeTok{rho =} \DecValTok{1}\NormalTok{), }\DecValTok{3}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+     1      2 
+ 0.418 -0.135 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}{Effet d'écran et poids négatifs}
+\protect\phantomsection\label{effet-duxe9cran-et-poids-nuxe9gatifs}
+\begin{itemize}
+\tightlist
+\item
+  \textcolor{rouge}{Effet d'écran} : le site \(s_1\) « masque » \(s_2\).
+  En 1D avec une covariance exponentielle, \(\lambda_2 = 0\) exactement
+  (propriété de Markov du processus d'Ornstein-Uhlenbeck).
+\item
+  \textcolor{rouge}{Poids négatifs} : avec une covariance très régulière
+  (gaussienne), le poids de \(s_2\) est négatif. Le krigeage
+  \textbf{extrapole} la tendance locale.
+\end{itemize}
+
+\begin{mpecallout}[rouge]{}
+
+Contrairement à l'inverse de la distance, on n'a pas forcément
+\(0 \le \lambda_i \le 1\) : le prédicteur peut sortir de l'intervalle
+des valeurs observées.
+
+\end{mpecallout}
+\end{frame}
+
+\section{Krigeage simple sans hypothèse
+gaussienne}\label{krigeage-simple-sans-hypothuxe8se-gaussienne}
+
+\begin{frame}{Le meilleur prédicteur linéaire (BLUP)}
+\protect\phantomsection\label{le-meilleur-pruxe9dicteur-linuxe9aire-blup}
+On ne suppose plus que \(Z\) est gaussien. Seuls les deux premiers
+moments sont connus.
+
+On cherche un prédicteur \textbf{linéaire}
+\(\widehat{Z}(s_0) = \alpha + \boldsymbol{\lambda}^T \mathbf{Z}\) qui
+minimise le risque quadratique
+\[R(\alpha, \boldsymbol{\lambda}) = {\mathbb{E}}\left[ (Z(s_0) - \alpha - \boldsymbol{\lambda}^T \mathbf{Z})^2 \right].\]
+
+\begin{block}{Exercice}
+\protect\phantomsection\label{exercice}
+\begin{enumerate}
+\tightlist
+\item
+  Montrer que
+  \(R(\alpha, \boldsymbol{\lambda}) = (\mu - \alpha - \mu \boldsymbol{\lambda}^T \mathbf{1})^2 + \sigma_0^2 - 2 \boldsymbol{\lambda}^T \boldsymbol{c_0} + \boldsymbol{\lambda}^T \boldsymbol{\Sigma} \boldsymbol{\lambda}\).
+\item
+  En déduire \(\alpha\) et \(\boldsymbol{\lambda}\) optimaux.
+\end{enumerate}
+\end{block}
+\end{frame}
+
+\begin{frame}{Solution}
+\protect\phantomsection\label{solution}
+\[\boldsymbol{\lambda} = \boldsymbol{\Sigma}^{-1} \boldsymbol{c_0}, \qquad \alpha = \mu (1 - \boldsymbol{\lambda}^T \mathbf{1})\]
+
+On retrouve \textcolor{rouge}{exactement le même prédicteur} et la même
+variance d'erreur :
+\[\widehat{Z}_{KS}(s_0) = \mu + \boldsymbol{c_0}^T \boldsymbol{\Sigma}^{-1} (\mathbf{Z} - \mu \mathbf{1}), \qquad {\mathbb{E}}\left[(Z(s_0) - \widehat{Z}_{KS}(s_0))^2\right] = \sigma_0^2 - \boldsymbol{c_0}^T \boldsymbol{\Sigma}^{-1} \boldsymbol{c_0}\]
+\end{frame}
+
+\begin{frame}{Gaussien ou pas : ce qui change}
+\protect\phantomsection\label{gaussien-ou-pas-ce-qui-change}
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cas gaussien
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Second ordre seulement
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+Prédicteur & \(\widehat{Z}_{KS}(s_0)\) & \(\widehat{Z}_{KS}(s_0)\) \\
+Optimal parmi & \textbf{tous} les prédicteurs & les prédicteurs
+\textbf{linéaires} \\
+\(\sigma^2_{KS}(s_0)\) est & la variance conditionnelle & l'erreur
+quadratique moyenne \\
+Intervalle \(\pm 1.96\,\sigma_{KS}\) & exact & approximatif \\
+\(P(Z(s_0) > \zeta \mid \mathbf{Z})\) & disponible & non disponible \\
+\bottomrule\noalign{}
+\end{longtable}
+}
+
+\textcolor{rouge}{À retenir} : l'hypothèse gaussienne ne change pas la
+formule, elle change ce qu'on peut \textbf{en dire}.
+\end{frame}
+
+\section{Propriétés du krigeage}\label{propriuxe9tuxe9s-du-krigeage}
+
+\begin{frame}{Une illustration en 1D}
+\protect\phantomsection\label{une-illustration-en-1d}
+\pandocbounded{\includegraphics[keepaspectratio]{02_krigeage_files/figure-beamer/simu_1d-1.pdf}}
+\end{frame}
+
+\begin{frame}{Interpolation exacte et effet pépite}
+\protect\phantomsection\label{interpolation-exacte-et-effet-puxe9pite}
+\pandocbounded{\includegraphics[keepaspectratio]{02_krigeage_files/figure-beamer/pepite-1.pdf}}
+
+\begin{itemize}
+\tightlist
+\item
+  Sans pépite : \(\widehat{Z}(s_i) = Z(s_i)\) et
+  \(\sigma^2_{KS}(s_i) = 0\), le krigeage est un
+  \textcolor{rouge}{interpolateur exact}.
+\item
+  Avec pépite : le krigeage \textbf{lisse}, on ne fait plus confiance à
+  100\% aux observations.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Effet de la portée}
+\protect\phantomsection\label{effet-de-la-portuxe9e}
+\pandocbounded{\includegraphics[keepaspectratio]{02_krigeage_files/figure-beamer/portee-1.pdf}}
+
+Loin des données (à l'échelle de la portée) :
+\(\widehat{Z}(s_0) \to \mu\) et \(\sigma^2_{KS}(s_0) \to C(0)\).
+\end{frame}
+
+\begin{frame}{La variance de krigeage ne dépend pas des valeurs
+observées}
+\protect\phantomsection\label{la-variance-de-krigeage-ne-duxe9pend-pas-des-valeurs-observuxe9es}
+\[\sigma^2_{KS}(s_0) = \sigma_0^2 - \boldsymbol{c_0}^T \boldsymbol{\Sigma}^{-1} \boldsymbol{c_0}\]
+
+ne dépend que :
+
+\begin{itemize}
+\tightlist
+\item
+  de la \textbf{position} des sites \(s_1, \ldots, s_n\) et de \(s_0\),
+\item
+  du \textbf{modèle} de covariance.
+\end{itemize}
+
+\begin{block}{Conséquences}
+\protect\phantomsection\label{consuxe9quences}
+\begin{itemize}
+\tightlist
+\item
+  On peut calculer la carte d'incertitude \textcolor{rouge}{avant} de
+  collecter les données : c'est un outil de \textbf{plan
+  d'échantillonnage} (où placer une nouvelle station ?).
+\item
+  L'incertitude ne réagit pas à des valeurs surprenantes, si le modèle
+  est faux.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\section{Krigeage ordinaire}\label{krigeage-ordinaire}
+
+\begin{frame}{Moyenne inconnue}
+\protect\phantomsection\label{moyenne-inconnue}
+On suppose maintenant \(\mu\) \textcolor{rouge}{inconnue} (constante),
+\(C\) connue.
+
+On cherche \(\widehat{Z}(s_0) = \boldsymbol{\lambda}^T \mathbf{Z}\) :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{sans biais} pour tout \(\mu\) :
+  \({\mathbb{E}}(\widehat{Z}(s_0)) = \mu\) \(\Leftrightarrow\)
+  \(\boldsymbol{\lambda}^T \mathbf{1}= 1\),
+\item
+  de \textbf{variance d'erreur minimale} :
+  \(\min \; \sigma_0^2 - 2 \boldsymbol{\lambda}^T \boldsymbol{c_0} + \boldsymbol{\lambda}^T \boldsymbol{\Sigma} \boldsymbol{\lambda}\).
+\end{itemize}
+
+\begin{block}{Exercice}
+\protect\phantomsection\label{exercice-1}
+Résoudre ce problème par la méthode du multiplicateur de Lagrange.
+\end{block}
+\end{frame}
+
+\begin{frame}{Solution}
+\protect\phantomsection\label{solution-1}
+\[\boldsymbol{\lambda}_{KO} = \boldsymbol{\Sigma}^{-1} (\boldsymbol{c_0} + m \mathbf{1}), \qquad m = \frac{1 - \mathbf{1}^T \boldsymbol{\Sigma}^{-1} \boldsymbol{c_0}}{\mathbf{1}^T \boldsymbol{\Sigma}^{-1} \mathbf{1}}\]
+
+\begin{block}{Relecture}
+\protect\phantomsection\label{relecture}
+Avec
+\(\widehat{\mu} = \dfrac{\mathbf{1}^T \boldsymbol{\Sigma}^{-1} \mathbf{Z}}{\mathbf{1}^T \boldsymbol{\Sigma}^{-1} \mathbf{1}}\)
+l'estimateur des moindres carrés généralisés de \(\mu\) (c'est aussi le
+meilleur estimateur linéaire sans biais, BLUE) :
+\[\widehat{Z}_{KO}(s_0) = \widehat{\mu} + \boldsymbol{c_0}^T \boldsymbol{\Sigma}^{-1} (\mathbf{Z} - \widehat{\mu} \mathbf{1})\]
+
+\textcolor{rouge}{Krigeage ordinaire = krigeage simple dans lequel on
+remplace \(\mu\) par son estimateur BLUE.}
+\end{block}
+\end{frame}
+
+\begin{frame}{Variance de krigeage ordinaire}
+\protect\phantomsection\label{variance-de-krigeage-ordinaire}
+\[\sigma^2_{KO}(s_0) = \underbrace{\sigma_0^2 - \boldsymbol{c_0}^T \boldsymbol{\Sigma}^{-1} \boldsymbol{c_0}}_{\sigma^2_{KS}(s_0)} + \underbrace{\frac{(1 - \mathbf{1}^T \boldsymbol{\Sigma}^{-1} \boldsymbol{c_0})^2}{\mathbf{1}^T \boldsymbol{\Sigma}^{-1} \mathbf{1}}}_{\text{coût de l'estimation de } \mu}\]
+
+\begin{itemize}
+\tightlist
+\item
+  \(\sigma^2_{KO}(s_0) \ge \sigma^2_{KS}(s_0)\).
+\item
+  Près des données,
+  \(\mathbf{1}^T \boldsymbol{\Sigma}^{-1} \boldsymbol{c_0}\) est proche
+  de 1 et le surcoût est faible.
+\item
+  Loin des données, on prédit \(\widehat{\mu}\) et on paye
+  \({\mathbb{V}\text{ar}}(\widehat{\mu}) = 1 / (\mathbf{1}^T \boldsymbol{\Sigma}^{-1} \mathbf{1})\).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Simple vs ordinaire}
+\protect\phantomsection\label{simple-vs-ordinaire}
+\pandocbounded{\includegraphics[keepaspectratio]{02_krigeage_files/figure-beamer/ks_vs_ko-1.pdf}}
+\end{frame}
+
+\begin{frame}{Estimer la moyenne : une tâche ingrate}
+\protect\phantomsection\label{estimer-la-moyenne-une-tuxe2che-ingrate}
+Le second terme de \(\sigma^2_{KO}\) fait apparaître
+\({\mathbb{V}\text{ar}}(\widehat{\mu}) = 1 / (\mathbf{1}^T \boldsymbol{\Sigma}^{-1} \mathbf{1})\).
+
+Que se passe-t-il quand on ajoute des stations \textbf{dans le même
+domaine} ?
+
+\pandocbounded{\includegraphics[keepaspectratio]{02_krigeage_files/figure-beamer/infill-1.pdf}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textcolor{rouge}{Densifier} les observations n'apprend presque rien
+  de plus sur \(\mu\) : des données corrélées n'apportent pas \(n\)
+  informations indépendantes (taille d'échantillon effective).
+\item
+  En revanche, la \textcolor{rouge}{prédiction} devient de plus en plus
+  précise.
+\end{itemize}
+
+La dépendance spatiale est un handicap pour estimer la moyenne et un
+atout pour prédire.
+\end{frame}
+
+\section{Krigeage universel}\label{krigeage-universel}
+
+\begin{frame}{Une moyenne qui dépend de covariables}
+\protect\phantomsection\label{une-moyenne-qui-duxe9pend-de-covariables}
+On suppose maintenant
+\[Z(s) = X(s)^T \beta + \varepsilon(s), \qquad {\mathbb{E}}(\varepsilon(s)) = 0, \quad {\mathbb{C}\text{ov}}(\varepsilon(s), \varepsilon(s')) = c(s, s') \text{ connue},\]
+avec \(X(s) \in {\mathbb{R}}^p\) connu en \textbf{tout} site (y compris
+\(s_0\)) et \(\beta\) \textcolor{rouge}{inconnu}.
+
+\begin{itemize}
+\tightlist
+\item
+  Covariables : altitude, distance à la rivière\ldots{} (« dérive
+  externe »)
+\item
+  Coordonnées : \(X(s) = (1, x, y)\) pour une tendance spatiale («
+  dérive interne »)
+\end{itemize}
+
+\begin{block}{Notations}
+\protect\phantomsection\label{notations-1}
+\(\mathbf{X}\) : matrice \(n \times p\) des covariables aux sites
+observés, \(X_0 = X(s_0)\).
+\end{block}
+\end{frame}
+
+\begin{frame}{Le problème d'optimisation}
+\protect\phantomsection\label{le-probluxe8me-doptimisation}
+On cherche \(\widehat{Z}(s_0) = \boldsymbol{\lambda}^T \mathbf{Z}\) :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{sans biais pour tout} \(\beta\) :
+  \(\boldsymbol{\lambda}^T \mathbf{X} \beta = X_0^T \beta \; \forall \beta \Leftrightarrow \mathbf{X}^T \boldsymbol{\lambda} = X_0\)
+  (\(p\) contraintes),
+\item
+  de \textbf{variance d'erreur minimale} :
+  \(\min \; \sigma_0^2 - 2 \boldsymbol{\lambda}^T \boldsymbol{c_0} + \boldsymbol{\lambda}^T \boldsymbol{\Sigma} \boldsymbol{\lambda}\).
+\end{itemize}
+
+\begin{block}{Exercice}
+\protect\phantomsection\label{exercice-2}
+\begin{enumerate}
+\tightlist
+\item
+  Écrire le lagrangien avec un vecteur de multiplicateurs
+  \(\mathbf{m} \in {\mathbb{R}}^p\).
+\item
+  Montrer que
+  \(\boldsymbol{\lambda} = \boldsymbol{\Sigma}^{-1}(\boldsymbol{c_0} + \mathbf{X}\mathbf{m})\)
+  et déterminer \(\mathbf{m}\).
+\item
+  Vérifier que le krigeage ordinaire est le cas \(X(s) = 1\).
+\end{enumerate}
+\end{block}
+\end{frame}
+
+\begin{frame}{Solution}
+\protect\phantomsection\label{solution-2}
+\[\mathbf{m} = (\mathbf{X}^T \boldsymbol{\Sigma}^{-1} \mathbf{X})^{-1} (X_0 - \mathbf{X}^T \boldsymbol{\Sigma}^{-1} \boldsymbol{c_0})\]
+
+\begin{block}{Relecture}
+\protect\phantomsection\label{relecture-1}
+Avec
+\(\widehat{\beta} = (\mathbf{X}^T \boldsymbol{\Sigma}^{-1} \mathbf{X})^{-1} \mathbf{X}^T \boldsymbol{\Sigma}^{-1} \mathbf{Z}\)
+l'estimateur des moindres carrés généralisés :
+\[\widehat{Z}_{KU}(s_0) = \underbrace{X_0^T \widehat{\beta}}_{\text{tendance}} + \underbrace{\boldsymbol{c_0}^T \boldsymbol{\Sigma}^{-1} (\mathbf{Z} - \mathbf{X} \widehat{\beta})}_{\text{krigeage simple des résidus}}\]
+
+\[\sigma^2_{KU}(s_0) = \sigma^2_{KS}(s_0) + \underbrace{\left( X_0 - \mathbf{X}^T \boldsymbol{\Sigma}^{-1} \boldsymbol{c_0} \right)^T \left( \mathbf{X}^T \boldsymbol{\Sigma}^{-1} \mathbf{X} \right)^{-1} \left( X_0 - \mathbf{X}^T \boldsymbol{\Sigma}^{-1} \boldsymbol{c_0} \right)}_{\text{coût de l'estimation de } \beta}\]
+\end{block}
+\end{frame}
+
+\begin{frame}{Illustration : tendance linéaire en 1D}
+\protect\phantomsection\label{illustration-tendance-linuxe9aire-en-1d}
+\pandocbounded{\includegraphics[keepaspectratio]{02_krigeage_files/figure-beamer/ku_1d-1.pdf}}
+
+Loin des données, le krigeage universel \textbf{suit la tendance}, avec
+une incertitude croissante (extrapolation de \(\widehat\beta\)).
+\end{frame}
+
+\begin{frame}[fragile]{Remarques}
+\protect\phantomsection\label{remarques}
+\begin{itemize}
+\tightlist
+\item
+  Les covariables doivent être connues \textbf{partout} où l'on prédit
+  (sur toute la grille).
+\item
+  \textcolor{rouge}{Cercle vicieux} : pour estimer \(\beta\) par
+  moindres carrés généralisés, il faut la covariance des résidus ; pour
+  estimer la covariance des résidus, il faut \(\beta\).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    en pratique : \(\widehat\beta\) par moindres carrés ordinaires,
+    variogramme des résidus, puis krigeage universel (ce que fait
+    \texttt{gstat}),
+  \item
+    ou estimation conjointe par maximum de vraisemblance (restreint,
+    REML).
+  \end{itemize}
+\item
+  Séparer tendance et dépendance est en partie un \textbf{choix de
+  modélisation} : une tendance mal spécifiée se retrouve dans le
+  variogramme.
+\end{itemize}
+\end{frame}
+
+\section{D'où vient la covariance ?}\label{douxf9-vient-la-covariance}
+
+\begin{frame}{La question qui reste}
+\protect\phantomsection\label{la-question-qui-reste}
+En pratique, ni \(\mu\) ni la covariance ne sont connues.
+
+\begin{itemize}
+\tightlist
+\item
+  Il faudrait connaître \(c(s_i, s_j)\) pour \textbf{chaque paire} de
+  sites, et \(c(s_0, s_i)\) pour un site \textbf{jamais observé}.
+\item
+  Or on n'a souvent qu'\textcolor{rouge}{une seule réalisation} du champ
+  : un seul couple \((Z(s_i), Z(s_j))\) par paire de sites.
+\end{itemize}
+
+\begin{block}{Discussion}
+\protect\phantomsection\label{discussion}
+\begin{itemize}
+\tightlist
+\item
+  Peut-on estimer \({\mathbb{C}\text{ov}}(Z(s_i), Z(s_j))\) à partir
+  d'une seule observation de \((Z(s_i), Z(s_j))\) ?
+\item
+  Quelle hypothèse permettrait de « mutualiser » l'information entre
+  paires de sites ?
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Toute fonction ne peut pas être une covariance}
+\protect\phantomsection\label{toute-fonction-ne-peut-pas-uxeatre-une-covariance}
+\(Z\) est un processus du second ordre si
+\(\forall s \in D, \; {\mathbb{E}}(Z(s)^2) < \infty\), de moyenne
+\(m(s) = {\mathbb{E}}(Z(s))\) et de covariance
+\(c(s, t) = {\mathbb{C}\text{ov}}(Z(s), Z(t))\).
+
+\begin{description}
+\item[\textcolor{rouge}{Propriété} Une fonction de covariance est
+semi-définie positive]
+\[\forall n, \; \forall s_1, \ldots, s_n \in D, \; \forall a \in {\mathbb{R}}^n, \quad \sum_{i,j=1}^n a_i a_j \, c(s_i, s_j) \geq 0\]
+\end{description}
+
+\emph{Idée de preuve} : regarder
+\({\mathbb{V}\text{ar}}\left(\sum_{i=1}^n a_i Z(s_i)\right)\).
+
+\begin{mpecallout}[rouge]{}
+
+C'est ce qui garantit que les variances de krigeage sont positives et
+que \(\boldsymbol{\Sigma}\) est inversible (si définie positive). On ne
+peut donc pas choisir n'importe quelle fonction : on travaille avec des
+\textbf{familles de covariances valides}.
+
+\end{mpecallout}
+\end{frame}
+
+\begin{frame}{Stationnarité du second ordre}
+\protect\phantomsection\label{stationnarituxe9-du-second-ordre}
+\begin{block}{Définition}
+\protect\phantomsection\label{duxe9finition-1}
+Un processus du second ordre \(Z\) est stationnaire sur
+\(D \subset {\mathbb{R}}^d\) si
+
+\begin{enumerate}
+\tightlist
+\item
+  sa moyenne est constante : \(\forall s \in D, \; m(s) = \mu\),
+\item
+  sa covariance est invariante par translation :
+  \[\forall s, s + h \in D, \quad c(s, s + h) = C(h).\]
+\end{enumerate}
+\end{block}
+
+\begin{block}{Isotropie}
+\protect\phantomsection\label{isotropie}
+Le processus est isotrope si \(C(h)\) ne dépend que de \(\|h\|\) :
+\(C(h) = C(\|h\|)\).
+
+\textcolor{rouge}{Conséquence} : toutes les paires de sites séparées par
+\(h\) renseignent sur la même quantité \(C(h)\). C'est le choix fait
+dans les illustrations précédentes.
+\end{block}
+\end{frame}
+
+\begin{frame}{Stationnarité des accroissements}
+\protect\phantomsection\label{stationnarituxe9-des-accroissements}
+\(Z\) est à accroissements stationnaires (ou intrinsèque) si
+\[{\mathbb{E}}(Z(s + h) - Z(s)) = 0, \qquad {\mathbb{V}\text{ar}}(Z(s + h) - Z(s)) = 2\gamma(h).\]
+
+\begin{itemize}
+\tightlist
+\item
+  La stationnarité du second ordre implique la stationnarité des
+  accroissements.
+\item
+  La classe des processus intrinsèques est donc plus \textbf{large} que
+  celle des processus stationnaires.
+\end{itemize}
+
+\begin{block}{Exemple}
+\protect\phantomsection\label{exemple}
+Que dire du mouvement brownien sur \({\mathbb{R}}\) ?
+
+\pause
+
+\({\mathbb{V}\text{ar}}(B(t)) = t\) : il n'est pas stationnaire. Mais
+\({\mathbb{V}\text{ar}}(B(t + h) - B(t)) = |h|\) : il est intrinsèque,
+avec \(\gamma(h) = |h| / 2\).
+\end{block}
+\end{frame}
+
+\section{Le variogramme}\label{le-variogramme}
+
+\begin{frame}{Définition}
+\protect\phantomsection\label{duxe9finition-2}
+Le semi-variogramme d'un processus intrinsèque est
+\[\gamma(h) = \frac{1}{2} {\mathbb{V}\text{ar}}(Z(s + h) - Z(s)) = \frac{1}{2} {\mathbb{E}}\left[(Z(s + h) - Z(s))^2\right].\]
+
+\begin{block}{Propriétés}
+\protect\phantomsection\label{propriuxe9tuxe9s}
+\begin{itemize}
+\tightlist
+\item
+  \(\gamma(h) \geq 0\), \(\gamma(0) = 0\), \(\gamma(-h) = \gamma(h)\).
+\item
+  Si \(Z\) est stationnaire du second ordre :
+  \[\gamma(h) = C(0) - C(h).\]
+\item
+  Un variogramme \textbf{borné} correspond (à une constante aléatoire
+  près) à un processus stationnaire du second ordre, et sa limite vaut
+  \(C(0)\).
+\end{itemize}
+
+\begin{description}
+\item[\textcolor{rouge}{Pourquoi le variogramme ?} Il ne fait pas
+intervenir la moyenne]
+on peut l'estimer sans estimer \(\mu\).
+\end{description}
+\end{block}
+\end{frame}
+
+\begin{frame}{Modèles classiques de variogramme}
+\protect\phantomsection\label{moduxe8les-classiques-de-variogramme}
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Pépitique} : \(\gamma(h) = C \, \mathbb{1}_{h \neq 0}\)
+\item
+  \textbf{Exponentiel} : \(\gamma(h) = C(1 - \exp(-\|h\|/\rho))\)
+\item
+  \textbf{Sphérique} : \[\gamma(h) = \begin{cases}
+  C \left( \frac{3}{2} \frac{\|h\|}{\rho} - \frac{1}{2} \left(\frac{\|h\|}{\rho}\right)^3 \right) & \text{si } \|h\| \leq \rho \\
+  C & \text{si } \|h\| > \rho
+  \end{cases}\]
+\item
+  \textbf{Gaussien} : \(\gamma(h) = C(1 - \exp(-\|h\|^2/\rho^2))\)
+\item
+  \textbf{Puissance} : \(\gamma(h) = C \|h\|^\alpha\),
+  \(0 < \alpha < 2\) (non borné : processus intrinsèque non
+  stationnaire)
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{La famille de Matérn}
+\protect\phantomsection\label{la-famille-de-matuxe9rn}
+\[C(h) = \sigma^2 \frac{2^{1 - \nu}}{\Gamma(\nu)} \left(\frac{\sqrt{2\nu}\, \|h\|}{\rho}\right)^{\nu} K_{\nu}\left(\frac{\sqrt{2\nu}\, \|h\|}{\rho}\right), \qquad \gamma(h) = \sigma^2 - C(h)\]
+
+\(K_{\nu}\) : fonction de Bessel modifiée de seconde espèce, d'ordre
+\(\nu\).
+
+\(\nu\) règle la \textcolor{rouge}{régularité} du processus
+(comportement du variogramme en 0) :
+
+\begin{itemize}
+\tightlist
+\item
+  \(\nu = 1/2\) : modèle exponentiel (trajectoires continues, non
+  dérivables),
+\item
+  \(\nu \to \infty\) : modèle gaussien (trajectoires infiniment
+  dérivables).
+\end{itemize}
+
+C'est la famille utilisée par défaut dans INLA (approche SPDE).
+\end{frame}
+
+\begin{frame}{Paramètres du variogramme}
+\protect\phantomsection\label{paramuxe8tres-du-variogramme}
+\pandocbounded{\includegraphics[keepaspectratio]{02_krigeage_files/figure-beamer/param_vario-1.pdf}}
+\end{frame}
+
+\begin{frame}{Interprétation des paramètres}
+\protect\phantomsection\label{interpruxe9tation-des-paramuxe8tres}
+\begin{itemize}
+\tightlist
+\item
+  \textcolor{rouge}{Palier} \(\lim_{h \to \infty} \gamma(h)\) : s'il est
+  fini, le processus est stationnaire et le palier vaut
+  \({\mathbb{V}\text{ar}}(Z(s))\).
+\item
+  \textcolor{rouge}{Échelle} \(\rho\) : vitesse à laquelle le
+  variogramme rejoint le palier.
+\item
+  \textcolor{rouge}{Portée} : distance au-delà de laquelle la
+  corrélation est nulle ou négligeable (horizon de dépendance).
+\item
+  \textcolor{rouge}{Pépite} \(\tau^2 = \lim_{h \to 0^+} \gamma(h)\) :
+
+  \begin{itemize}
+  \tightlist
+  \item
+    si \(\tau^2 \neq 0\), variabilité à très petite échelle ou erreur de
+    mesure (le krigeage lisse),
+  \item
+    si \(\tau^2 = 0\), la régularité du processus est donnée par le
+    comportement de \(\gamma\) en 0 (paramètre \(\nu\) de Matérn).
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Krigeage et variogramme}
+\protect\phantomsection\label{krigeage-et-variogramme}
+Sous stationnarité, on remplace \(C(h) = C(0) - \gamma(h)\) dans les
+formules.
+
+\textcolor{rouge}{Remarque} : le krigeage ordinaire (contrainte
+\(\boldsymbol{\lambda}^T \mathbf{1}= 1\)) peut s'écrire
+\textbf{uniquement} avec \(\gamma\). Il reste donc valable pour des
+processus intrinsèques non stationnaires. C'est la présentation
+historique de Matheron.
+\end{frame}
+
+\section{Estimation du variogramme}\label{estimation-du-variogramme}
+
+\begin{frame}[fragile]{Exemple : les données Meuse}
+\protect\phantomsection\label{exemple-les-donnuxe9es-meuse}
+Concentrations en zinc (ppm) dans les sols de la plaine inondable de la
+Meuse, 155 sites (package \texttt{sp}).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(sf)}
+\FunctionTok{library}\NormalTok{(gstat)}
+\FunctionTok{data}\NormalTok{(meuse, }\AttributeTok{package =} \StringTok{"sp"}\NormalTok{)}
+\NormalTok{meuse\_sf }\OtherTok{\textless{}{-}} \FunctionTok{st\_as\_sf}\NormalTok{(meuse, }\AttributeTok{coords =} \FunctionTok{c}\NormalTok{(}\StringTok{"x"}\NormalTok{, }\StringTok{"y"}\NormalTok{), }\AttributeTok{crs =} \DecValTok{28992}\NormalTok{)}
+\FunctionTok{ggplot}\NormalTok{(meuse\_sf) }\SpecialCharTok{+} \FunctionTok{geom\_sf}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{col =} \FunctionTok{log}\NormalTok{(zinc)), }\AttributeTok{size =} \DecValTok{2}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_viridis\_c}\NormalTok{(}\AttributeTok{option =} \StringTok{"plasma"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{02_krigeage_files/figure-beamer/donnees_meuse-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Nuée variographique}
+\protect\phantomsection\label{nuuxe9e-variographique}
+\[\gamma(h) = \frac{1}{2} {\mathbb{E}}\left[(Z(s + h) - Z(s))^2\right]\]
+
+Pour chaque paire \((i, j)\), on représente
+\(\frac{1}{2}(Z(s_i) - Z(s_j))^2\) en fonction de \(\|s_i - s_j\|\).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{vario.cloud }\OtherTok{\textless{}{-}} \FunctionTok{variogram}\NormalTok{(}\FunctionTok{log}\NormalTok{(zinc) }\SpecialCharTok{\textasciitilde{}} \DecValTok{1}\NormalTok{, }\AttributeTok{data =}\NormalTok{ meuse\_sf, }\AttributeTok{cloud =} \ConstantTok{TRUE}\NormalTok{)}
+\FunctionTok{ggplot}\NormalTok{(vario.cloud, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ dist, }\AttributeTok{y =}\NormalTok{ gamma)) }\SpecialCharTok{+} \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{alpha =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{ggtitle}\NormalTok{(}\StringTok{"Nuée variographique"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{02_krigeage_files/figure-beamer/nuees-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Variogramme empirique}
+\protect\phantomsection\label{variogramme-empirique}
+On regroupe les paires par classes de distance \(d_k\) (de largeur
+\(\delta\)), avec \(N(k)\) l'ensemble des \(n_k\) paires de la classe
+\(k\) :
+\[\widetilde \gamma (d_k) = \frac{1}{2 n_k} \sum_{(i, j) \in N(k)} (Z(s_i) - Z(s_j))^2\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{vario.b }\OtherTok{\textless{}{-}} \FunctionTok{variogram}\NormalTok{(}\FunctionTok{log}\NormalTok{(zinc) }\SpecialCharTok{\textasciitilde{}} \DecValTok{1}\NormalTok{, }\AttributeTok{data =}\NormalTok{ meuse\_sf)}
+\FunctionTok{ggplot}\NormalTok{(vario.b, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ dist, }\AttributeTok{y =}\NormalTok{ gamma)) }\SpecialCharTok{+} \FunctionTok{geom\_point}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{02_krigeage_files/figure-beamer/vario_experimental-1.pdf}}
+
+L'option \texttt{alpha\ =\ c(0,\ 45,\ 90,\ 135)} donne des variogrammes
+\textbf{directionnels}, pour vérifier l'isotropie.
+\end{frame}
+
+\begin{frame}{Propriétés du variogramme empirique}
+\protect\phantomsection\label{propriuxe9tuxe9s-du-variogramme-empirique}
+\begin{itemize}
+\tightlist
+\item
+  Approximativement sans biais (à la largeur des classes près).
+\item
+  Ne nécessite pas d'estimer la moyenne (si elle est constante).
+\item
+  Si \(Z\) est gaussien, chaque terme est un \(\gamma(h)\chi^2(1)\) :
+  estimateur très \textbf{sensible aux valeurs extrêmes}.
+\item
+  Peu fiable aux grandes distances (peu de paires) : on se limite
+  généralement à la moitié de la distance maximale.
+\end{itemize}
+
+\begin{block}{Estimateur robuste (Cressie-Hawkins)}
+\protect\phantomsection\label{estimateur-robuste-cressie-hawkins}
+\[\widetilde \gamma (d_k) = \frac{\left\{\frac{1}{n_k} \sum_{(i, j) \in N(k)} |Z(s_i) - Z(s_j)|^{1/2}\right\}^4}{2\left(0.457 + \frac{0.494}{n_k}\right)}\]
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Ajustement d'un modèle de variogramme}
+\protect\phantomsection\label{ajustement-dun-moduxe8le-de-variogramme}
+Le variogramme empirique n'est pas un variogramme valide : on ajuste un
+modèle paramétrique \(\gamma_\theta\), avec
+\(\theta = (\sigma^2, \rho, \nu, \tau^2)\).
+
+\textcolor{rouge}{Moindres carrés pondérés}
+\[\widehat\theta = \arg\min_{\theta} \sum_{k=1}^K w_k \left(\gamma_\theta(d_k) - \widetilde \gamma(d_k)\right)^2, \qquad w_k = \frac{n_k}{\gamma_\theta(d_k)^2} \text{ (Cressie)}\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{v.fit }\OtherTok{\textless{}{-}} \FunctionTok{fit.variogram}\NormalTok{(vario.b, }\FunctionTok{vgm}\NormalTok{(}\AttributeTok{model =} \StringTok{"Sph"}\NormalTok{, }\AttributeTok{psill =} \FloatTok{0.6}\NormalTok{, }\AttributeTok{range =} \DecValTok{900}\NormalTok{, }\AttributeTok{nugget =} \FloatTok{0.05}\NormalTok{))}
+\NormalTok{v.fit}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  model      psill    range
+1   Nug 0.05066522   0.0000
+2   Sph 0.59061054 897.0412
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(vario.b, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ dist, }\AttributeTok{y =}\NormalTok{ gamma)) }\SpecialCharTok{+} \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{data =} \FunctionTok{variogramLine}\NormalTok{(v.fit, }\AttributeTok{maxdist =} \FunctionTok{max}\NormalTok{(vario.b}\SpecialCharTok{$}\NormalTok{dist)), }\AttributeTok{col =} \StringTok{"\#C94326"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{02_krigeage_files/figure-beamer/fit_vario-1.pdf}}
+
+\textcolor{rouge}{Alternative} : maximum de vraisemblance sous hypothèse
+gaussienne, qui utilise directement les données et non le variogramme
+empirique.
+\end{frame}
+
+\section{Le krigeage en pratique}\label{le-krigeage-en-pratique}
+
+\begin{frame}[fragile]{Démarche}
+\protect\phantomsection\label{duxe9marche}
+\begin{enumerate}
+\tightlist
+\item
+  Explorer les données, modéliser la \textbf{tendance} (moyenne)
+  éventuelle.
+\item
+  Calculer le variogramme empirique (des résidus), vérifier l'isotropie.
+\item
+  Ajuster un modèle de variogramme.
+\item
+  Kriger sur une grille : carte de prédiction \textbf{et} carte de
+  variance.
+\item
+  Valider (validation croisée : \texttt{krige.cv}).
+\item
+  Si besoin, simuler conditionnellement pour des quantités non
+  linéaires.
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{data}\NormalTok{(meuse.grid, }\AttributeTok{package =} \StringTok{"sp"}\NormalTok{)}
+\NormalTok{grille }\OtherTok{\textless{}{-}} \FunctionTok{st\_as\_sf}\NormalTok{(meuse.grid, }\AttributeTok{coords =} \FunctionTok{c}\NormalTok{(}\StringTok{"x"}\NormalTok{, }\StringTok{"y"}\NormalTok{), }\AttributeTok{crs =} \DecValTok{28992}\NormalTok{)}
+\NormalTok{K }\OtherTok{\textless{}{-}} \FunctionTok{krige}\NormalTok{(}\FunctionTok{log}\NormalTok{(zinc) }\SpecialCharTok{\textasciitilde{}} \DecValTok{1}\NormalTok{, }\AttributeTok{locations =}\NormalTok{ meuse\_sf, }\AttributeTok{newdata =}\NormalTok{ grille, }\AttributeTok{model =}\NormalTok{ v.fit)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[using ordinary kriging]
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(K) }\SpecialCharTok{+} \FunctionTok{geom\_sf}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{col =}\NormalTok{ var1.pred)) }\SpecialCharTok{+} \FunctionTok{scale\_color\_viridis\_c}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{02_krigeage_files/figure-beamer/krigeage_meuse-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Krigeage universel avec \texttt{gstat}}
+\protect\phantomsection\label{krigeage-universel-avec-gstat}
+Le zinc décroît avec la distance à la Meuse : on l'utilise comme
+covariable (connue sur toute la grille \texttt{meuse.grid}).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{vario.res }\OtherTok{\textless{}{-}} \FunctionTok{variogram}\NormalTok{(}\FunctionTok{log}\NormalTok{(zinc) }\SpecialCharTok{\textasciitilde{}} \FunctionTok{sqrt}\NormalTok{(dist), }\AttributeTok{data =}\NormalTok{ meuse\_sf)   }\CommentTok{\# variogramme des résidus}
+\NormalTok{v.fit.res }\OtherTok{\textless{}{-}} \FunctionTok{fit.variogram}\NormalTok{(vario.res, }\FunctionTok{vgm}\NormalTok{(}\AttributeTok{model =} \StringTok{"Sph"}\NormalTok{, }\AttributeTok{psill =} \FloatTok{0.2}\NormalTok{, }\AttributeTok{range =} \DecValTok{800}\NormalTok{, }\AttributeTok{nugget =} \FloatTok{0.05}\NormalTok{))}
+\NormalTok{KU }\OtherTok{\textless{}{-}} \FunctionTok{krige}\NormalTok{(}\FunctionTok{log}\NormalTok{(zinc) }\SpecialCharTok{\textasciitilde{}} \FunctionTok{sqrt}\NormalTok{(dist), }\AttributeTok{locations =}\NormalTok{ meuse\_sf, }\AttributeTok{newdata =}\NormalTok{ grille, }\AttributeTok{model =}\NormalTok{ v.fit.res)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[using universal kriging]
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{bind\_rows}\NormalTok{(K }\SpecialCharTok{|\textgreater{}} \FunctionTok{mutate}\NormalTok{(}\AttributeTok{methode =} \StringTok{"ordinaire"}\NormalTok{), KU }\SpecialCharTok{|\textgreater{}} \FunctionTok{mutate}\NormalTok{(}\AttributeTok{methode =} \StringTok{"universel"}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{ggplot}\NormalTok{() }\SpecialCharTok{+} \FunctionTok{geom\_sf}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{col =} \FunctionTok{sqrt}\NormalTok{(var1.var)), }\AttributeTok{size =} \FloatTok{0.5}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{facet\_wrap}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{methode) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_viridis\_c}\NormalTok{(}\AttributeTok{name =} \StringTok{"écart{-}type"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{02_krigeage_files/figure-beamer/ku_meuse-1.pdf}}
+
+La covariable explique une partie de la variabilité : le palier des
+résidus est plus faible et l'incertitude diminue.
+\end{frame}
+
+\section{Simulation conditionnelle}\label{simulation-conditionnelle}
+
+\begin{frame}{Pourquoi simuler ?}
+\protect\phantomsection\label{pourquoi-simuler}
+La carte de krigeage est \textcolor{rouge}{plus lisse} que la réalité :
+\({\mathbb{V}\text{ar}}(\widehat{Z}(s_0)) = \sigma_0^2 - \sigma^2_K(s_0) < \sigma_0^2\).
+
+Elle donne la meilleure prédiction \textbf{site par site}, mais elle est
+mauvaise pour des quantités qui dépendent du champ \textbf{dans son
+ensemble} :
+
+\begin{itemize}
+\tightlist
+\item
+  surface du domaine où la concentration dépasse un seuil,
+\item
+  maximum du champ sur une région,
+\item
+  longueur d'un front, connectivité de zones polluées\ldots{}
+\end{itemize}
+
+Pour une fonctionnelle non linéaire \(\varphi\) :
+\(\varphi(\widehat{Z}) \neq {\mathbb{E}}(\varphi(Z) \mid \mathbf{Z})\).
+
+\textcolor{rouge}{Idée} : tirer des réalisations du champ
+\textbf{sachant les observations} et calculer \(\varphi\) sur chacune.
+\end{frame}
+
+\begin{frame}{Loi conditionnelle dans le cas gaussien}
+\protect\phantomsection\label{loi-conditionnelle-dans-le-cas-gaussien}
+On veut simuler \(\mathbf{Z}_G = (Z(g_1), \ldots, Z(g_N))\) sur une
+grille, sachant \(\mathbf{Z}\). Comme pour le krigeage simple :
+
+\[\mathbf{Z}_G \mid \mathbf{Z} \sim \mathcal{N}\left( \mu \mathbf{1}+ \mathbf{C}_{G}^T \boldsymbol{\Sigma}^{-1} (\mathbf{Z} - \mu \mathbf{1}), \; \boldsymbol{\Sigma}_{GG} - \mathbf{C}_{G}^T \boldsymbol{\Sigma}^{-1} \mathbf{C}_{G} \right)\]
+
+avec \(\mathbf{C}_G\) la matrice \(n \times N\) des covariances entre
+sites observés et points de grille.
+
+\begin{itemize}
+\tightlist
+\item
+  \textcolor{rouge}{Moyenne} : la carte de krigeage.
+\item
+  \textcolor{rouge}{Covariance} : la covariance des erreurs de krigeage
+  (sa diagonale est la variance de krigeage).
+\end{itemize}
+
+\begin{block}{Simulation directe}
+\protect\phantomsection\label{simulation-directe}
+\(\mathbf{Z}_G = \widehat{Z}_G + \mathbf{L}\,\mathbf{U}\), avec
+\(\mathbf{L}\mathbf{L}^T\) la covariance conditionnelle (Cholesky) et
+\(\mathbf{U} \sim \mathcal{N}(0, I_N)\). Coût en \(O(N^3)\) : impossible
+sur une grande grille.
+\end{block}
+\end{frame}
+
+\begin{frame}{Conditionnement par krigeage}
+\protect\phantomsection\label{conditionnement-par-krigeage}
+Propriété clé du cas gaussien : l'erreur de krigeage
+\(Z(s) - \widehat{Z}(s)\) est \textbf{indépendante} des données (non
+corrélée et gaussienne).
+
+\begin{block}{Algorithme}
+\protect\phantomsection\label{algorithme}
+\begin{enumerate}
+\tightlist
+\item
+  Simuler une réalisation \textbf{non conditionnelle} \(Z_s\) sur la
+  grille et aux sites observés.
+\item
+  Kriger à partir des valeurs simulées \(Z_s(s_1), \ldots, Z_s(s_n)\) :
+  on obtient \(\widehat{Z}_s\).
+\item
+  Poser
+  \[Z_{cs} = \underbrace{\widehat{Z}}_{\text{krigeage des vraies données}} + \underbrace{(Z_s - \widehat{Z}_s)}_{\text{erreur de krigeage simulée}}\]
+\end{enumerate}
+\end{block}
+
+\begin{block}{Exercice}
+\protect\phantomsection\label{exercice-3}
+Montrer que \(Z_{cs}\) a la bonne loi conditionnelle et qu'elle
+interpole les données (sans pépite).
+\end{block}
+\end{frame}
+
+\begin{frame}{Illustration en 1D}
+\protect\phantomsection\label{illustration-en-1d}
+\pandocbounded{\includegraphics[keepaspectratio]{02_krigeage_files/figure-beamer/simu_cond_1d-1.pdf}}
+
+Les simulations passent par les données et ont la \textbf{même rugosité}
+que le vrai champ, contrairement au krigeage.
+\end{frame}
+
+\begin{frame}{Exemple : proportion du domaine au-dessus d'un seuil}
+\protect\phantomsection\label{exemple-proportion-du-domaine-au-dessus-dun-seuil}
+On cherche la proportion de \([0, 10]\) où \(Z(s) > 0.5\).
+
+\pandocbounded{\includegraphics[keepaspectratio]{02_krigeage_files/figure-beamer/fonctionnelle_1d-1.pdf}}
+
+\begin{itemize}
+\tightlist
+\item
+  Les 500 simulations donnent la \textcolor{rouge}{loi conditionnelle}
+  de la proportion : estimation \textbf{et} incertitude.
+\item
+  Le calcul sur la carte de krigeage, trop lisse, est biaisé.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{En pratique avec \texttt{gstat}}
+\protect\phantomsection\label{en-pratique-avec-gstat}
+\texttt{krige(...,\ nsim\ =\ )} utilise la \textcolor{rouge}{simulation
+séquentielle gaussienne} : on parcourt la grille dans un ordre aléatoire
+et on simule chaque point selon sa loi conditionnelle sachant les
+données et les points déjà simulés (dans un voisinage \texttt{nmax}).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+\NormalTok{sim\_meuse }\OtherTok{\textless{}{-}} \FunctionTok{krige}\NormalTok{(}\FunctionTok{log}\NormalTok{(zinc) }\SpecialCharTok{\textasciitilde{}} \FunctionTok{sqrt}\NormalTok{(dist), }\AttributeTok{locations =}\NormalTok{ meuse\_sf, }\AttributeTok{newdata =}\NormalTok{ grille,}
+                   \AttributeTok{model =}\NormalTok{ v.fit.res, }\AttributeTok{nsim =} \DecValTok{4}\NormalTok{, }\AttributeTok{nmax =} \DecValTok{30}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+drawing 4 GLS realisations of beta...
+[using conditional Gaussian simulation]
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{sim\_meuse }\SpecialCharTok{|\textgreater{}} \FunctionTok{pivot\_longer}\NormalTok{(}\FunctionTok{starts\_with}\NormalTok{(}\StringTok{"sim"}\NormalTok{), }\AttributeTok{names\_to =} \StringTok{"sim"}\NormalTok{, }\AttributeTok{values\_to =} \StringTok{"logzinc"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{st\_as\_sf}\NormalTok{() }\SpecialCharTok{|\textgreater{}} \FunctionTok{ggplot}\NormalTok{() }\SpecialCharTok{+} \FunctionTok{geom\_sf}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{col =}\NormalTok{ logzinc), }\AttributeTok{size =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{facet\_wrap}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{sim, }\AttributeTok{nrow =} \DecValTok{1}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_viridis\_c}\NormalTok{(}\AttributeTok{option =} \StringTok{"plasma"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{02_krigeage_files/figure-beamer/simu_meuse-1.pdf}}
+
+\begin{mpecallout}[rouge]{}
+
+\begin{description}
+\tightlist
+\item[Les simulations permettent de revenir à l'échelle d'origine sans
+biais]
+\(\exp\) des simulations de \(\log(\text{zinc})\), alors que
+\(\exp(\widehat{Z})\) n'est pas le prédicteur optimal du zinc.
+\end{description}
+
+\end{mpecallout}
+\end{frame}
+
+\section{Conclusion}\label{conclusion}
+
+\begin{frame}{Limites}
+\protect\phantomsection\label{limites-1}
+\begin{block}{Le plug-in}
+\protect\phantomsection\label{le-plug-in}
+On estime la covariance, puis on l'injecte dans les formules comme si
+elle était connue.
+
+\begin{mpecallout}[rouge]{}
+
+La variance de krigeage plug-in ne tient pas compte de l'incertitude sur
+\(\widehat{C}\) : elle \textcolor{rouge}{sous-estime} l'incertitude
+réelle. L'approche bayésienne (INLA) permet de propager cette
+incertitude.
+
+\end{mpecallout}
+\end{block}
+
+\begin{block}{Et si les données ne sont pas gaussiennes ?}
+\protect\phantomsection\label{et-si-les-donnuxe9es-ne-sont-pas-gaussiennes}
+\begin{itemize}
+\tightlist
+\item
+  Le BLUP reste valable, mais sans intervalles exacts.
+\item
+  Souvent préférable : transformer (log, Box-Cox) ou utiliser un modèle
+  hiérarchique (GLM spatial, voir INLA).
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{En pratique}
+\protect\phantomsection\label{en-pratique}
+Voir le
+\href{https://marieetienne.github.io/statspat/01_pluies.html\#/title-slide}{TP}
+sur les pluies en Suisse.
+\end{frame}
+
+\begin{frame}{Références}
+\protect\phantomsection\label{ruxe9fuxe9rences}
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-cressie2015statistics}
+Cressie, Noel. 2015. \emph{Statistics for Spatial Data}. John Wiley \&
+Sons.
+
+\bibitem[\citeproctext]{ref-gaetan2010spatial}
+{Gaetan, Carlo, Xavier Guyon, et al.} 2010. \emph{Spatial Statistics and
+Modeling}. Vol. 90. Springer.
+
+\end{CSLReferences}
+\end{frame}
+
+
+
+
+\end{document}

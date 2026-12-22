@@ -1,0 +1,932 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+  ignorenonframetext,
+  aspectratio=32,
+  t]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+\usepackage{caption}
+% Make caption package work with longtable
+\makeatletter
+\def\fnum@table{\tablename~\thetable}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+% mpe-beamer-theme.tex — thème Beamer reprenant mpe_pres_revealjs.css
+% À inclure via  include-in-header: mpe-beamer-theme.tex
+
+%% ---------- Couleurs (classes du CSS) ----------
+\definecolor{jaune}{HTML}{F1D763}
+\definecolor{jauneb}{HTML}{FDC455}
+\definecolor{orange}{HTML}{F7A913}
+\definecolor{rouge}{HTML}{C94326}
+\definecolor{vert}{HTML}{1F908E}
+\definecolor{bleu}{HTML}{33658A}
+\definecolor{bleuf}{HTML}{0C324E}
+\definecolor{clair}{HTML}{99B6B2}
+\definecolor{alea}{HTML}{398D55}
+\definecolor{fixe}{HTML}{33658A}
+\definecolor{lien}{HTML}{B40F20}
+\definecolor{care}{HTML}{B40F20}
+\definecolor{highlight}{HTML}{B40F20}
+\definecolor{calloutbg}{HTML}{F0F2F0}
+\definecolor{tabgris}{HTML}{E4E8E4}
+
+%% ---------- Polices : Latin Modern (fournie avec toute distribution TeX) ----------
+% Texte en Latin Modern Sans, maths en Latin Modern classique.
+% Polices chargées par nom de fichier : fonctionne aussi avec TinyTeX /
+% dans un conteneur Docker, sans dépendre de fontconfig.
+% Alternative sobre type Helvetica : décommenter le bloc TeX Gyre Heros.
+\usepackage{iftex}
+\ifPDFTeX\else
+  \usepackage{fontspec}
+  \setsansfont{lmsans10-regular.otf}[
+    BoldFont       = lmsans10-bold.otf,
+    ItalicFont     = lmsans10-oblique.otf,
+    BoldItalicFont = lmsans10-boldoblique.otf]
+  % \setsansfont{texgyreheros-regular.otf}[Scale=0.92,
+  %   BoldFont = texgyreheros-bold.otf, ItalicFont = texgyreheros-italic.otf,
+  %   BoldItalicFont = texgyreheros-bolditalic.otf]
+  \setmonofont{lmmono10-regular.otf}[
+    BoldFont = lmmonolt10-bold.otf, ItalicFont = lmmono10-italic.otf]
+\fi
+\usefonttheme[onlymath]{serif}
+
+%% ---------- Couleurs Beamer ----------
+\setbeamercolor{normal text}{fg=black!85}
+\setbeamercolor{structure}{fg=bleu}
+\setbeamercolor{frametitle}{fg=rouge,bg=}              % h2 du CSS
+\setbeamercolor{title}{fg=bleu}
+\setbeamercolor{subtitle}{fg=vert}
+\setbeamercolor{author}{fg=bleuf}
+\setbeamercolor{institute}{fg=vert}
+\setbeamercolor{date}{fg=gray}
+\setbeamercolor{section title}{fg=bleu}                % h1 du CSS
+\setbeamercolor{block title}{fg=bleuf,bg=}             % h3 du CSS
+\setbeamercolor{block body}{bg=}
+\setbeamercolor{item}{fg=rouge}
+\setbeamercolor{alerted text}{fg=lien}
+\setbeamercolor{caption name}{fg=bleu}
+\setbeamercolor{page number in head/foot}{fg=gray}
+
+\setbeamerfont{frametitle}{size=\large}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{caption}{size=\scriptsize,shape=\itshape}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{caption}[default]
+\setbeamertemplate{footline}{%
+  \hfill\usebeamercolor[fg]{page number in head/foot}%
+  \scriptsize\insertframenumber\,/\,\inserttotalframenumber\hspace*{1.2em}%
+  \vspace*{1.2ex}}
+
+% Page de section (équivalent des slides "# Titre" en revealjs)
+\setbeamertemplate{section page}{%
+  \vspace*{\fill}
+  \begin{center}
+    {\usebeamercolor[fg]{section title}\usebeamerfont{title}\insertsectionhead\par}
+    \vspace{1ex}{\color{orange}\rule{0.4\linewidth}{1.5pt}}
+  \end{center}
+  \vspace*{\fill}}
+
+\AtBeginDocument{\hypersetup{colorlinks=true,urlcolor=lien,linkcolor=.}}
+
+%% ---------- Callouts (callout-note & co) ----------
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\tcbset{mpecalloutstyle/.style={enhanced, frame hidden, colback=calloutbg,
+    arc=0pt, outer arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+    before skip=4pt, after skip=6pt}}
+\newenvironment{mpecallout}[2][rouge]{%
+  \tcolorbox[mpecalloutstyle, borderline west={4pt}{0pt}{#1}]%
+  \if\relax\detokenize{#2}\relax\else
+    {\color{#1}\usebeamerfont{block title}#2\par}\smallskip
+  \fi}{\endtcolorbox}
+
+%% ---------- Barre d'onglets (panel-tabset) ----------
+\newcommand{\qtab}[1]{{\setlength{\fboxsep}{2.5pt}%
+  \colorbox{tabgris}{\strut\scriptsize\color{bleuf}#1}}}
+\newcommand{\qtabactive}[1]{{\setlength{\fboxsep}{2.5pt}%
+  \colorbox{rouge}{\strut\scriptsize\color{white}\bfseries #1}}}
+\newcommand{\qtabsep}{\hspace{2pt}\allowbreak}
+\newenvironment{qtabbar}{\par\vspace*{-0.8ex}\noindent\raggedright}%
+  {\par\vspace{-0.9ex}\noindent{\color{rouge}\rule{\linewidth}{0.6pt}}\par\medskip}
+
+%% ---------- Macros mathématiques (bloc ::: hidden de la version revealjs) ----------
+\providecommand\R{{\mathbb{R}}}
+\providecommand\Xbf{{\boldsymbol{X}}}
+\providecommand\norm[1]{\lVert#1\rVert}
+\providecommand\xcol[1]{\boldsymbol{x}^{#1}}
+\providecommand\xrow[1]{\boldsymbol{x}_{#1}}
+\providecommand\xbf{\boldsymbol{x}}
+\providecommand\ybf{\boldsymbol{y}}
+% Macros du cours de statistique spatiale
+\providecommand\E{{\mathbb{E}}}
+\renewcommand\P{{\mathbb{P}}}   % \P existe déjà en LaTeX (pied-de-mouche)
+\providecommand\Cov{{\mathbb{C}\text{ov}}}
+\providecommand\Var{{\mathbb{V}\text{ar}}}
+\providecommand\Zchap{\widehat{Z}}
+\providecommand\un{\mathbf{1}}
+% \class{couleur}{...} (extension HTML de MathJax) -> texte coloré en LaTeX
+\providecommand\class[2]{\textcolor{#1}{#2}}
+% Macro de bordure de flextable : définie ici car sa définition (avec #1)
+% dans une frame beamer fait planter LaTeX ; le filtre la retire des tableaux.
+\providecommand{\ascline}[3]{\noalign{\global\arrayrulewidth #1}\arrayrulecolor[HTML]{#2}\cline{#3}}
+
+%% ---------- Taille maximale des figures ----------
+% Les figures sont réduites pour tenir dans \mpefigmaxh de la hauteur de texte
+% (et dans la largeur de la colonne). Modifier la fraction si besoin, ou
+% localement dans une slide :  `\renewcommand{\mpefigmaxh}{0.4}`{=latex}
+\newcommand{\mpefigmaxh}{0.6}
+\makeatletter
+\AtBeginDocument{%
+  \@ifundefined{pandocbounded}{}{%
+    \renewcommand*\pandocbounded[1]{%
+      \sbox\pandoc@box{#1}%
+      \Gscale@div\@tempa{\mpefigmaxh\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+      \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+      \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
+      \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+      \else\usebox{\pandoc@box}\fi}}%
+  \@ifundefined{maxheight}{}{%
+    \def\maxheight{\ifdim\Gin@nat@height>\mpefigmaxh\textheight
+      \mpefigmaxh\textheight\else\Gin@nat@height\fi}}%
+}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Géostatistique},
+  pdfauthor={Marie-Pierre Etienne},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{\texorpdfstring{Géostatistique}{Géostatistique}}
+\author{Marie-Pierre Etienne}
+\date{2026-12-21}
+\institute{https://marieetienne.github.io/statspat}
+
+\begin{document}
+\frame{\titlepage}
+
+
+\section{Introduction}\label{introduction}
+
+\begin{frame}{Sources}
+\protect\phantomsection\label{sources}
+Ce cours est construit principalement à partir de celui de Lilane Bel et
+du livre de {Gaetan et al.} (2010)
+\end{frame}
+
+\begin{frame}{Exemple illustratif}
+\protect\phantomsection\label{exemple-illustratif}
+La température en France
+
+\pandocbounded{\includegraphics[keepaspectratio]{02_geostat_files/figure-beamer/unnamed-chunk-1-1.pdf}}
+\end{frame}
+
+\begin{frame}{Géostatistique}
+\protect\phantomsection\label{guxe9ostatistique}
+\pandocbounded{\includegraphics[keepaspectratio]{02_geostat_files/figure-beamer/geostatvisu-1.pdf}}
+
+\begin{itemize}
+\tightlist
+\item
+  Domaine continu : \(D \subset \mathbb{R}^2\).
+\item
+  Processus stochastique : \(Z = \{Z(s)\}_{s \in D}\)
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Collection de variables aléatoires indexées par \(s \in D\).
+  \item
+    Données \(Z(s_1), Z(s_2), \ldots, Z(s_n)\) observés.
+  \end{itemize}
+\end{itemize}
+
+\begin{block}{Objectifs :}
+\protect\phantomsection\label{objectifs}
+\begin{itemize}
+\tightlist
+\item
+  Prédiction \(\widehat{Z}(s_0)\) de \(Z(s_0)\) ou intégrale
+  \(\int_B Z(s)ds\).
+\item
+  Estimation de la loi de \(Z(s)\) ou d'une fonctionnelle
+  \(\varphi(Z(s))\).
+\item
+  Estimation des relations de dépendance entre \(Z(s_i)\).
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Intuition}
+\protect\phantomsection\label{intuition}
+\begin{itemize}
+\tightlist
+\item
+  Que veut on prendre en compte ?
+\item
+  Quid des répétitions ?
+\item
+  Que peut-on espérer estimer, comprendre ?
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Estimation de la moyenne}
+\protect\phantomsection\label{estimation-de-la-moyenne}
+\begin{block}{Hypothèses}
+\protect\phantomsection\label{hypothuxe8ses}
+\begin{itemize}
+\tightlist
+\item
+  \(E(Z(s)) = \mu \quad \forall s \in D\)
+\item
+  \(\text{cov}(Z(s_i), Z(s_j)) = c_{ij}\)
+\end{itemize}
+\end{block}
+
+\begin{block}{Estimation}
+\protect\phantomsection\label{estimation}
+\begin{itemize}
+\tightlist
+\item
+  Observations : \(Z(s_1), Z(s_2), \ldots, Z(s_n)\).
+\item
+  Estimation de \(E(Z(s)) = \mu\) ?
+\end{itemize}
+\end{block}
+
+\begin{block}{Contraintes}
+\protect\phantomsection\label{contraintes}
+\begin{itemize}
+\tightlist
+\item
+  Estimateur linéaire :
+  \(\widehat{\mu} = \sum_{i=1}^n \lambda_i Z(s_i)\).
+\item
+  Sans biais : \(\text{E}(\widehat{\mu}) = \mu\).
+\item
+  Variance minimale : \(\text{Var}(\widehat{\mu} - \mu)\).
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Estimation de la moyenne}
+\protect\phantomsection\label{estimation-de-la-moyenne-1}
+\begin{itemize}
+\item
+  Si \(\widehat{\mu}\) est sans biais alors
+\item
+  Quelle est la conséquence de l'hypothèse de variance minimale ?
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Solution : Best Linear Unbiased Estimator (BLUE)}
+\protect\phantomsection\label{solution-best-linear-unbiased-estimator-blue}
+\begin{itemize}
+\tightlist
+\item
+  Minimisation :
+  \[\min \sum_{i,j=1}^n \lambda_i \lambda_j c_{ij} \quad ; \quad \sum_{i=1}^n \lambda_i = 1\]
+\end{itemize}
+
+Utiliser la méthode du multiplicateur de Lagrange et montrer qu'on
+cherche à résoudre le système linéaire
+
+\[\begin{pmatrix}
+  c_{11} & c_{12} & \dots & c_{1n} & 1 \\
+  c_{21} & c_{22} & \dots & c_{2n} & 1 \\
+  \vdots & \vdots & \ddots & \vdots & \vdots \\
+  c_{n1} & c_{n2} & \dots & c_{nn} & 1 \\
+  1 & 1 & \dots & 1 & 0
+  \end{pmatrix}
+  \begin{pmatrix}
+  \lambda_1 \\
+  \lambda_2 \\
+  \vdots \\
+  \lambda_n \\
+  m
+  \end{pmatrix} =
+  \begin{pmatrix}
+  0 \\
+  0 \\
+  \vdots \\
+  0 \\
+  1
+  \end{pmatrix}\]
+
+\textcolor{rouge}{Conclusion si \(c_{ij}\) connus, on peut estimer la
+moyenne}
+
+Encore faut il pouvoir estimer la covariance
+\end{frame}
+
+\begin{frame}{Spécificité des données spatiales}
+\protect\phantomsection\label{spuxe9cificituxe9-des-donnuxe9es-spatiales}
+\begin{itemize}
+\item
+  on a souvent une seule réalisation du processus spatial
+\item
+  Il faut avoir des hypothèses de régularité spatial pour espérer dire
+  des choses à partir d'une réalisation
+\end{itemize}
+\end{frame}
+
+\section{Processus du second ordre}\label{processus-du-second-ordre}
+
+\begin{frame}{Définitions}
+\protect\phantomsection\label{duxe9finitions}
+\begin{itemize}
+\tightlist
+\item
+  \(Z\) est un processus du second ordre si
+  \(\forall s \in D, \text{E}(Z(s)^2) < \infty\).
+\item
+  La moyenne de \(Z\) est la fonction \begin{align*}
+    m : D & \to {\mathbb{R}}\\
+      s & \to m(s) = {\mathbb{E}}(Z(s)))
+   \end{align*}
+\item
+  La covariance de \(Z\) est la fonction \begin{align*}
+    c : D\times D & \to {\mathbb{R}}\\
+      (s,t) & \to c(s,t) = {\mathbb{C}\text{ov}}(Z(s), Z(t))
+   \end{align*}
+\end{itemize}
+
+\textbf{Propriété} Une fonction de covariance est semi définie positive
+i.e.
+
+\[\forall a\in {\mathbb{R}}^n, \sum_{i,j}^n a_i a_j C(s_i, s_j)\geq 0\]
+Idée de preuve : Regarder
+\({\mathbb{V}\text{ar}}(\sum_{i=1}^n a_i Z(s_i))\)
+
+\begin{itemize}
+\tightlist
+\item
+  \(Z\) est un processus gaussien si pour toute partie finie
+  \(S \subset D\) et toute suite réelle \(a = (a_s , s\in S)\),
+  \(\sum_{s\in S} a_s Z(s)\) est une variable gaussienne.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Processus stationnaire}
+\protect\phantomsection\label{processus-stationnaire}
+\begin{block}{Définition}
+\protect\phantomsection\label{duxe9finition}
+Un processus de second ordre \(Z\) est stationnaire sur
+\(D\subset {\mathbb{R}}^d\) si
+
+\begin{enumerate}
+\tightlist
+\item
+  Moyenne constante : \(\forall s\in D, \quad m(s) = \mu\).
+\item
+  Covariance invariante par translation : \[\forall (s, t)\in D^2
+  c(s,t) = C(t - s) \quad \text{ou} \forall h; s+h \in D,  \quad c(s,s+h) = C(h)\]
+\end{enumerate}
+\end{block}
+
+\begin{block}{Isotropie}
+\protect\phantomsection\label{isotropie}
+Un processus est isotrope si \(C(h)\) dépend uniquement de \(\|h\|\) i.e
+\[C(h) = C(\|h\|)\]
+\end{block}
+\end{frame}
+
+\begin{frame}{Stationarité des accroissements}
+\protect\phantomsection\label{stationarituxe9-des-accroissements}
+\(Z\) est un processus à accroissements stationnaires si les
+accroissements de \(Z\) sont stationnaires au second ordre, i.e.
+\[{\mathbb{E}}(Z(s + h) − Z(s)) = 0\]
+\[{\mathbb{V}\text{ar}}(Z(s + h) − Z(s)) = 2\gamma(h)\] La stationnarité
+du second ordre implique la stationnarité des accroissements.
+
+La classe des processus à accroissement stations est donc plus \ldots..
+que la classe des processus de second ordre. \#\#\# Exemple
+
+Que dire du mouvement Brownien sur \({\mathbb{R}}\)
+\end{frame}
+
+\section{Variogramme}\label{variogramme}
+
+\begin{frame}{Définition}
+\protect\phantomsection\label{duxe9finition-1}
+Le semi-variogramme d'un processus à accroissements stattionnaire est
+défini comme :
+\[\gamma(h) = \frac{1}{2} {\mathbb{V}\text{ar}}(Z(s+h) - Z(s))\]
+
+\begin{block}{Propriétés}
+\protect\phantomsection\label{propriuxe9tuxe9s}
+\begin{itemize}
+\tightlist
+\item
+  \(\gamma(h) \geq 0\), \(\gamma(0) = 0\), \(\gamma(-h) = \gamma(h)\).
+\item
+  Si \(Z\) est stationnaire de second ordre :
+  \[\gamma(h) = C(0) - C(h)\]
+\item
+  si \(lim_{|h|\to \infty} \gamma(h) = \ell < +\infty\) alors le
+  processus est stationnaire du second ordre et \(\ell = C(0)\)
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Variogrammes classiques}
+\protect\phantomsection\label{variogrammes-classiques}
+\begin{enumerate}
+\item
+  \textbf{Pépitique} : \(\gamma(h) = C\)
+\item
+  \textbf{Exponentiel} : \(\gamma(h) = C(1 - \exp(-\|h\|/\rho))\).
+\item
+  \textbf{Sphérique} : \[\gamma(h) = \begin{cases}
+  C \left( \frac{3}{2} \frac{\|h\|}{\rho} - \frac{1}{2} \left(\frac{\|h\|}{\rho}\right)^3 \right) & \text{si } \|h\| \leq \rho \\
+  C & \text{si } \|h\| > \rho
+  \end{cases}\]
+\item
+  \textbf{Gaussien} : \(\gamma(h) = C(1 - \exp(-\|h\|^2/\rho))\).
+\item
+  \textbf{Puissance} :
+  \(\gamma(h) =  C\left | h\right|^\alpha,  \alpha < 2\)
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Un variogramme particulier}
+\protect\phantomsection\label{un-variogramme-particulier}
+\textbf{Classe de Matèrn}
+
+\[ \gamma(h) = C\left [ 1 - \frac{1}{2^{\nu -1}\Gamma(\nu)}\left(\frac{\sqrt{2\nu }h}{\rho}\right)K_{\nu}\left(\frac{\sqrt{2\nu }h}{\rho}\right)\right]\]
+\(K_{\nu}\) fonction de Bessel modifiée de 3ème espèce, d'ordre \(\nu\)
+
+\(\nu\) paramètre qui règle la régularité en 0.
+
+\begin{itemize}
+\tightlist
+\item
+  \(\nu\) = 1/2 : modèle exponentiel
+\item
+  \(\nu\to \infty\)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Effet des paramètres}
+\protect\phantomsection\label{effet-des-paramuxe8tres}
+\begin{itemize}
+\tightlist
+\item
+  palier \(C = \lim_{h \to \infty} \gamma(h)\)\}
+\item
+  échelle \(\rho\)
+\item
+  portée
+  \(\widetilde{\rho} \mbox{ t.q. } \|h\| \ge \widetilde{\rho} \rightarrow C - \gamma(h) \le \varepsilon\)
+\item
+  pépite \(\tau = \lim_{h \to 0} \gamma(h)\)
+\end{itemize}
+
+\pandocbounded{\includegraphics[keepaspectratio]{02_geostat_files/figure-beamer/unnamed-chunk-2-1.pdf}}
+\end{frame}
+
+\begin{frame}{Effet des paramètres}
+\protect\phantomsection\label{effet-des-paramuxe8tres-1}
+\begin{itemize}
+\item
+  Le palier : S'il est fini, le processus \(Z\) est stationnaire du
+  second ordre et \[ C = \mbox{Var}(Z(s))\]
+\item
+  L'échelle : Règle la vitesse à laquelle le variogramme rejoint le
+  palier. Donne une idée de l'horizon de dépendance du processus.
+\item
+  La portée est la distance à partir de laquelle la corrélation est
+  nulle ou négligeable
+\item
+  La pépite donne la régularité du processus
+
+  \begin{itemize}
+  \tightlist
+  \item
+    si \(\tau\neq 0\) le processus est très irrégulier (bruit blanc,
+    erreur de mesure)
+  \item
+    si \(\tau=0\), la régularité du variogramme en 0 (paramètre \(\nu\)
+    dans le variogramme de Matern)
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\section{Estimation du variogramme}\label{estimation-du-variogramme}
+
+\begin{frame}{Intuition}
+\protect\phantomsection\label{intuition-1}
+\begin{itemize}
+\tightlist
+\item
+  Quelles données pour le variogramme
+\item
+  Comment peut-on s'y prendre
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Nuée Variographique}
+\protect\phantomsection\label{nuuxe9e-variographique}
+\[\gamma(h) =\frac{1}{2} {\mathbb{V}\text{ar}}(Z(s+h) - Z(s)) = \frac{1}{2} {\mathbb{E}}( (Z(s+h) - Z(s))^2 )\]
+
+On cherche donc à associer à chaque \(h\),
+\(0.5 {\mathbb{E}}( (Z(s+h) - Z(s))^2 )\), on va approcher cette
+espérance par \(0.5 \left (Z(s_i)- Z(s_j) \right)^2\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{temp\_df }\OtherTok{\textless{}{-}}\NormalTok{ temp\_df }\SpecialCharTok{|\textgreater{}} \FunctionTok{st\_transform}\NormalTok{(}\AttributeTok{crs =} \StringTok{"EPSG:2154"}\NormalTok{ )}
+\NormalTok{vario.cloud }\OtherTok{=} \FunctionTok{variogram}\NormalTok{(temp\_moy}\SpecialCharTok{\textasciitilde{}}\DecValTok{1}\NormalTok{, }\AttributeTok{data =}\NormalTok{ temp\_df, }\AttributeTok{cloud =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{vario.cloud }\SpecialCharTok{|\textgreater{}} \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{dist, }\AttributeTok{y =}\NormalTok{gamma)) }\SpecialCharTok{+} \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+} \FunctionTok{ggtitle}\NormalTok{(}\StringTok{"Nuée variographique"}\NormalTok{) }
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{02_geostat_files/figure-beamer/nuees-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Variogramme expérimental}
+\protect\phantomsection\label{variogramme-expuxe9rimental}
+\[\widetilde \gamma (d_k) = \frac{1}{2n_c}\sum_{(k-1)\delta \le \|s_i-s_j\| \le k\delta}(Z(s_i)-Z(s_j))^2 \]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{vario.b }\OtherTok{=} \FunctionTok{variogram}\NormalTok{(temp\_moy}\SpecialCharTok{\textasciitilde{}}\DecValTok{1}\NormalTok{, }\AttributeTok{data =}\NormalTok{ temp\_df}
+                    \CommentTok{\# , alpha=c(0,45,90,135)}
+\NormalTok{                    )}
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ vario.b, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{dist, }\AttributeTok{y =}\NormalTok{gamma)) }\SpecialCharTok{+} \FunctionTok{facet\_wrap}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{dir.hor) }\SpecialCharTok{+} \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+} \FunctionTok{ylim}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{28}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{02_geostat_files/figure-beamer/vario_experimental-1.pdf}}
+\end{frame}
+
+\begin{frame}[fragile]{Propriétés du variogramme expérimental}
+\protect\phantomsection\label{propriuxe9tuxe9s-du-variogramme-expuxe9rimental}
+\begin{verbatim}
+* sans biais,
+* sous des conditions de mélange, loi limite gaussienne, $\quad$ variance en $\frac{1}{n}$,
+* ne nécessite pas l'estimation de la moyenne, 
+* si $Z$ est gaussien, somme de $\chi^2(1)$
+\end{verbatim}
+
+\begin{block}{Estimateur robuste}
+\protect\phantomsection\label{estimateur-robuste}
+\[\widetilde \gamma (d_k) = \left\{\frac{1}{2n_c}\sum_{i,j \in C(k)}(Z(s_i)-Z(s_j))^2\right\}^{1/4}\frac{1}{0.457 + \frac{0.494}{n_c}}\]
+\end{block}
+\end{frame}
+
+\begin{frame}{Ajustement du variogramme}
+\protect\phantomsection\label{ajustement-du-variogramme}
+\(\gamma_{\rho,C,\nu,\tau}\) variogramme admissible,
+\((\rho,\nu, C, \tau)\) solution du problème
+\[\min_{\rho,C,\nu,\tau} \sum_{k=1}^K (\gamma_{\rho,C,\nu,\tau}(d_k) - \widetilde \gamma(d_k))^2\]
+
+Autres méthodes possibles : max de vraisemblance, moindres carrés
+généralisés
+\end{frame}
+
+\section{Prédiction : le krigeage}\label{pruxe9diction-le-krigeage}
+
+\begin{frame}{Objectif}
+\protect\phantomsection\label{objectif}
+On observe \(z(s_1),z(s_2),\ldots,z(s_n)\) aux sites
+\(s_1,s_2,\ldots,s_n\) et on veut prédire \(g(Z(s))\), \(s\in D\)
+
+Par exemple
+
+\begin{itemize}
+\tightlist
+\item
+  \(Z(s_0)\), \(s_0\) non observé,
+\item
+  \(\frac{1}{|B|}\int_B Z(s)ds \quad B \mbox{ région de } D\),
+\item
+  \(P(Z(s_0)>\zeta)\)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Prédicteur optimal}
+\protect\phantomsection\label{pruxe9dicteur-optimal}
+Prédire \(Z(s_0)\) sachant \(Z(s_1)=z(s_1),\ldots,Z(s_n)=z(s_n)\)
+
+\textcolor{rouge}{Prédicteur optimal}
+
+Par la propriété de l'espérance conditionnelle, le prédicteur optimal
+est
+
+\[p^{opt}_{s_0}(Z(s_1),\ldots,Z(s_n)) = \mbox{E}\big(Z(s_0)/Z(s_1),\ldots,Z(s_n)\big) \]
+puisqu'il minimise le risque quadratique
+\[\mbox{E}\big((Z(s_0)-\widehat{Z}(s_0))^2\big)\]
+
+\textcolor{rouge}{Prédicteur linéaire optimal (BLUP)}
+\[p^* = \alpha + \sum_{i=1}^n\lambda_i Z(s_i)\] Si \(Z\) gaussien,
+\(p^{opt}=p^*\)
+
+Solution
+
+\begin{align*}
+\lambda &= C^{-1}c \qquad C_{i,j} = \mbox{cov}\big(Z(s_i),Z(s_j)\big)
+                 \quad c_i = \mbox{cov}\big(Z(s_0),Z(s_i)\big)\\
+     \alpha  = & \mbox{E}(Z(s_0)) - \sum_{i=1}^n\lambda_i \mbox{E}(Z(s_i))
+\end{align*}
+\end{frame}
+
+\begin{frame}{Krigeage simple}
+\protect\phantomsection\label{krigeage-simple}
+Supposons \(C\) et \(m(s)\) connues
+\[\widehat{Z(s_0)} = \; c^T C^{-1}(Z-m) + m(s_0)\] Variance de krigeage
+\[\sigma^2_{SK} = \sigma^2(s_0) - c^TC^{-1}c\] Si \(s_0=s_i\), alors
+\[\widehat{Z(s_i)}=Z(s_i)\]
+
+Il faut estimer \(C\) et \(m(s)\).
+\end{frame}
+
+\begin{frame}{Krigeage universel}
+\protect\phantomsection\label{krigeage-universel}
+Hypothèses : \(Z(s) = X\beta + \epsilon(s)\),
+
+On cherche \(\widehat{Z}(s_0) = \sum_{i=1}^n\lambda_iZ(s_i)\)\} avec
+\[E(\widehat{Z}(s_0)) = E(Z(s_0)) \mbox{ et }  E(\widehat{Z}(s_0) - Z(s_0))^2 \mbox{ minimum}\]
+
+Covariance : \(C(h) = Cov(Z(s+h),Z(s))\), \(\boldsymbol{\Sigma}\) the
+covariance matrix (\(\Sigma_{ij}= C(s_j-s_i)\)), \(\boldsymbol{c_0}\)
+the covariance vector (\(c_j =C(s_o-s_j)\))
+
+Proposition :
+
+\[\widehat{Z}(s_0) = \left \lbrace \boldsymbol{c_0}^T \boldsymbol{\Sigma}^{-1} + (X_0 - X^T \boldsymbol{\Sigma}^{-1} \boldsymbol{c_0})^T (X^T \boldsymbol{\Sigma}^{-1} X)^{-1} X^T  \boldsymbol{\Sigma}^{-1}  \right\rbrace Z\]
+\[\tau^2(s_0) = \sigma_0^2 -  \mathbf{c_0}^T \mathbf{\Sigma}^{-1} \mathbf{c_0} 
++  \left( X_0 -  \mathbf{X}^T \mathbf{\Sigma}^{-1} \mathbf{c_0} \right)^T 
+\left(  \mathbf{X}^T \mathbf{\Sigma}^{-1} \mathbf{X} \right)^{-1} 
+\left( X_0 -  \mathbf{X}^T \mathbf{\Sigma}^{-1} \mathbf{c_0} \right)\]
+
+\textcolor{rouge}{Remarques}
+
+\begin{enumerate}
+\tightlist
+\item
+  On n'a pas forcément \(0 \le \lambda_i \le 1\)
+\item
+  Si \(s_0 \in \{ s_1,\ldots s_n\}\) alors \(\lambda_i = 1\),
+  \(\lambda_j=0\), \(j\neq i\)\}, et \(\sigma_K^2(s_i)=0\)
+\item
+  les poids de krigeage \(\lambda_i\) dépendent de la disposition des
+  sites de données, de la localisation du site de prédiction, du nombre
+  de données et de la fonction variogramme.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{En pratique}
+\protect\phantomsection\label{en-pratique}
+Voir le
+\href{https://marieetienne.github.io/statspat/01_pluies.html\#/title-slide}{TD}
+\end{frame}
+
+\begin{frame}{Références}
+\protect\phantomsection\label{ruxe9fuxe9rences}
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-gaetan2010spatial}
+{Gaetan, Carlo, Xavier Guyon, et al.} 2010. \emph{Spatial Statistics and
+Modeling}. Vol. 90. Springer.
+
+\end{CSLReferences}
+\end{frame}
+
+
+
+
+\end{document}
