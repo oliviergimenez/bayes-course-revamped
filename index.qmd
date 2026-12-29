@@ -11,28 +11,24 @@ execute:
 
 # Description du cours
 
-Ce cours présente des techniques statistiques pour représenter des données spatiales.La spécificité de celles-ci réside dans la structure de dépendance qui dépend d'une notion de proximité. On distingue différents type de données spatiales
-
-- des mesures sur un support continu
-- des mesures associées à des régions géographiques
-- des localisations d'évènement.
-
-Ces différents types de données nécessites des représentations statistique différentes. De plus, les questions que l'on aborde avec ce type de données sont elles aussi assez spécifiques.
-
-S'agissant de mesure sur un support continu, on va souvent vouloir prédire une valeur en un site non observé, en fonction des observations. Ceci sera également souvent le cas lorsque l'on traite des données régionales. Lorsque l'on observe des positions d'vènements, on voudra le plus souvent comprendre la strure responsable de la répartition des points
+Blabla.
 
 # Contenu
 
-- **Géostastique** les méthodes classiques pour les mesures sur des supports continue
-
-- **Données sur réseaux** pour représenter les données associées à des régions
-
-- **Processus ponctuels** pour modéliser les semis de points
-
-Le cours mettra un accent particulier sur la mise en oeuvre de ces méthodes sur des cas concrets.
-
-À la fin du cours, les étudiants seront compétents dans la modélisation classique des données spatiales.
+- [1. An introduction to Bayesian inference](motivations.qmd)
+- [2. The likelihood](likelihood.qmd)
+- [3. Analyses by hand](example.qmd)
+- [4. A detour with priors](priors.qmd)
+- [5. Markov chains Monte Carlo (MCMC)](mcmc.qmd)
+- [6. Bayesian analyses in R with JAGS](jagsbrms.qmd)
+- [7. Contrast scientific hypotheses with model selection](modelselection.qmd)
+- [8. Heterogeneity and multilevel models (aka mixed models)](mixedmodels.qmd)
+- [9. Conclusions](conclusions.qmd)
 
 # Organisation du cours
 
-- 20h de Cours/TP
+Blabla.
+
+<!-- ## Additional versions -->
+
+<!-- [Practicals, scripts and recordings](https://oliviergimenez.github.io/bayesian-stats-with-R/) -->

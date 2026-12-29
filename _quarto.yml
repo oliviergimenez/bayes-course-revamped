@@ -19,22 +19,22 @@ website:
             href: references_statspat.qmd
       - text: "Lectures"
         menu: 
-          - href: 01_intro.qmd
-          - href: 02_krigeage.qmd
-          - href: 03_lattice.qmd
-          - text: "---"
-          - text: "PDF"
-          - text: "Introduction (PDF)"
-            href: 01_intro.pdf
-          - text: "Krigeage (PDF)"
-            href: 02_krigeage.pdf
-          - text: "Modèles sur grille (PDF)"
-            href: 03_lattice.pdf
-
-      - text: "Practicals"
-        menu: 
-          - href: 01_tp_sf.qmd
-          - href: 01_pluies.qmd
+          - href: motivations.qmd
+      #     - href: 02_krigeage.qmd
+      #     - href: 03_lattice.qmd
+      #     - text: "---"
+      #     - text: "PDF"
+      #     - text: "Introduction (PDF)"
+      #       href: 01_intro.pdf
+      #     - text: "Krigeage (PDF)"
+      #       href: 02_krigeage.pdf
+      #     - text: "Modèles sur grille (PDF)"
+      #       href: 03_lattice.pdf
+      # 
+      # - text: "Practicals"
+      #   menu: 
+      #     - href: 01_tp_sf.qmd
+      #     - href: 01_pluies.qmd
 
 format:
   html:
@@ -42,5 +42,4 @@ format:
     css: styles.css
     toc: true
 
-editor: visual
-
+editor: source

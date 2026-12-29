@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Olivier Gimenez">
-<meta name="dcterms.date" content="2026-12-22">
+<meta name="dcterms.date" content="2026-12-29">
 
 <title>Introduction to Bayesian statistics with R</title>
 <style>
@@ -120,45 +120,8 @@ ul.task-list li input[type="checkbox"] {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-lectures">    
         <li>
-    <a class="dropdown-item" href="./01_intro.html">
- <span class="dropdown-text">Introduction</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./02_krigeage.html">
- <span class="dropdown-text">Prédiction spatiale : le krigeage</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./03_lattice.html">
- <span class="dropdown-text">Données spatiales sur réseau</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">PDF</li>
-        <li>
-    <a class="dropdown-item" href="./01_intro.pdf">
- <span class="dropdown-text">Introduction (PDF)</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./02_krigeage.pdf">
- <span class="dropdown-text">Krigeage (PDF)</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./03_lattice.pdf">
- <span class="dropdown-text">Modèles sur grille (PDF)</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-practicals" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Practicals</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-practicals">    
-        <li>
-    <a class="dropdown-item" href="./01_tp_sf.html">
- <span class="dropdown-text">TD1 -Manipulation de données spatiales avec R</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./01_pluies.html">
- <span class="dropdown-text">TD2 - Statistique Spatiale</span></a>
+    <a class="dropdown-item" href="./motivations.html">
+ <span class="dropdown-text">1. An introduction to Bayesian inference</span></a>
   </li>  
     </ul>
   </li>
@@ -213,7 +176,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 22, 2026</p>
+      <p class="date">December 29, 2026</p>
     </div>
   </div>
   
@@ -227,30 +190,27 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="description-du-cours" class="level1">
 <h1>Description du cours</h1>
-<p>Ce cours présente des techniques statistiques pour représenter des données spatiales.La spécificité de celles-ci réside dans la structure de dépendance qui dépend d’une notion de proximité. On distingue différents type de données spatiales</p>
-<ul>
-<li>des mesures sur un support continu</li>
-<li>des mesures associées à des régions géographiques</li>
-<li>des localisations d’évènement.</li>
-</ul>
-<p>Ces différents types de données nécessites des représentations statistique différentes. De plus, les questions que l’on aborde avec ce type de données sont elles aussi assez spécifiques.</p>
-<p>S’agissant de mesure sur un support continu, on va souvent vouloir prédire une valeur en un site non observé, en fonction des observations. Ceci sera également souvent le cas lorsque l’on traite des données régionales. Lorsque l’on observe des positions d’vènements, on voudra le plus souvent comprendre la strure responsable de la répartition des points</p>
+<p>Blabla.</p>
 </section>
 <section id="contenu" class="level1">
 <h1>Contenu</h1>
 <ul>
-<li><p><strong>Géostastique</strong> les méthodes classiques pour les mesures sur des supports continue</p></li>
-<li><p><strong>Données sur réseaux</strong> pour représenter les données associées à des régions</p></li>
-<li><p><strong>Processus ponctuels</strong> pour modéliser les semis de points</p></li>
+<li><a href="./motivations.html">1. An introduction to Bayesian inference</a></li>
+<li><a href="./likelihood.html">2. The likelihood</a></li>
+<li><a href="./example.html">3. Analyses by hand</a></li>
+<li><a href="./priors.html">4. A detour with priors</a></li>
+<li><a href="./mcmc.html">5. Markov chains Monte Carlo (MCMC)</a></li>
+<li><a href="./jagsbrms.html">6. Bayesian analyses in R with JAGS</a></li>
+<li><a href="./modelselection.html">7. Contrast scientific hypotheses with model selection</a></li>
+<li><a href="./mixedmodels.html">8. Heterogeneity and multilevel models (aka mixed models)</a></li>
+<li><a href="./conclusions.html">9. Conclusions</a></li>
 </ul>
-<p>Le cours mettra un accent particulier sur la mise en oeuvre de ces méthodes sur des cas concrets.</p>
-<p>À la fin du cours, les étudiants seront compétents dans la modélisation classique des données spatiales.</p>
 </section>
 <section id="organisation-du-cours" class="level1">
 <h1>Organisation du cours</h1>
-<ul>
-<li>20h de Cours/TP</li>
-</ul>
+<p>Blabla.</p>
+<!-- ## Additional versions -->
+<!-- [Practicals, scripts and recordings](https://oliviergimenez.github.io/bayesian-stats-with-R/) -->
 
 
 </section>
