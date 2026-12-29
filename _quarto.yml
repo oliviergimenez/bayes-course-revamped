@@ -1,7 +1,9 @@
 project:
-  render: 
-    - "*.qmd"
   type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - slides/*.qmd
 
 website:
   title: "Introduction to Bayesian statistics with R"
@@ -19,9 +21,13 @@ website:
             href: references_statspat.qmd
       - text: "Lectures"
         menu: 
-          - href: motivations.qmd
-      #     - href: 02_krigeage.qmd
-      #     - href: 03_lattice.qmd
+          - href: slides/motivations.qmd
+          - href: slides/likelihood.qmd
+          - href: slides/example.qmd
+          - href: slides/mcmc.qmd
+          - href: slides/modelselection.qmd
+          - href: slides/mixedmodels.qmd
+          - href: slides/conclusions.qmd
       #     - text: "---"
       #     - text: "PDF"
       #     - text: "Introduction (PDF)"

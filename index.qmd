@@ -15,15 +15,15 @@ Blabla.
 
 # Contenu
 
-- [1. An introduction to Bayesian inference](motivations.qmd)
-- [2. The likelihood](likelihood.qmd)
-- [3. Analyses by hand](example.qmd)
-- [4. A detour with priors](priors.qmd)
-- [5. Markov chains Monte Carlo (MCMC)](mcmc.qmd)
-- [6. Bayesian analyses in R with JAGS](jagsbrms.qmd)
-- [7. Contrast scientific hypotheses with model selection](modelselection.qmd)
-- [8. Heterogeneity and multilevel models (aka mixed models)](mixedmodels.qmd)
-- [9. Conclusions](conclusions.qmd)
+- [An introduction to Bayesian inference](slides/motivations.qmd)
+- [The likelihood](slides/likelihood.qmd)
+- [Analyses by hand](slides/example.qmd)
+- [A detour with priors](slides/priors.qmd)
+- [Markov chains Monte Carlo (MCMC)](slides/mcmc.qmd)
+- [Bayesian analyses in R with JAGS](slides/jagsbrms.qmd)
+- [Contrast scientific hypotheses with model selection](slides/modelselection.qmd)
+- [Heterogeneity and multilevel models (aka mixed models)](slides/mixedmodels.qmd)
+- [Conclusions](slides/conclusions.qmd)
 
 # Organisation du cours
 
