@@ -33,17 +33,17 @@ website:
           - text: "The Bayesian approach (PDF)"
             href: slides/01-principles.pdf
           - text: "Markov chain Monte Carlo (MCMC) methods (PDF)"
-          - href: slides/02-mcmc.pdf
+            href: slides/02-mcmc.pdf
           - text: "Practical implementation with JAGS and brms (PDF)"
-          - href: slides/03-implementation.pdf
+            href: slides/03-implementation.pdf
           - text: "Prior distributions (PDF)"
-          - href: slides/04-priors.pdf
+            href: slides/04-priors.pdf
           - text: "Regression and model comparison (PDF)"
-          - href: slides/05-regression.pdf
+            href: slides/05-regression.pdf
           - text: "Generalized linear (mixed) models (PDF)"
-          - href: slides/06-glms.pdf
+            href: slides/06-glms.pdf
           - text: "Conclusions (PDF)"
-          - href: slides/07-conclusions.pdf
+            href: slides/07-conclusions.pdf
       # 
       # - text: "Practicals"
       #   menu: 

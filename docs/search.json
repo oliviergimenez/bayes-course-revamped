@@ -2257,15 +2257,15 @@
     "objectID": "slides/04-priors.html#would-you-believe-a-colleague-who-said-95",
     "href": "slides/04-priors.html#would-you-believe-a-colleague-who-said-95",
     "title": "4. Prior distributions",
-    "section": "",
-    "text": "Lez watershed. Photo by Yann Raulet.\n\nBefore we start fieldwork, a colleague says, “Almost all the coypus here survive the winter.”\nThen two out of six survive.\n. . .\nWhat would you ask your colleague before using that information?"
+    "section": "Would you believe a colleague who said 95%?",
+    "text": "Would you believe a colleague who said 95%?\n\n\n\nLez watershed. Photo by Yann Raulet.\n\nBefore we start fieldwork, a colleague says, “Almost all the coypus here survive the winter.”\nThen two out of six survive.\n\nWhat would you ask your colleague before using that information?"
   },
   {
     "objectID": "slides/04-priors.html#same-proportion-more-animals",
     "href": "slides/04-priors.html#same-proportion-more-animals",
     "title": "4. Prior distributions",
     "section": "Same proportion, more animals",
-    "text": "Same proportion, more animals\nNow imagine we had monitored 57 coypus and 19 survived.\nIn both studies, one third survived. Would you give your colleague’s opinion the same weight in both analyses?\n. . .\nToday we’ll learn how to express that opinion, check its consequences and report how much our conclusion depends on it."
+    "text": "Same proportion, more animals\nNow imagine we had monitored 57 coypus and 19 survived.\nIn both studies, one third survived. Would you give your colleague’s opinion the same weight in both analyses?\n\nToday we’ll learn how to express that opinion, check its consequences and report how much our conclusion depends on it."
   },
   {
     "objectID": "slides/04-priors.html#what-does-a-prior-do",
@@ -2279,7 +2279,7 @@
     "href": "slides/04-priors.html#three-starting-points",
     "title": "4. Prior distributions",
     "section": "Three starting points",
-    "text": "Three starting points\nA reference prior. We might start with a uniform distribution on the survival scale to provide a baseline for comparison.\nA weakly informative prior. We use the biology to downweight extreme values while leaving a broad range of plausible outcomes.\nAn informative prior. Previous studies or elicited judgements give us a location and a defensible measure of uncertainty.\n. . .\nHow informative a prior is also depends on the data and the scale we use."
+    "text": "Three starting points\nA reference prior. We might start with a uniform distribution on the survival scale to provide a baseline for comparison.\nA weakly informative prior. We use the biology to downweight extreme values while leaving a broad range of plausible outcomes.\nAn informative prior. Previous studies or elicited judgements give us a location and a defensible measure of uncertainty.\n\nHow informative a prior is also depends on the data and the scale we use."
   },
   {
     "objectID": "slides/04-priors.html#three-colleagues-three-priors",
@@ -2314,35 +2314,35 @@
     "href": "slides/04-priors.html#now-use-the-full-sample",
     "title": "4. Prior distributions",
     "section": "Now use the full sample",
-    "text": "Now use the full sample\n\nupdate_beta(19, 57)\n#&gt;         prior  A  B  mean below_half\n#&gt; 1  Beta(1, 1) 20 39 0.339     0.9940\n#&gt; 2  Beta(5, 5) 24 43 0.358     0.9907\n#&gt; 3 Beta(20, 1) 39 39 0.500     0.5000\n\n. . .\nLook at the last row. We observed 19 survivors and 38 deaths, yet the posterior is centred at 0.5.\nCan you explain why just by looking at the two beta parameters?"
+    "text": "Now use the full sample\n\nupdate_beta(19, 57)\n#&gt;         prior  A  B  mean below_half\n#&gt; 1  Beta(1, 1) 20 39 0.339     0.9940\n#&gt; 2  Beta(5, 5) 24 43 0.358     0.9907\n#&gt; 3 Beta(20, 1) 39 39 0.500     0.5000\n\n\nLook at the last row. We observed 19 survivors and 38 deaths, yet the posterior is centred at 0.5.\nCan you explain why just by looking at the two beta parameters?"
   },
   {
     "objectID": "slides/04-priors.html#six-analyses-in-one-figure",
     "href": "slides/04-priors.html#six-analyses-in-one-figure",
     "title": "4. Prior distributions",
     "section": "Six analyses in one figure",
-    "text": "Six analyses in one figure\n\n\n\n\n\n\n\n\n\nDashed red is the prior. Solid blue is the posterior. The vertical line marks the observed proportion. Density scales vary by panel."
+    "text": "Six analyses in one figure\n\nDashed red is the prior. Solid blue is the posterior. The vertical line marks the observed proportion. Density scales vary by panel."
   },
   {
     "objectID": "slides/04-priors.html#where-does-the-posterior-mean-sit",
     "href": "slides/04-priors.html#where-does-the-posterior-mean-sit",
     "title": "4. Prior distributions",
     "section": "Where does the posterior mean sit?",
-    "text": "Where does the posterior mean sit?\n\\[\n\\begin{aligned}\n\\mathrm E(\\theta\\mid y)&=\\frac{a+y}{a+b+n}\\\\\n&=\\underbrace{\\frac{a+b}{a+b+n}}_{w}\n\\frac{a}{a+b}\n+\\underbrace{\\frac{n}{a+b+n}}_{1-w}\\frac{y}{n}.\n\\end{aligned}\n\\]\n. . .\nThe posterior mean is a weighted average of the prior mean and the observed proportion.\nHere \\(a+b\\) measures the weight of the beta prior in the mean. It needn’t represent animals anyone actually observed."
+    "text": "Where does the posterior mean sit?\n\\[\n\\begin{aligned}\n\\mathrm E(\\theta\\mid y)&=\\frac{a+y}{a+b+n}\\\\\n&=\\underbrace{\\frac{a+b}{a+b+n}}_{w}\n\\frac{a}{a+b}\n+\\underbrace{\\frac{n}{a+b+n}}_{1-w}\\frac{y}{n}.\n\\end{aligned}\n\\]\n\nThe posterior mean is a weighted average of the prior mean and the observed proportion.\nHere \\(a+b\\) measures the weight of the beta prior in the mean. It needn’t represent animals anyone actually observed."
   },
   {
     "objectID": "slides/04-priors.html#how-quickly-does-the-prior-lose-weight",
     "href": "slides/04-priors.html#how-quickly-does-the-prior-lose-weight",
     "title": "4. Prior distributions",
     "section": "How quickly does the prior lose weight?",
-    "text": "How quickly does the prior lose weight?\n\n\n\n\n\n\n\n\n\nFor Beta(20, 1), the weight drops from \\(21/27\\) to \\(21/78\\). That’s still about 27% in the larger study."
+    "text": "How quickly does the prior lose weight?\n\nFor Beta(20, 1), the weight drops from \\(21/27\\) to \\(21/78\\). That’s still about 27% in the larger study."
   },
   {
     "objectID": "slides/04-priors.html#does-the-choice-change-our-conclusion",
     "href": "slides/04-priors.html#does-the-choice-change-our-conclusion",
     "title": "4. Prior distributions",
     "section": "Does the choice change our conclusion?",
-    "text": "Does the choice change our conclusion?\nWith 19 survivors out of 57, consider the question\n\\[\\Pr(\\theta&lt;0.5\\mid y)=\\;?\\]\n\nBeta(1, 1) gives 99.4%.\nBeta(5, 5) gives 99.1%.\nBeta(20, 1) gives 50%.\n\n. . .\nWhich priors would you defend in a paper? What evidence would you need before including the last one?"
+    "text": "Does the choice change our conclusion?\nWith 19 survivors out of 57, consider the question\n\\[\\Pr(\\theta&lt;0.5\\mid y)=\\;?\\]\n\nBeta(1, 1) gives 99.4%.\nBeta(5, 5) gives 99.1%.\nBeta(20, 1) gives 50%.\n\n\nWhich priors would you defend in a paper? What evidence would you need before including the last one?"
   },
   {
     "objectID": "slides/04-priors.html#your-turn.-a-different-baseline",
@@ -2363,21 +2363,21 @@
     "href": "slides/04-priors.html#a-missing-bird",
     "title": "4. Prior distributions",
     "section": "A missing bird",
-    "text": "A missing bird\nSuppose a ringed dipper has encounter history 101.\n\nIn year 1, we caught and marked it.\nIn year 2, we didn’t see it.\nIn year 3, we saw it again.\n\n. . .\nWhat must have happened in year 2? How would your answer change for a bird with history 100?"
+    "text": "A missing bird\nSuppose a ringed dipper has encounter history 101.\n\nIn year 1, we caught and marked it.\nIn year 2, we didn’t see it.\nIn year 3, we saw it again.\n\n\nWhat must have happened in year 2? How would your answer change for a bird with history 100?"
   },
   {
     "objectID": "slides/04-priors.html#two-processes-behind-one-history",
     "href": "slides/04-priors.html#two-processes-behind-one-history",
     "title": "4. Prior distributions",
     "section": "Two processes behind one history",
-    "text": "Two processes behind one history\nLet \\(\\phi\\) be annual apparent survival and \\(p\\) the probability of detecting a bird that’s alive and present.\nConditioning on first capture,\n\\[\\Pr(101\\mid\\text{seen in year 1})=\\phi(1-p)\\phi p.\\]\n. . .\nA bird can survive and go undetected. Permanent emigration and death are indistinguishable here. Can we use a prior on true survival without thinking about movement?"
+    "text": "Two processes behind one history\nLet \\(\\phi\\) be annual apparent survival and \\(p\\) the probability of detecting a bird that’s alive and present.\nConditioning on first capture,\n\\[\\Pr(101\\mid\\text{seen in year 1})=\\phi(1-p)\\phi p.\\]\n\nA bird can survive and go undetected. Permanent emigration and death are indistinguishable here. Can we use a prior on true survival without thinking about movement?"
   },
   {
     "objectID": "slides/04-priors.html#borrowing-information-from-other-species",
     "href": "slides/04-priors.html#borrowing-information-from-other-species",
     "title": "4. Prior distributions",
     "section": "Borrowing information from other species",
-    "text": "Borrowing information from other species\nA regression for 27 European passerine species relates body mass to annual survival (McCarthy, 2007).\nFor a dipper weighing 59.8 g, the book reports a predicted survival of 0.57 with a standard error of 0.075.\n. . .\nWe’ll use those numbers for illustration. If 0.075 describes uncertainty in the fitted mean, what extra variability might we need for a new species?"
+    "text": "Borrowing information from other species\nA regression for 27 European passerine species relates body mass to annual survival (McCarthy, 2007).\nFor a dipper weighing 59.8 g, the book reports a predicted survival of 0.57 with a standard error of 0.075.\n\nWe’ll use those numbers for illustration. If 0.075 describes uncertainty in the fitted mean, what extra variability might we need for a new species?"
   },
   {
     "objectID": "slides/04-priors.html#change-one-assumption-at-a-time",
@@ -2391,7 +2391,7 @@
     "href": "slides/04-priors.html#seven-years-of-observations",
     "title": "4. Prior distributions",
     "section": "Seven years of observations",
-    "text": "Seven years of observations\n\nround(dip[1:2, ], 3)\n#&gt;                 mean lower upper\n#&gt; 7 yr, uniform  0.562 0.513 0.611\n#&gt; 7 yr, external 0.562 0.515 0.609\n\nThese are posterior means and central 95% credible intervals for apparent survival. We integrated over detection probability on a grid.\n. . .\nThe two means agree to two decimal places. Does this show that the external information was useless?"
+    "text": "Seven years of observations\n\nround(dip[1:2, ], 3)\n#&gt;                 mean lower upper\n#&gt; 7 yr, uniform  0.562 0.513 0.611\n#&gt; 7 yr, external 0.562 0.515 0.609\n\nThese are posterior means and central 95% credible intervals for apparent survival. We integrated over detection probability on a grid.\n\nThe two means agree to two decimal places. Does this show that the external information was useless?"
   },
   {
     "objectID": "slides/04-priors.html#what-if-wed-stopped-in-1983",
@@ -2405,14 +2405,14 @@
     "href": "slides/04-priors.html#the-same-prior-in-two-studies",
     "title": "4. Prior distributions",
     "section": "The same prior in two studies",
-    "text": "The same prior in two studies\n\n\n\n\n\n\n\n\n\nPoints show posterior means and lines show 95% credible intervals. The dotted line marks the external estimate."
+    "text": "The same prior in two studies\n\nPoints show posterior means and lines show 95% credible intervals. The dotted line marks the external estimate."
   },
   {
     "objectID": "slides/04-priors.html#before-borrowing-a-prior",
     "href": "slides/04-priors.html#before-borrowing-a-prior",
     "title": "4. Prior distributions",
     "section": "Before borrowing a prior",
-    "text": "Before borrowing a prior\n\nDid the original studies estimate the same kind of survival over the same time interval?\nDid they include any of the birds in our analysis?\nHow much do species and study sites differ at the same body mass?\nWould our conclusion survive a wider prior?\n\n. . .\nA narrower interval is only useful if we can defend the information that narrowed it."
+    "text": "Before borrowing a prior\n\nDid the original studies estimate the same kind of survival over the same time interval?\nDid they include any of the birds in our analysis?\nHow much do species and study sites differ at the same body mass?\nWould our conclusion survive a wider prior?\n\n\nA narrower interval is only useful if we can defend the information that narrowed it."
   },
   {
     "objectID": "slides/04-priors.html#a-normal-distribution-for-a-probability",
@@ -2447,14 +2447,14 @@
     "href": "slides/04-priors.html#same-moments-slightly-different-shapes",
     "title": "4. Prior distributions",
     "section": "Same moments, slightly different shapes",
-    "text": "Same moments, slightly different shapes\n\n\n\n\n\n\n\n\n\nThese distributions are close for the dipper example. Try changing the mean to 0.95 while keeping the same SD."
+    "text": "Same moments, slightly different shapes\n\nThese distributions are close for the dipper example. Try changing the mean to 0.95 while keeping the same SD."
   },
   {
     "objectID": "slides/04-priors.html#ask-an-expert-about-an-effect",
     "href": "slides/04-priors.html#ask-an-expert-about-an-effect",
     "title": "4. Prior distributions",
     "section": "Ask an expert about an effect",
-    "text": "Ask an expert about an effect\nSuppose we’re modelling the effect of body mass on coypu survival. We agree to measure the effect as the change in log odds per standard deviation of mass.\nAn expert says, “I’m 80% sure the effect is between −0.15 and 0.25.”\n. . .\nBefore reaching for R, ask whether the two tails are equally plausible and whether a symmetric distribution makes sense."
+    "text": "Ask an expert about an effect\nSuppose we’re modelling the effect of body mass on coypu survival. We agree to measure the effect as the change in log odds per standard deviation of mass.\nAn expert says, “I’m 80% sure the effect is between −0.15 and 0.25.”\n\nBefore reaching for R, ask whether the two tails are equally plausible and whether a symmetric distribution makes sense."
   },
   {
     "objectID": "slides/04-priors.html#translate-the-interval-into-a-normal-prior",
@@ -2468,14 +2468,14 @@
     "href": "slides/04-priors.html#ask-the-expert-a-second-question",
     "title": "4. Prior distributions",
     "section": "Ask the expert a second question",
-    "text": "Ask the expert a second question\n\n\n\n\n\n\n\n\n\nAbout 37% of this distribution lies to the left of zero. Does the expert find that plausible? If not, revisit the assumptions together."
+    "text": "Ask the expert a second question\n\nAbout 37% of this distribution lies to the left of zero. Does the expert find that plausible? If not, revisit the assumptions together."
   },
   {
     "objectID": "slides/04-priors.html#back-to-the-intercept-in-brms",
     "href": "slides/04-priors.html#back-to-the-intercept-in-brms",
     "title": "4. Prior distributions",
     "section": "Back to the intercept in brms",
-    "text": "Back to the intercept in brms\nSuppose \\(\\mathrm{logit}(\\theta)=\\beta_0\\). To avoid saying much about survival, a colleague proposes\n\\[\\beta_0\\sim\\mathrm{Normal}(0,10^2).\\]\n. . .\nSketch the distribution you expect for \\(\\theta\\) on the board. Where will most of the probability lie?"
+    "text": "Back to the intercept in brms\nSuppose \\(\\mathrm{logit}(\\theta)=\\beta_0\\). To avoid saying much about survival, a colleague proposes\n\\[\\beta_0\\sim\\mathrm{Normal}(0,10^2).\\]\n\nSketch the distribution you expect for \\(\\theta\\) on the board. Where will most of the probability lie?"
   },
   {
     "objectID": "slides/04-priors.html#check-by-simulation",
@@ -2489,21 +2489,21 @@
     "href": "slides/04-priors.html#three-priors-on-the-same-survival-scale",
     "title": "4. Prior distributions",
     "section": "Three priors on the same survival scale",
-    "text": "Three priors on the same survival scale\n\n\n\n\n\n\n\n\n\nThe dashed line is a uniform density. Notice the different vertical scales. The standard logistic prior on the logit scale gives exactly uniform survival."
+    "text": "Three priors on the same survival scale\n\nThe dashed line is a uniform density. Notice the different vertical scales. The standard logistic prior on the logit scale gives exactly uniform survival."
   },
   {
     "objectID": "slides/04-priors.html#why-do-the-extremes-pile-up",
     "href": "slides/04-priors.html#why-do-the-extremes-pile-up",
     "title": "4. Prior distributions",
     "section": "Why do the extremes pile up?",
-    "text": "Why do the extremes pile up?\n\n\n\n\n\n\n\n\n\nOutside roughly \\([-4.6,4.6]\\), the inverse logit maps every value to a probability within 0.01 of a boundary."
+    "text": "Why do the extremes pile up?\n\nOutside roughly \\([-4.6,4.6]\\), the inverse logit maps every value to a probability within 0.01 of a boundary."
   },
   {
     "objectID": "slides/04-priors.html#what-about-jeffreys-prior",
     "href": "slides/04-priors.html#what-about-jeffreys-prior",
     "title": "4. Prior distributions",
     "section": "What about Jeffreys’ prior?",
-    "text": "What about Jeffreys’ prior?\nFor a binomial probability, Jeffreys’ rule gives\n\\[\\theta\\sim\\mathrm{Beta}(1/2,1/2).\\]\nIt assigns more density near the boundaries than a uniform prior.\n. . .\nThe rule is invariant under smooth one-to-one reparameterisations. This means we get the same probability assignments whether we apply the rule before or after changing scale. The density can still change shape."
+    "text": "What about Jeffreys’ prior?\nFor a binomial probability, Jeffreys’ rule gives\n\\[\\theta\\sim\\mathrm{Beta}(1/2,1/2).\\]\nIt assigns more density near the boundaries than a uniform prior.\n\nThe rule is invariant under smooth one-to-one reparameterisations. This means we get the same probability assignments whether we apply the rule before or after changing scale. The density can still change shape."
   },
   {
     "objectID": "slides/04-priors.html#from-probabilities-to-animals",
@@ -2517,7 +2517,7 @@
     "href": "slides/04-priors.html#what-would-we-see-in-the-field",
     "title": "4. Prior distributions",
     "section": "What would we see in the field?",
-    "text": "What would we see in the field?\n\n\n\n\n\n\n\n\n\nWith SD 10, all or none survive in about 65% of simulated winters. With SD 1.5, that falls to 1.2%. The vertical scales differ."
+    "text": "What would we see in the field?\n\nWith SD 10, all or none survive in about 65% of simulated winters. With SD 1.5, that falls to 1.2%. The vertical scales differ."
   },
   {
     "objectID": "slides/04-priors.html#a-quick-check-we-can-do-by-hand",
@@ -2538,7 +2538,7 @@
     "href": "slides/04-priors.html#what-would-you-report",
     "title": "4. Prior distributions",
     "section": "What would you report?",
-    "text": "What would you report?\n“Using a uniform prior, the probability that winter survival was below 0.5 was 0.994. With a Beta(5, 5) prior it was 0.991.”\n. . .\nIs that enough? Explain why you considered these priors, how you checked their predictions, and what you learnt from the deliberately conflicting Beta(20, 1) prior."
+    "text": "What would you report?\n“Using a uniform prior, the probability that winter survival was below 0.5 was 0.994. With a Beta(5, 5) prior it was 0.991.”\n\nIs that enough? Explain why you considered these priors, how you checked their predictions, and what you learnt from the deliberately conflicting Beta(20, 1) prior."
   },
   {
     "objectID": "slides/04-priors.html#before-you-leave",
