@@ -530,3 +530,4 @@ Both analyses use the same binomial likelihood.
 - [Course website](https://oliviergimenez.github.io/bayes-course-revamped/)
 
 The vampire exercise and the likelihood demonstration build on the [original course](https://oliviergimenez.github.io/bayesian-stats-with-R/).
+

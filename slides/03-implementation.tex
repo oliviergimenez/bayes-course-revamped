@@ -4,11 +4,11 @@
 \PassOptionsToPackage{hyphens}{url}
 %
 \documentclass[
-  10pt,
+  11pt,
   ignorenonframetext,
   aspectratio=32,
   english,
-  t]{beamer}
+  c]{beamer}
 \newif\ifbibliography
 \usepackage{pgfpages}
 \setbeamertemplate{caption}[numbered]
@@ -168,24 +168,24 @@
  
 
 
-% mpe-beamer-theme.tex — thème Beamer reprenant mpe_pres_revealjs.css
+% mpe-beamer-theme.tex — thème Beamer reprenant bayes.css
 % À inclure via  include-in-header: mpe-beamer-theme.tex
 
 %% ---------- Couleurs (classes du CSS) ----------
 \definecolor{jaune}{HTML}{F1D763}
 \definecolor{jauneb}{HTML}{FDC455}
-\definecolor{orange}{HTML}{F7A913}
-\definecolor{rouge}{HTML}{C94326}
+\definecolor{rouge}{HTML}{F7A913}
+\definecolor{rouge}{HTML}{AA305B}
 \definecolor{vert}{HTML}{1F908E}
 \definecolor{bleu}{HTML}{33658A}
 \definecolor{bleuf}{HTML}{0C324E}
 \definecolor{clair}{HTML}{99B6B2}
 \definecolor{alea}{HTML}{398D55}
 \definecolor{fixe}{HTML}{33658A}
-\definecolor{lien}{HTML}{B40F20}
-\definecolor{care}{HTML}{B40F20}
-\definecolor{highlight}{HTML}{B40F20}
-\definecolor{calloutbg}{HTML}{F0F2F0}
+\definecolor{lien}{HTML}{AA305B}
+\definecolor{care}{HTML}{AA305B}
+\definecolor{highlight}{HTML}{AA305B}
+\definecolor{calloutbg}{HTML}{FCE9EF}
 \definecolor{tabgris}{HTML}{E4E8E4}
 
 %% ---------- Polices : Latin Modern (fournie avec toute distribution TeX) ----------
@@ -210,22 +210,25 @@
 
 %% ---------- Couleurs Beamer ----------
 \setbeamercolor{normal text}{fg=black!85}
-\setbeamercolor{structure}{fg=bleu}
+\setbeamercolor{structure}{fg=rouge}
 \setbeamercolor{frametitle}{fg=rouge,bg=}              % h2 du CSS
-\setbeamercolor{title}{fg=bleu}
-\setbeamercolor{subtitle}{fg=vert}
-\setbeamercolor{author}{fg=bleuf}
-\setbeamercolor{institute}{fg=vert}
+\setbeamercolor{title}{fg=rouge}
+\setbeamercolor{subtitle}{fg=black!85}
+\setbeamercolor{author}{fg=black!85}
+\setbeamercolor{institute}{fg=black!85}
 \setbeamercolor{date}{fg=gray}
-\setbeamercolor{section title}{fg=bleu}                % h1 du CSS
-\setbeamercolor{block title}{fg=bleuf,bg=}             % h3 du CSS
+\setbeamercolor{section title}{fg=rouge}                % h1 du CSS
+\setbeamercolor{block title}{fg=black!85,bg=}             % h3 du CSS
 \setbeamercolor{block body}{bg=}
 \setbeamercolor{item}{fg=rouge}
 \setbeamercolor{alerted text}{fg=lien}
-\setbeamercolor{caption name}{fg=bleu}
+\setbeamercolor{caption name}{fg=rouge}
 \setbeamercolor{page number in head/foot}{fg=gray}
 
-\setbeamerfont{frametitle}{size=\large}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large,series=\mdseries}
+\setbeamerfont{author}{size=\large}
 \setbeamerfont{block title}{size=\normalsize,series=\bfseries}
 \setbeamerfont{caption}{size=\scriptsize,shape=\itshape}
 
@@ -242,7 +245,7 @@
   \vspace*{\fill}
   \begin{center}
     {\usebeamercolor[fg]{section title}\usebeamerfont{title}\insertsectionhead\par}
-    \vspace{1ex}{\color{orange}\rule{0.4\linewidth}{1.5pt}}
+    \vspace{1ex}{\color{rouge}\rule{0.4\linewidth}{1.5pt}}
   \end{center}
   \vspace*{\fill}}
 
@@ -310,6 +313,25 @@
       \mpefigmaxh\textheight\else\Gin@nat@height\fi}}%
 }
 \makeatother
+
+
+% Pandoc highlighted code, plus ordinary verbatim console output.
+\tcbset{bayescode/.style={enhanced,frame hidden,boxrule=0pt,
+  borderline west={2pt}{0pt}{rouge},colback=calloutbg,
+  arc=1.5pt,boxsep=0pt,left=6pt,right=3pt,top=3pt,bottom=3pt,
+  before skip=4pt,after skip=4pt,fontupper=\small}}
+\AtBeginDocument{%
+  \ifcsname Shaded\endcsname
+    \renewenvironment{Shaded}{\begin{tcolorbox}[bayescode]}{\end{tcolorbox}}%
+  \fi}
+\BeforeBeginEnvironment{verbatim}{\begin{tcolorbox}[bayescode]}
+\AfterEndEnvironment{verbatim}{\end{tcolorbox}}
+
+% Maintain legibility of knitr's #> output on the pink background.
+\AtBeginDocument{%
+  \ifcsname CommentTok\endcsname
+    \renewcommand{\CommentTok}[1]{\textcolor{black!75}{#1}}%
+  \fi}
 \makeatletter
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
 \AtBeginDocument{%

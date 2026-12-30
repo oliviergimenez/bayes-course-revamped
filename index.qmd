@@ -2,13 +2,9 @@
 title: "Bayesian statistics with R"
 subtitle: "Using JAGS and brms"
 author: "Olivier Gimenez"
-format: html
-toc: true
 date: last-modified
-css: mpe_pres_revealjs.css
-execute: 
-  freeze: auto
 ---
+
 
 ## Welcome!
 
@@ -51,15 +47,64 @@ By the end of this course, you should be able to:
 
 ## Course content
 
-The course follows the structure of the book, with seven chapters.
+The seven lectures follow the book. Open the slides in your browser, view the PDF or download the R script for each lecture.
 
-1. [The Bayesian approach](slides/01-principles.qmd)
-2. [Markov chain Monte Carlo (MCMC) methods](slides/02-mcmc.qmd)
-3. [Practical implementation with JAGS and brms](slides/03-implementation.qmd)
-4. [Prior distributions](slides/04-priors.qmd)
-5. [Regression and model comparison](slides/05-regression.qmd)
-6. [Generalized linear (mixed) models](slides/06-glms.qmd)
-7. [Conclusions](slides/07-conclusions.qmd)
+```{=html}
+<style>
+#lectures {width:100%;border-collapse:collapse;line-height:1.35;color:#30343a}
+#lectures :is(th,td){vertical-align:middle;border-bottom:1px solid #e8dfe3;padding:.45rem .35rem;text-align:center}
+#lectures th:first-child{text-align:left;padding-left:.7rem}
+#lectures thead{background:var(--bayes-code,#fce9ef);color:#76203e}
+#lectures tbody th{font-weight:400}
+#lectures tbody tr:hover{background:#fff7fa}
+#lectures td{width:12%}
+#lectures a{display:inline-flex;align-items:center;justify-content:center;color:var(--bayes-primary,#aa305b);width:2.55rem;height:2.55rem;border-radius:.6rem;vertical-align:middle}
+#lectures a:is(:hover,:focus-visible){color:white;background:var(--bayes-primary,#aa305b)}
+#lectures svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:550px){#lectures{font-size:.87rem}#lectures :is(th,td){padding:.35rem .1rem}#lectures td{width:15%}}
+</style>
+<table id="lectures" aria-label="Course materials by lecture">
+<thead><tr><th scope="col">Lecture</th><th scope="col">HTML</th><th scope="col">PDF</th><th scope="col">R script</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. The Bayesian approach</th>
+<td><a href="slides/01-principles.html" aria-label="Open HTML slides for The Bayesian approach" title="Open HTML slides"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10M10 7l5 3-5 3z"/></svg></a></td>
+<td><a href="slides/01-principles.pdf" aria-label="Open PDF for The Bayesian approach" title="Open PDF"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5v5h5M12 10v8m-3-3 3 3 3-3"/></svg></a></td>
+<td><a href="scripts/01-principles.R" download aria-label="Download R script for The Bayesian approach" title="Download R script"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg></a></td>
+</tr>
+<tr><th scope="row">2. Markov chain Monte Carlo (MCMC) methods</th>
+<td><a href="slides/02-mcmc.html" aria-label="Open HTML slides for Markov chain Monte Carlo (MCMC) methods" title="Open HTML slides"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10M10 7l5 3-5 3z"/></svg></a></td>
+<td><a href="slides/02-mcmc.pdf" aria-label="Open PDF for Markov chain Monte Carlo (MCMC) methods" title="Open PDF"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5v5h5M12 10v8m-3-3 3 3 3-3"/></svg></a></td>
+<td><a href="scripts/02-mcmc.R" download aria-label="Download R script for Markov chain Monte Carlo (MCMC) methods" title="Download R script"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg></a></td>
+</tr>
+<tr><th scope="row">3. Practical implementation with JAGS and brms</th>
+<td><a href="slides/03-implementation.html" aria-label="Open HTML slides for Practical implementation with JAGS and brms" title="Open HTML slides"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10M10 7l5 3-5 3z"/></svg></a></td>
+<td><a href="slides/03-implementation.pdf" aria-label="Open PDF for Practical implementation with JAGS and brms" title="Open PDF"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5v5h5M12 10v8m-3-3 3 3 3-3"/></svg></a></td>
+<td><a href="scripts/03-implementation.R" download aria-label="Download R script for Practical implementation with JAGS and brms" title="Download R script"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg></a></td>
+</tr>
+<tr><th scope="row">4. Prior distributions</th>
+<td><a href="slides/04-priors.html" aria-label="Open HTML slides for Prior distributions" title="Open HTML slides"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10M10 7l5 3-5 3z"/></svg></a></td>
+<td><a href="slides/04-priors.pdf" aria-label="Open PDF for Prior distributions" title="Open PDF"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5v5h5M12 10v8m-3-3 3 3 3-3"/></svg></a></td>
+<td><a href="scripts/04-priors.R" download aria-label="Download R script for Prior distributions" title="Download R script"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg></a></td>
+</tr>
+<tr><th scope="row">5. Regression and model comparison</th>
+<td><a href="slides/05-regression.html" aria-label="Open HTML slides for Regression and model comparison" title="Open HTML slides"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10M10 7l5 3-5 3z"/></svg></a></td>
+<td><a href="slides/05-regression.pdf" aria-label="Open PDF for Regression and model comparison" title="Open PDF"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5v5h5M12 10v8m-3-3 3 3 3-3"/></svg></a></td>
+<td><a href="scripts/05-regression.R" download aria-label="Download R script for Regression and model comparison" title="Download R script"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg></a></td>
+</tr>
+<tr><th scope="row">6. Generalized linear (mixed) models</th>
+<td><a href="slides/06-glms.html" aria-label="Open HTML slides for Generalized linear (mixed) models" title="Open HTML slides"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10M10 7l5 3-5 3z"/></svg></a></td>
+<td><a href="slides/06-glms.pdf" aria-label="Open PDF for Generalized linear (mixed) models" title="Open PDF"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5v5h5M12 10v8m-3-3 3 3 3-3"/></svg></a></td>
+<td><a href="scripts/06-glms.R" download aria-label="Download R script for Generalized linear (mixed) models" title="Download R script"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg></a></td>
+</tr>
+<tr><th scope="row">7. Conclusions</th>
+<td><a href="slides/07-conclusions.html" aria-label="Open HTML slides for Conclusions" title="Open HTML slides"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10M10 7l5 3-5 3z"/></svg></a></td>
+<td><a href="slides/07-conclusions.pdf" aria-label="Open PDF for Conclusions" title="Open PDF"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5v5h5M12 10v8m-3-3 3 3 3-3"/></svg></a></td>
+<td><a href="scripts/07-conclusions.R" download aria-label="Download R script for Conclusions" title="Download R script"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg></a></td>
+</tr>
+</tbody></table>
+```
+
+For the optional plant exercise in Lecture 6, save [VMG.csv](scripts/dat/VMG.csv){download="VMG.csv"} in a folder called `dat` in your R working directory.
 
 ## How is the course organised?
 

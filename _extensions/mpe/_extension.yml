@@ -11,9 +11,9 @@ contributes:
     beamer:
       pdf-engine: xelatex
       slide-level: 2
-      fontsize: 10pt
+      fontsize: 11pt
       aspectratio: 32        # même ratio que revealjs 1050 x 700
-      classoption: t         # contenu aligné en haut, comme revealjs
+      classoption: c
       section-titles: true
       toc: false
       fig-width: 4
@@ -22,3 +22,4 @@ contributes:
       filters:
         - at: pre-ast        # avant le traitement Quarto des tabsets/callouts
           path: tabset-beamer.lua
+

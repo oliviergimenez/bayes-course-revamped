@@ -1,0 +1,232 @@
+/* Bayesian statistics with R | Quarto website and Reveal.js */
+@import url("https://fonts.googleapis.com/css?family=Fira+Sans:300,300i,400,400i,500,500i,700,700i");
+
+:root {
+  --bayes-primary: #AA305B;
+  --bayes-code: #FCE9EF;
+}
+body { font-family: "Fira Sans", sans-serif; }
+
+/* Website only */
+body:not(.reveal-viewport) {
+  --bs-link-color: var(--bayes-primary);
+  --bs-link-hover-color: #792040;
+}
+#quarto-header .navbar, #quarto-header .navbar-container,
+#quarto-header .dropdown-item.active {
+  background-color: var(--bayes-primary) !important;
+}
+#quarto-header .navbar :is(.navbar-brand,.nav-link,.navbar-title,.quarto-navigation-tool),
+#quarto-header #quarto-search .aa-SubmitButton {
+  color: white !important;
+}
+#quarto-header .navbar .nav-link:hover { text-decoration: underline; }
+#quarto-header .dropdown-item:hover { background: var(--bayes-code); color: #792040; }
+#quarto-header .dropdown-item.active { color: white; }
+#quarto-margin-sidebar #TOC :is(h2,a.active,a:hover),
+#TOC a.nav-link.active, #TOC a.nav-link:hover {
+  color: var(--bayes-primary) !important;
+  border-left-color: var(--bayes-primary) !important;
+}
+main .callout.callout-note {
+  border-left-color: var(--bayes-primary) !important;
+}
+main .callout.callout-note .callout-header {
+  background-color: var(--bayes-code) !important;
+  color: #792040;
+}
+/* Recolour Quarto's single information icon. */
+main .callout.callout-note .callout-icon {
+  filter: brightness(0) saturate(100%) invert(25%) sepia(43%) saturate(3064%) hue-rotate(308deg) brightness(90%);
+}
+
+/* Only the magnifier in the navbar, leaving the search dialog alone. */
+#quarto-header #quarto-search :is(.aa-DetachedSearchButton, .aa-DetachedSearchButtonIcon, .aa-SubmitIcon, svg) {
+  color: #fff !important;
+  opacity: 1 !important;
+}
+#quarto-header #quarto-search svg {
+  filter: brightness(0) invert(1) !important;
+}
+main :not(pre) > code:not(.sourceCode) {
+  color: #792040;
+  background-color: var(--bayes-code);
+}
+main div.sourceCode, main pre.sourceCode, main pre.sourceCode code {
+  background-color: var(--bayes-code) !important;
+}
+main div.sourceCode {
+  border-left: 4px solid var(--bayes-primary) !important;
+  border-radius: 5px;
+}
+
+body:not(.reveal-viewport) main h1 { color: var(--bayes-primary); }
+body:not(.reveal-viewport) main h2 { color: var(--bayes-primary); font-weight: 400; }
+body:not(.reveal-viewport) main :is(h3,h4,a,a > code) { color: var(--bayes-primary); }
+body:not(.reveal-viewport) main a { text-decoration: none; }
+body:not(.reveal-viewport) main a:hover { text-decoration: underline; }
+main .columns { display: flex; align-items: flex-start; gap: 1rem; }
+main .columns > .column { min-width: 0; flex-shrink: 1; }
+main .columns img { max-width: 100%; height: auto; }
+@media (max-width: 700px) {
+  main .columns { display: block; }
+  main .columns > .column { width: 100% !important; }
+  main .columns img { display: block; max-width: 230px; margin: auto; }
+}
+
+/* Reveal.js */
+.reveal h1 { color: var(--bayes-primary); font-size: 1.5em; }
+.reveal h3 { color: var(--bayes-primary); font-size: .9em; }
+.reveal .slides section.title-slide h1 {
+  font-size: 40px;
+  font-weight: 400;
+  text-align: center;
+  text-shadow: none;
+}
+.reveal .slides section.slide {
+  font-size: 28px !important;
+  line-height: 1.32;
+}
+.reveal .slides section.slide h2 {
+  font-size: 1.32em;
+  line-height: 1.15;
+  margin-bottom: .65em;
+  color: var(--bayes-primary) !important;
+}
+.reveal .slides section.slide :is(p, ul, ol, li, table) {
+  font-size: inherit;
+  line-height: inherit;
+}
+.reveal .slides section.slide p { margin: .65em 0; }
+.reveal .slides section.slide li { margin-bottom: .28em; }
+.reveal .slides section.slide table {
+  font-variant-numeric: tabular-nums;
+  margin: .6em auto;
+}
+.reveal .slides section.slide .math.inline .MathJax {
+  font-size: 100% !important;
+}
+.reveal .slides section.slide .math.display {
+  font-size: 1.16em;
+}
+.reveal .slides section.slide .math.display .MathJax {
+  font-size: 100% !important;
+  margin: .55em 0;
+}
+.reveal .slides section.slide :is(div.sourceCode, div.cell-output) {
+  font-size: inherit;
+}
+.reveal .slides section.slide pre {
+  font-size: 22px !important;
+  line-height: 1.35;
+  margin: .65em 0;
+  background: var(--bayes-code) !important;
+  border: 0 !important;
+  border-left: 5px solid var(--bayes-primary) !important;
+  border-radius: 5px;
+  padding: .38em .65em !important;
+  box-sizing: border-box;
+  color: #16343f;
+  box-shadow: none !important;
+}
+.reveal .slides section.slide pre code {
+  font-size: inherit !important;
+  line-height: inherit;
+  background: transparent !important;
+  color: inherit;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.reveal .slides section.slide div.sourceCode pre { margin: 0; }
+.reveal .slides section.slide .column em { font-size: .82em; }
+.reveal .slides section.slide .cell-output-display img {
+  max-height: 385px;
+  object-fit: contain;
+}
+.reveal .slides section.slide .cell-output-display p { margin: .25em 0; }
+.reveal .slides section.slide a { font-size: inherit; }
+
+/* Opening slide */
+.reveal #title-slide { font-size: 30px !important; line-height: 1.25; }
+.reveal #title-slide h1.title {
+  font-size: 58px;
+  line-height: 1.12;
+  margin: 0 0 18px;
+}
+.reveal #title-slide p.subtitle {
+  font-size: 34px;
+  margin: 0 0 42px;
+}
+.reveal #title-slide .quarto-title-author-name { font-size: 33px; }
+.reveal #title-slide :is(.quarto-title-affiliation,.institute,.date) {
+  font-size: 23px;
+  margin: 12px auto;
+}
+.reveal #title-slide :is(.quarto-title-author-email, a) { font-size: 21px; }
+
+/* Keep both columns on the same row, including their gap. */
+.reveal #how-tough-is-winter-for-a-coypu .columns {
+  display: grid !important;
+  grid-template-columns: minmax(0,54fr) minmax(0,46fr);
+  column-gap: 32px;
+  align-items: center;
+  width: 100%;
+}
+.reveal #how-tough-is-winter-for-a-coypu .columns::after,
+.reveal #how-tough-is-winter-for-a-coypu .columns::before { content: none; }
+.reveal #how-tough-is-winter-for-a-coypu .column {
+  width: auto !important;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+.reveal #how-tough-is-winter-for-a-coypu .column:first-child p {
+  margin: 0 0 10px;
+  line-height: 1.15;
+}
+.reveal #how-tough-is-winter-for-a-coypu .column:first-child img {
+  display: block;
+  width: 100% !important;
+  height: auto;
+  max-height: 365px;
+  object-fit: contain;
+  margin: 0;
+}
+.reveal #how-tough-is-winter-for-a-coypu .column:first-child em {
+  font-size: 20px;
+  color: #435463;
+}
+
+/* Frame the pre itself, including plain console output. */
+.reveal .slides section.slide div.sourceCode {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.reveal .slides section.slide pre code span.co { color: #38525b; }
+
+/* Other chapters: preserve Quarto's percentage widths and share the gap. */
+.reveal .slides section.slide .columns {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  column-gap: 32px;
+  width: 100%;
+}
+.reveal .slides section.slide .columns::before,
+.reveal .slides section.slide .columns::after { content: none; }
+.reveal .slides section.slide .columns > .column {
+  flex: 0 1 auto;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+.reveal .slides section.slide .column img {
+  max-width: 100%;
+  max-height: 365px;
+  object-fit: contain;
+  margin: 0;
+}
+.reveal .slides section.slide .column p:has(> img:only-child) { margin: 0; }

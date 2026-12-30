@@ -4,23 +4,21 @@ project:
   render:
     - index.qmd
     - slides/*.qmd
-
+  resources:
+    - scripts/
+    
 website:
   title: "Bayesian statistics with R"
+  site-url: https://oliviergimenez.github.io/bayes-course-revamped/
+  
   navbar:
-    right:
+    left:
       - href: index.qmd
         text: Home
-    left:
-      - icon: github
-        href: https://github.com/oliviergimenez/bayes-course-revamped.git
-        aria-label: GitHub
-      # - text: "References "
-      #   menu: 
-      #     - text: Lecture        
-      #       href: slides/references_bayestats.qmd
+
       - text: "Lectures"
-        menu: 
+        icon: easel
+        menu:
           - href: slides/01-principles.qmd
           - href: slides/02-mcmc.qmd
           - href: slides/03-implementation.qmd
@@ -28,32 +26,47 @@ website:
           - href: slides/05-regression.qmd
           - href: slides/06-glms.qmd
           - href: slides/07-conclusions.qmd
-          - text: "---"
-          - text: "PDF"
-          - text: "The Bayesian approach (PDF)"
+
+      - text: "PDF"
+        icon: file-earmark-pdf
+        menu:
+          - text: "1. The Bayesian approach"
             href: slides/01-principles.pdf
-          - text: "Markov chain Monte Carlo (MCMC) methods (PDF)"
+          - text: "2. MCMC methods"
             href: slides/02-mcmc.pdf
-          - text: "Practical implementation with JAGS and brms (PDF)"
+          - text: "3. Practical implementation"
             href: slides/03-implementation.pdf
-          - text: "Prior distributions (PDF)"
+          - text: "4. Prior distributions"
             href: slides/04-priors.pdf
-          - text: "Regression and model comparison (PDF)"
+          - text: "5. Regression"
             href: slides/05-regression.pdf
-          - text: "Generalized linear (mixed) models (PDF)"
+          - text: "6. Generalized linear (mixed) models"
             href: slides/06-glms.pdf
-          - text: "Conclusions (PDF)"
+          - text: "7. Conclusions"
             href: slides/07-conclusions.pdf
-      # 
-      # - text: "Practicals"
-      #   menu: 
-      #     - href: 01_tp_sf.qmd
-      #     - href: 01_pluies.qmd
+
+      - text: "Book"
+        icon: book
+        href: https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/
+
+    right:
+      - icon: github
+        href: https://github.com/oliviergimenez/bayes-course-revamped
+        aria-label: GitHub
+
+  page-footer:
+    left: "Olivier Gimenez · CNRS · CEFE"
+    right:
+      - text: "Previous course website"
+        href: https://oliviergimenez.github.io/bayesian-stats-with-R/
 
 format:
   html:
     theme: cosmo
-#    css: styles.css
+    css: slides/bayes.css
     toc: true
+
+execute:
+  freeze: auto
 
 editor: source
