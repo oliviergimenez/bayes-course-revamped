@@ -1,0 +1,39 @@
+author:
+  - name: Olivier Gimenez
+    affiliation:
+      - CNRS – CEFE, Montpellier, France
+    email: olivier.gimenez@cefe.cnrs.fr
+
+date: last-modified
+date-format: "[Last updated on] D MMMM YYYY"
+lang: en
+
+institute: https://oliviergimenez.github.io/bayes-course-revamped/
+
+execute:
+  freeze: auto
+  warning: false
+  message: false
+
+editor:
+  markdown:
+    wrap: 72
+    canonical: true
+
+format:
+  revealjs:
+    css: mpe_pres_revealjs.css
+    theme: default
+    width: 1050
+    margin: 0.05
+    slide-number: c/t
+    slide-level: 2
+    show-slide-number: all
+    transition: none
+    menu:
+      useTextContentForMissingTitles: false
+    html-math-method: mathjax
+    embed-resources: true
+  mpe-beamer:
+    keep-tex: true
+  

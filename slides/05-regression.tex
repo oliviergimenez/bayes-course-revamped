@@ -1,0 +1,1106 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+  ignorenonframetext,
+  aspectratio=32,
+  english,
+  t]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+\usepackage{caption}
+% Make caption package work with longtable
+\makeatletter
+\def\fnum@table{\tablename~\thetable}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+% mpe-beamer-theme.tex — thème Beamer reprenant mpe_pres_revealjs.css
+% À inclure via  include-in-header: mpe-beamer-theme.tex
+
+%% ---------- Couleurs (classes du CSS) ----------
+\definecolor{jaune}{HTML}{F1D763}
+\definecolor{jauneb}{HTML}{FDC455}
+\definecolor{orange}{HTML}{F7A913}
+\definecolor{rouge}{HTML}{C94326}
+\definecolor{vert}{HTML}{1F908E}
+\definecolor{bleu}{HTML}{33658A}
+\definecolor{bleuf}{HTML}{0C324E}
+\definecolor{clair}{HTML}{99B6B2}
+\definecolor{alea}{HTML}{398D55}
+\definecolor{fixe}{HTML}{33658A}
+\definecolor{lien}{HTML}{B40F20}
+\definecolor{care}{HTML}{B40F20}
+\definecolor{highlight}{HTML}{B40F20}
+\definecolor{calloutbg}{HTML}{F0F2F0}
+\definecolor{tabgris}{HTML}{E4E8E4}
+
+%% ---------- Polices : Latin Modern (fournie avec toute distribution TeX) ----------
+% Texte en Latin Modern Sans, maths en Latin Modern classique.
+% Polices chargées par nom de fichier : fonctionne aussi avec TinyTeX /
+% dans un conteneur Docker, sans dépendre de fontconfig.
+% Alternative sobre type Helvetica : décommenter le bloc TeX Gyre Heros.
+\usepackage{iftex}
+\ifPDFTeX\else
+  \usepackage{fontspec}
+  \setsansfont{lmsans10-regular.otf}[
+    BoldFont       = lmsans10-bold.otf,
+    ItalicFont     = lmsans10-oblique.otf,
+    BoldItalicFont = lmsans10-boldoblique.otf]
+  % \setsansfont{texgyreheros-regular.otf}[Scale=0.92,
+  %   BoldFont = texgyreheros-bold.otf, ItalicFont = texgyreheros-italic.otf,
+  %   BoldItalicFont = texgyreheros-bolditalic.otf]
+  \setmonofont{lmmono10-regular.otf}[
+    BoldFont = lmmonolt10-bold.otf, ItalicFont = lmmono10-italic.otf]
+\fi
+\usefonttheme[onlymath]{serif}
+
+%% ---------- Couleurs Beamer ----------
+\setbeamercolor{normal text}{fg=black!85}
+\setbeamercolor{structure}{fg=bleu}
+\setbeamercolor{frametitle}{fg=rouge,bg=}              % h2 du CSS
+\setbeamercolor{title}{fg=bleu}
+\setbeamercolor{subtitle}{fg=vert}
+\setbeamercolor{author}{fg=bleuf}
+\setbeamercolor{institute}{fg=vert}
+\setbeamercolor{date}{fg=gray}
+\setbeamercolor{section title}{fg=bleu}                % h1 du CSS
+\setbeamercolor{block title}{fg=bleuf,bg=}             % h3 du CSS
+\setbeamercolor{block body}{bg=}
+\setbeamercolor{item}{fg=rouge}
+\setbeamercolor{alerted text}{fg=lien}
+\setbeamercolor{caption name}{fg=bleu}
+\setbeamercolor{page number in head/foot}{fg=gray}
+
+\setbeamerfont{frametitle}{size=\large}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{caption}{size=\scriptsize,shape=\itshape}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{caption}[default]
+\setbeamertemplate{footline}{%
+  \hfill\usebeamercolor[fg]{page number in head/foot}%
+  \scriptsize\insertframenumber\,/\,\inserttotalframenumber\hspace*{1.2em}%
+  \vspace*{1.2ex}}
+
+% Page de section (équivalent des slides "# Titre" en revealjs)
+\setbeamertemplate{section page}{%
+  \vspace*{\fill}
+  \begin{center}
+    {\usebeamercolor[fg]{section title}\usebeamerfont{title}\insertsectionhead\par}
+    \vspace{1ex}{\color{orange}\rule{0.4\linewidth}{1.5pt}}
+  \end{center}
+  \vspace*{\fill}}
+
+\AtBeginDocument{\hypersetup{colorlinks=true,urlcolor=lien,linkcolor=.}}
+
+%% ---------- Callouts (callout-note & co) ----------
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\tcbset{mpecalloutstyle/.style={enhanced, frame hidden, colback=calloutbg,
+    arc=0pt, outer arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+    before skip=4pt, after skip=6pt}}
+\newenvironment{mpecallout}[2][rouge]{%
+  \tcolorbox[mpecalloutstyle, borderline west={4pt}{0pt}{#1}]%
+  \if\relax\detokenize{#2}\relax\else
+    {\color{#1}\usebeamerfont{block title}#2\par}\smallskip
+  \fi}{\endtcolorbox}
+
+%% ---------- Barre d'onglets (panel-tabset) ----------
+\newcommand{\qtab}[1]{{\setlength{\fboxsep}{2.5pt}%
+  \colorbox{tabgris}{\strut\scriptsize\color{bleuf}#1}}}
+\newcommand{\qtabactive}[1]{{\setlength{\fboxsep}{2.5pt}%
+  \colorbox{rouge}{\strut\scriptsize\color{white}\bfseries #1}}}
+\newcommand{\qtabsep}{\hspace{2pt}\allowbreak}
+\newenvironment{qtabbar}{\par\vspace*{-0.8ex}\noindent\raggedright}%
+  {\par\vspace{-0.9ex}\noindent{\color{rouge}\rule{\linewidth}{0.6pt}}\par\medskip}
+
+%% ---------- Macros mathématiques (bloc ::: hidden de la version revealjs) ----------
+\providecommand\R{{\mathbb{R}}}
+\providecommand\Xbf{{\boldsymbol{X}}}
+\providecommand\norm[1]{\lVert#1\rVert}
+\providecommand\xcol[1]{\boldsymbol{x}^{#1}}
+\providecommand\xrow[1]{\boldsymbol{x}_{#1}}
+\providecommand\xbf{\boldsymbol{x}}
+\providecommand\ybf{\boldsymbol{y}}
+% Macros du cours de statistique spatiale
+\providecommand\E{{\mathbb{E}}}
+\renewcommand\P{{\mathbb{P}}}   % \P existe déjà en LaTeX (pied-de-mouche)
+\providecommand\Cov{{\mathbb{C}\text{ov}}}
+\providecommand\Var{{\mathbb{V}\text{ar}}}
+\providecommand\Zchap{\widehat{Z}}
+\providecommand\un{\mathbf{1}}
+% \class{couleur}{...} (extension HTML de MathJax) -> texte coloré en LaTeX
+\providecommand\class[2]{\textcolor{#1}{#2}}
+% Macro de bordure de flextable : définie ici car sa définition (avec #1)
+% dans une frame beamer fait planter LaTeX ; le filtre la retire des tableaux.
+\providecommand{\ascline}[3]{\noalign{\global\arrayrulewidth #1}\arrayrulecolor[HTML]{#2}\cline{#3}}
+
+%% ---------- Taille maximale des figures ----------
+% Les figures sont réduites pour tenir dans \mpefigmaxh de la hauteur de texte
+% (et dans la largeur de la colonne). Modifier la fraction si besoin, ou
+% localement dans une slide :  `\renewcommand{\mpefigmaxh}{0.4}`{=latex}
+\newcommand{\mpefigmaxh}{0.6}
+\makeatletter
+\AtBeginDocument{%
+  \@ifundefined{pandocbounded}{}{%
+    \renewcommand*\pandocbounded[1]{%
+      \sbox\pandoc@box{#1}%
+      \Gscale@div\@tempa{\mpefigmaxh\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+      \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+      \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
+      \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+      \else\usebox{\pandoc@box}\fi}}%
+  \@ifundefined{maxheight}{}{%
+    \def\maxheight{\ifdim\Gin@nat@height>\mpefigmaxh\textheight
+      \mpefigmaxh\textheight\else\Gin@nat@height\fi}}%
+}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={5. Regression},
+  pdfauthor={Olivier Gimenez},
+  pdflang={en},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{\texorpdfstring{5. Regression}{5. Regression}}
+\subtitle{\texorpdfstring{Bayesian statistics with
+R}{Bayesian statistics with R}}
+\author{Olivier Gimenez}
+\date{Last updated on 30 December 2026}
+\institute{https://oliviergimenez.github.io/bayes-course-revamped/}
+
+\begin{document}
+\frame{\titlepage}
+
+
+\begin{frame}{Can a model get the average right and miss the point?}
+\protect\phantomsection\label{can-a-model-get-the-average-right-and-miss-the-point}
+Imagine measuring the growth of 100 plants along a moisture gradient.
+
+Two models predict almost exactly the same \textbf{average growth}. Only
+one uses moisture.
+
+\pause
+
+What would you plot to decide whether moisture helps? What would you
+measure if the goal were to predict growth for a \textbf{new plant}?
+\end{frame}
+
+\begin{frame}[fragile]{Our plan}
+\protect\phantomsection\label{our-plan}
+\begin{enumerate}
+\tightlist
+\item
+  Simulate a study so that we know the truth.
+\item
+  Fit the same regression with \texttt{brms}, JAGS and \texttt{lm()}.
+\item
+  Check what the fitted models can reproduce.
+\item
+  Predict observations we left out.
+\end{enumerate}
+
+The plant story gives us a way to interpret the simulation. All values
+in this lecture are simulated.
+\end{frame}
+
+\section{Linear regression}\label{linear-regression}
+
+\begin{frame}{What does the line represent?}
+\protect\phantomsection\label{what-does-the-line-represent}
+Let \(x_i\) be a moisture index and \(y_i\) a continuous growth index.
+Both are measured relative to reference values, so negative values are
+possible.
+
+\[
+\begin{aligned}
+Y_i\mid x_i &\sim \mathrm{Normal}(\mu_i,\sigma^2),\\
+\mu_i &= \beta_0+\beta_1 x_i.
+\end{aligned}
+\]
+
+Which quantity describes \textbf{average growth} at a given moisture
+level? What determines how much two plants at that level can differ?
+\end{frame}
+
+\begin{frame}[fragile]{Build a population in R}
+\protect\phantomsection\label{build-a-population-in-r}
+\begin{verbatim}
+#>            x         y
+#> 1  0.7533110 0.3796074
+#> 2  2.0143547 1.2059993
+#> 3 -0.3551345 0.7376564
+\end{verbatim}
+
+The true intercept is 0.1, the slope is 1 and the residual SD is 0.5. We
+know them because we chose them.
+\end{frame}
+
+\begin{frame}{Before fitting anything}
+\protect\phantomsection\label{before-fitting-anything}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=\textheight,keepaspectratio]{05-regression_files/figure-beamer/unnamed-chunk-3-1.pdf}
+\end{center}
+
+Sketch the line you would fit. At \(x=1\), mark your guess for the mean
+and a plausible range for one new plant.
+\end{frame}
+
+\begin{frame}{A line and a cloud of observations}
+\protect\phantomsection\label{a-line-and-a-cloud-of-observations}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=\textheight,keepaspectratio]{05-regression_files/figure-beamer/unnamed-chunk-4-1.pdf}
+\end{center}
+
+The red line is the true mean. With known parameters, about 95\% of
+outcomes at any given \(x\) lie within \(1.96\sigma\) of that line.
+\end{frame}
+
+\begin{frame}{Which assumptions did we just make?}
+\protect\phantomsection\label{which-assumptions-did-we-just-make}
+\begin{itemize}
+\tightlist
+\item
+  The conditional mean changes linearly with \(x\).
+\item
+  Conditional on \(x\), the residual SD is constant.
+\item
+  The errors are normally distributed and independent across plants.
+\end{itemize}
+
+\pause
+
+Suppose we sampled ten plants in each of ten plots. Which assumption
+would you question first? What information would you want about the
+sampling design?
+\end{frame}
+
+\section{Fitting the model with brms}\label{fitting-the-model-with-brms}
+
+\begin{frame}{Start with the priors}
+\protect\phantomsection\label{start-with-the-priors}
+We'll use the priors from Chapter 5.
+
+\[
+\beta_0,\beta_1\ \overset{\mathrm{ind}}{\sim}\
+\mathrm{Normal}(0,1.5^2),\qquad
+\sigma\sim\mathrm{Exponential}(1).
+\]
+
+For a one-unit increase in moisture, a slope of 100 would imply an
+increase of 100 growth units.
+
+\textbf{Would that make sense on our scale?}
+\end{frame}
+
+\begin{frame}{Draw 100 possible regression lines}
+\protect\phantomsection\label{draw-100-possible-regression-lines}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=\textheight,keepaspectratio]{05-regression_files/figure-beamer/unnamed-chunk-5-1.pdf}
+\end{center}
+
+Same axes in both panels. Many lines from the broad prior barely cross
+the plotting window. These are possible \textbf{means}. We haven't added
+residual noise yet.
+\end{frame}
+
+\begin{frame}[fragile]{How much scatter do we expect?}
+\protect\phantomsection\label{how-much-scatter-do-we-expect}
+\begin{verbatim}
+#> [1] 0.6931472 2.9957323
+#> [1] 0.1353353
+\end{verbatim}
+
+An exponential prior with rate 1 puts about 14\% probability on
+\(\sigma>2\).
+
+\pause
+
+At \(\sigma=2\), the central 95\% of observations at a fixed moisture
+level span nearly eight growth units. Is that plausible?
+\end{frame}
+
+\begin{frame}[fragile]{A prior predictive check at a wet site}
+\protect\phantomsection\label{a-prior-predictive-check-at-a-wet-site}
+\begin{verbatim}
+#>        2.5%         50%       97.5% 
+#> -6.93181209 -0.03964013  7.18594903
+\end{verbatim}
+
+Here \(x=2\). Ask a field ecologist whether these predictions are
+reasonable \textbf{before} using the growth measurements to fit the
+model.
+\end{frame}
+
+\begin{frame}[fragile]{Why write the intercept explicitly?}
+\protect\phantomsection\label{why-write-the-intercept-explicitly}
+With \texttt{y\ \textasciitilde{}\ 0\ +\ Intercept\ +\ x}, both the
+intercept at \(x=0\) and the slope belong to class \texttt{b}.
+
+This lets us put the same prior on the same parameters in JAGS and
+\texttt{brms}. With the usual \texttt{y\ \textasciitilde{}\ x} syntax,
+\texttt{brms} applies the intercept prior at the mean of the predictors
+by default.
+\end{frame}
+
+\begin{frame}{Fit the regression}
+\protect\phantomsection\label{fit-the-regression}
+Three chains, each with 1,000 retained draws. Before interpreting the
+slope, what would you check?
+\end{frame}
+
+\begin{frame}[fragile]{Did the sampler behave?}
+\protect\phantomsection\label{did-the-sampler-behave}
+\begin{verbatim}
+#>       Rhat     bulk     tail
+#> [1,] 1.000 2650.642 2099.138
+#> [2,] 1.000 2850.459 2350.559
+#> [3,] 1.002 2778.717 2218.308
+\end{verbatim}
+
+Rows correspond to the intercept, slope and residual SD. Also inspect
+the traces and Stan warnings.
+\end{frame}
+
+\begin{frame}[fragile]{What did we learn about the slope?}
+\protect\phantomsection\label{what-did-we-learn-about-the-slope}
+\begin{verbatim}
+#>              mean   2.5% 97.5%
+#> b_Intercept 0.058 -0.053 0.170
+#> b_x         1.098  0.992 1.206
+#> sigma       0.567  0.491 0.652
+#> [1] 1
+\end{verbatim}
+
+The last line asks whether mean growth increases by \textbf{more than
+0.8 units} for a one-unit increase in moisture. How is that different
+from asking whether the slope is positive?
+\end{frame}
+
+\section{The same model in JAGS}\label{the-same-model-in-jags}
+
+\begin{frame}[fragile]{Translate the likelihood}
+\protect\phantomsection\label{translate-the-likelihood}
+Remember that JAGS expects \textbf{precision} in \texttt{dnorm}. What
+would happen if we supplied the standard deviation instead?
+\end{frame}
+
+\begin{frame}{Compile and sample}
+\protect\phantomsection\label{compile-and-sample}
+\end{frame}
+
+\begin{frame}[fragile]{Were the results reproducible across samplers?}
+\protect\phantomsection\label{were-the-results-reproducible-across-samplers}
+\begin{verbatim}
+#>    b0    b1 sigma 
+#> 1.000 1.001 1.001
+#>        mean   2.5% 97.5%
+#> b0    0.058 -0.050 0.165
+#> b1    1.099  0.997 1.207
+#> sigma 0.566  0.493 0.655
+\end{verbatim}
+
+A coding mistake can survive excellent convergence diagnostics.
+Comparing two implementations can help catch it.
+\end{frame}
+
+\begin{frame}[fragile]{What would we get with maximum likelihood?}
+\protect\phantomsection\label{what-would-we-get-with-maximum-likelihood}
+\begin{verbatim}
+#>       Intercept Slope Residual SD
+#> Truth     0.100 1.000       0.500
+#> ML        0.060 1.100       0.555
+#> JAGS      0.058 1.099       0.566
+#> brms      0.058 1.098       0.567
+\end{verbatim}
+
+For Gaussian regression, least squares gives the ML coefficients. The
+residual SD printed by \texttt{summary(ols)} uses \(n-2\) in the
+denominator. The ML estimate uses \(n\).
+\end{frame}
+
+\begin{frame}{Compare intervals as well as estimates}
+\protect\phantomsection\label{compare-intervals-as-well-as-estimates}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=\textheight,keepaspectratio]{05-regression_files/figure-beamer/unnamed-chunk-16-1.pdf}
+\end{center}
+
+Dotted lines show the true values. The frequentist confidence intervals
+and Bayesian credible intervals look similar. Would you describe them in
+the same words?
+\end{frame}
+
+\section{Predicting growth}\label{predicting-growth}
+
+\begin{frame}{Two questions at the same site}
+\protect\phantomsection\label{two-questions-at-the-same-site}
+For a moisture index of 1, estimate
+
+\begin{enumerate}
+\tightlist
+\item
+  the mean growth of all plants growing under these conditions,
+\item
+  the growth of \textbf{one new plant}.
+\end{enumerate}
+
+\pause
+
+Each posterior draw gives us one possible regression line. What else do
+we need to simulate the new plant?
+\end{frame}
+
+\begin{frame}{One line per posterior draw}
+\protect\phantomsection\label{one-line-per-posterior-draw}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=\textheight,keepaspectratio]{05-regression_files/figure-beamer/unnamed-chunk-17-1.pdf}
+\end{center}
+
+The dashed line is the true mean. The green lines show uncertainty in
+the fitted relationship. Why do the lines fan out near the edges?
+\end{frame}
+
+\begin{frame}[fragile]{From a line to a plant}
+\protect\phantomsection\label{from-a-line-to-a-plant}
+\begin{verbatim}
+#>            mean   2.5% 97.5%
+#> Mean      1.156  0.999 1.314
+#> New_plant 1.150 -0.025 2.340
+\end{verbatim}
+
+The new plant inherits uncertainty in the line \textbf{and} variability
+among individuals. Keep the intercept, slope and residual SD from the
+same posterior draw.
+\end{frame}
+
+\begin{frame}[fragile]{Let brms do the work}
+\protect\phantomsection\label{let-brms-do-the-work}
+\begin{verbatim}
+#> [1] 3000   81
+\end{verbatim}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{posterior\_epred()} returns draws of the conditional mean.
+\item
+  \texttt{posterior\_predict()} returns simulated outcomes.
+\end{itemize}
+
+One row is a posterior draw. Each column represents one moisture level.
+\end{frame}
+
+\begin{frame}{Which band would you show a field team?}
+\protect\phantomsection\label{which-band-would-you-show-a-field-team}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=\textheight,keepaspectratio]{05-regression_files/figure-beamer/unnamed-chunk-20-1.pdf}
+\end{center}
+
+Both bands are pointwise 95\% intervals. Which will shrink towards zero
+width as we collect more data under the same conditions?
+\end{frame}
+
+\section{Model evaluation}\label{model-evaluation}
+
+\begin{frame}[fragile]{Could our model have generated these data?}
+\protect\phantomsection\label{could-our-model-have-generated-these-data}
+For each retained draw \(s\), generate a new response at \textbf{each
+observed} \(x_i\).
+
+\[y_i^{\mathrm{rep},s}\sim\mathrm{Normal}
+(\beta_0^s+\beta_1^s x_i,(\sigma^s)^2).\]
+
+\begin{verbatim}
+#> [1] 3000  100
+\end{verbatim}
+
+We now have 3,000 hypothetical studies with the same design as the
+original one.
+\end{frame}
+
+\begin{frame}[fragile]{Compare the distributions}
+\protect\phantomsection\label{compare-the-distributions}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=\textheight,keepaspectratio]{05-regression_files/figure-beamer/unnamed-chunk-22-1.pdf}
+\end{center}
+
+Red is observed. Blue shows 40 replicated datasets. Try
+\texttt{pp\_check(fit\_x,\ ndraws\ =\ 40)} to make a similar plot.
+
+What did we lose by ignoring the horizontal position of each plant along
+the moisture gradient?
+\end{frame}
+
+\begin{frame}[fragile]{Choose a statistic to check}
+\protect\phantomsection\label{choose-a-statistic-to-check}
+\begin{verbatim}
+#> [1] 0.4886667
+\end{verbatim}
+
+This posterior predictive probability describes how often the simulated
+average reaches or exceeds the observed one.
+
+\pause
+
+A value near 0.5 can coexist with serious model failures. The mean is
+easy for a model with an intercept to reproduce.
+\end{frame}
+
+\begin{frame}{A deliberate competitor}
+\protect\phantomsection\label{a-deliberate-competitor}
+Let's remove moisture from the regression but keep the same priors on
+the intercept and residual SD.
+
+Predict what will happen to the estimated residual SD.
+\end{frame}
+
+\begin{frame}{Can you spot the missing predictor?}
+\protect\phantomsection\label{can-you-spot-the-missing-predictor}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=\textheight,keepaspectratio]{05-regression_files/figure-beamer/unnamed-chunk-25-1.pdf}
+\end{center}
+
+This model assigns every plant the same mean. Why can it still reproduce
+the overall distribution of growth reasonably well?
+\end{frame}
+
+\begin{frame}[fragile]{Ask a harder question}
+\protect\phantomsection\label{ask-a-harder-question}
+Can the models reproduce the observed correlation between moisture and
+growth?
+
+\begin{verbatim}
+#>           mean_check cor_check
+#> Moisture       0.489      0.49
+#> Intercept      0.489      0.00
+\end{verbatim}
+
+A simulated proportion of zero means none of our replicates reached the
+observed value. It doesn't establish that the probability is exactly
+zero.
+\end{frame}
+
+\begin{frame}{Same average, very different pattern}
+\protect\phantomsection\label{same-average-very-different-pattern}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=\textheight,keepaspectratio]{05-regression_files/figure-beamer/unnamed-chunk-27-1.pdf}
+\end{center}
+
+Red marks the observed correlation. Note the different horizontal
+scales. What statistic could detect changing residual variance?
+\end{frame}
+
+\section{Model comparison}\label{model-comparison}
+
+\begin{frame}{What do we want to predict?}
+\protect\phantomsection\label{what-do-we-want-to-predict}
+The checks exposed a missing relationship. Now we want to know whether
+using moisture improves prediction for \textbf{a new plant drawn from
+the same population}.
+
+\pause
+
+We'll compare the predictive distributions of two models on identical
+observations. A model can win this comparison and still be inadequate
+for the scientific question.
+\end{frame}
+
+\begin{frame}[fragile]{A familiar starting point}
+\protect\phantomsection\label{a-familiar-starting-point}
+The Akaike information criterion trades off fit and complexity.
+
+\[\mathrm{AIC}=-2\log p(y\mid\hat\theta)+2K.\]
+
+\begin{verbatim}
+#>      df      AIC
+#> ols   3 172.2046
+#> ols0  2 333.3725
+\end{verbatim}
+
+Here \(K\) includes the residual variance. A smaller AIC is preferred.
+How might we define complexity when priors constrain the parameters?
+\end{frame}
+
+\begin{frame}{DIC in older Bayesian analyses}
+\protect\phantomsection\label{dic-in-older-bayesian-analyses}
+Let \(D(\theta)=-2\log p(y\mid\theta)\) and let \(\bar\theta\) be the
+posterior mean.
+
+One common definition of effective complexity is
+
+\[p_D=\mathrm E[D(\theta)\mid y]-D(\bar\theta).\]
+
+This gives the deviance information criterion
+
+\[\mathrm{DIC}=D(\bar\theta)+2p_D.\]
+
+Smaller is preferred. This version relies on the posterior mean being a
+sensible representative of the distribution.
+\end{frame}
+
+\begin{frame}[fragile]{Calculate DIC from the JAGS draws}
+\protect\phantomsection\label{calculate-dic-from-the-jags-draws}
+\begin{verbatim}
+#>     pD    DIC 
+#>   2.90 172.07
+\end{verbatim}
+
+We used \(\sigma\) as our parameter. Averaging the precision instead can
+change the result. With two separated posterior modes, where might the
+mean fall?
+\end{frame}
+
+\begin{frame}[fragile]{Keep one log likelihood per plant}
+\protect\phantomsection\label{keep-one-log-likelihood-per-plant}
+For prediction we need to know how each observation contributes.
+
+\begin{verbatim}
+#> [1] 3000  100
+#>       [,1]  [,2]  [,3]  [,4]
+#> [1,] -0.73 -1.90 -2.07 -0.52
+#> [2,] -0.80 -2.48 -2.24 -0.36
+#> [3,] -0.83 -2.84 -2.44 -0.30
+\end{verbatim}
+
+Row \(s\), column \(i\) contains
+\(\ell_{si}=\log p(y_i\mid x_i,\theta^s)\). Summing across each row too
+early would lose the information needed for WAIC and LOO.
+\end{frame}
+
+\begin{frame}{WAIC in two steps}
+\protect\phantomsection\label{waic-in-two-steps}
+For each plant, average the predictive \textbf{densities} over posterior
+draws, then take the log.
+
+\[\mathrm{lppd}=\sum_i\log\left(\frac{1}{S}\sum_s
+\exp(\ell_{si})\right).\]
+
+Estimate the optimism from reusing the observations to fit the model.
+
+\[p_{\mathrm{WAIC}}=\sum_i\mathrm{Var}_s(\ell_{si}).\]
+
+The widely applicable information criterion is
+\(\mathrm{WAIC}=-2(\mathrm{lppd}-p_{\mathrm{WAIC}})\).
+\end{frame}
+
+\begin{frame}[fragile]{Try it on the first plant}
+\protect\phantomsection\label{try-it-on-the-first-plant}
+\begin{verbatim}
+#> log_mean_density mean_log_density          penalty 
+#>      -0.75279598      -0.75935740       0.01329832
+\end{verbatim}
+
+Why are the first two numbers different? Which one belongs in WAIC?
+
+\pause
+
+For the full calculation we'll use the \texttt{loo} package, which also
+reports pointwise diagnostics.
+\end{frame}
+
+\begin{frame}[fragile]{WAIC for both models}
+\protect\phantomsection\label{waic-for-both-models}
+\begin{verbatim}
+#>               WAIC flagged
+#> moisture  172.3600       0
+#> intercept 333.8367       1
+\end{verbatim}
+
+The intercept-only model triggers a warning. One observation has a
+pointwise penalty above 0.4. This prompts us to check a different
+estimate of predictive performance.
+\end{frame}
+
+\begin{frame}{What if we hid one plant?}
+\protect\phantomsection\label{what-if-we-hid-one-plant}
+\begin{enumerate}
+\tightlist
+\item
+  Set aside plant \(i\), keeping its moisture measurement.
+\item
+  Fit the model using the other 99 plants.
+\item
+  Evaluate the predictive density at the growth we held out.
+\item
+  Repeat for all 100 plants and add the log scores.
+\end{enumerate}
+
+\[\mathrm{elpd}_{\mathrm{loo}}=\sum_i \log p(y_i\mid x_i,y_{-i},X_{-i}).\]
+
+This estimates \textbf{expected log predictive density}. Higher is
+better.
+\end{frame}
+
+\begin{frame}[fragile]{Why score a whole distribution?}
+\protect\phantomsection\label{why-score-a-whole-distribution}
+Suppose the held-out plant has growth index 1. Both models predict a
+mean of 1.
+
+\begin{verbatim}
+#> [1] -0.2257914 -1.6120857
+#> [1] -8.225791 -2.112086
+\end{verbatim}
+
+The narrower prediction earns a better score at 1. What happens when the
+observed value is 3?
+\end{frame}
+
+\begin{frame}{Can we avoid 100 refits?}
+\protect\phantomsection\label{can-we-avoid-100-refits}
+\textbf{Pareto-smoothed importance sampling} approximates leave-one-out
+predictions using draws from the full posterior.
+
+\begin{itemize}
+\tightlist
+\item
+  To leave plant \(i\) out, reweight draw \(s\) in proportion to
+  \(1/p(y_i\mid x_i,\theta^s)\).
+\item
+  A few huge weights can dominate the estimate.
+\item
+  PSIS smooths the largest weights and gives us a diagnostic, Pareto
+  \(k\), for each plant.
+\end{itemize}
+
+\pause
+
+A high \(k\) warns that the full posterior may be a poor starting point
+for that particular omission.
+\end{frame}
+
+\begin{frame}[fragile]{Fit once, assess each omission}
+\protect\phantomsection\label{fit-once-assess-each-omission}
+\begin{verbatim}
+#>              elpd  LOOIC max_k
+#> moisture   -86.19 172.38  0.29
+#> intercept -166.93 333.87  0.39
+\end{verbatim}
+
+LOOIC is \(-2\,\mathrm{elpd}_{\mathrm{loo}}\). The sign changes the
+direction of preference.
+\end{frame}
+
+\begin{frame}{Look at all the Pareto k values}
+\protect\phantomsection\label{look-at-all-the-pareto-k-values}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=\textheight,keepaspectratio]{05-regression_files/figure-beamer/unnamed-chunk-35-1.pdf}
+\end{center}
+
+With 3,000 draws the recommended threshold is 0.7. Both models pass this
+check. Does that mean both models predict well?
+\end{frame}
+
+\begin{frame}{What if a plant exceeds the threshold?}
+\protect\phantomsection\label{what-if-a-plant-exceeds-the-threshold}
+Inspect the record and ask why leaving it out changes the fit. An
+unusual plant can be biologically important.
+
+Refit the problematic omissions directly when there are few. Consider
+\(K\)-fold cross-validation if many observations are problematic. Choose
+folds to match your prediction task.
+\end{frame}
+
+\begin{frame}[fragile]{Read the comparison in pairs}
+\protect\phantomsection\label{read-the-comparison-in-pairs}
+\begin{verbatim}
+#>      model elpd_diff se_diff p_worse diag_diff diag_elpd
+#>   moisture       0.0     0.0      NA                    
+#>  intercept     -80.7     9.1    1.00
+\end{verbatim}
+
+The best estimated model is the reference. The intercept-only model
+scores about \textbf{81 log units lower}, with a paired standard error
+of about \textbf{9}.
+
+The uncertainty concerns the difference on the same plants. Subtracting
+the two separate standard errors would give the wrong answer.
+\end{frame}
+
+\begin{frame}{Which plants benefit most?}
+\protect\phantomsection\label{which-plants-benefit-most}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=\textheight,keepaspectratio]{05-regression_files/figure-beamer/unnamed-chunk-38-1.pdf}
+\end{center}
+
+Above zero, including moisture helped. Below zero, the intercept-only
+model predicted that plant better. Where does knowing moisture help
+most?
+\end{frame}
+
+\begin{frame}[fragile]{Reconstruct the paired standard error}
+\protect\phantomsection\label{reconstruct-the-paired-standard-error}
+\begin{verbatim}
+#>  gain    se 
+#> 80.74  9.12
+\end{verbatim}
+
+Here we subtract the intercept-only model from the moisture model, so
+the sign flips relative to the second row of \texttt{loo\_compare()}.
+
+Would you make the same recommendation for a gain of \textbf{1.2} with
+an SE of \textbf{3.5}?
+\end{frame}
+
+\begin{frame}{What exactly are we leaving out?}
+\protect\phantomsection\label{what-exactly-are-we-leaving-out}
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Prediction question & Validation design \\
+\midrule\noalign{}
+\endhead
+Another independent plant & Leave out one plant \\
+A plant in a new plot & Hold out whole plots \\
+A previously unseen catchment & Hold out whole catchments \\
+Growth next year & Train on earlier years and predict later ones \\
+\bottomrule\noalign{}
+\end{longtable}
+}
+
+If the same individual is measured repeatedly, leaving out one record
+and leaving out the individual answer different questions.
+\end{frame}
+
+\begin{frame}{Which tools would I use?}
+\protect\phantomsection\label{which-tools-would-i-use}
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Tool & What to look for \\
+\midrule\noalign{}
+\endhead
+Posterior predictive checks & Features the model misses \\
+DIC & How an older study defined fit and complexity \\
+WAIC & Pointwise penalties and warnings \\
+PSIS-LOO & Pareto \(k\), ELPD differences and paired SEs \\
+\bottomrule\noalign{}
+\end{longtable}
+}
+
+For independent plants, I'd start with predictive checks and PSIS-LOO. A
+predictive ranking alone cannot establish that moisture caused the
+difference in growth.
+\end{frame}
+
+\begin{frame}{Your turn. Make the comparison harder}
+\protect\phantomsection\label{your-turn.-make-the-comparison-harder}
+Keep the same plants and residuals. Replace the slope of 1 with 0.1.
+
+Check Pareto \(k\) before interpreting the difference. What would you
+tell a colleague who wants to drop the moisture measurements to save
+money?
+\end{frame}
+
+\begin{frame}{Before you leave}
+\protect\phantomsection\label{before-you-leave}
+\begin{enumerate}
+\tightlist
+\item
+  Why did we use an exponential prior on the residual SD?
+\item
+  Which interval describes a new plant rather than its expected growth?
+\item
+  How did the intercept-only model pass a check on the mean?
+\item
+  What do Pareto \(k\) and the SE of an ELPD difference each tell us?
+\item
+  What would change if we wanted to predict growth in a new plot?
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Reading and software}
+\protect\phantomsection\label{reading-and-software}
+\begin{itemize}
+\tightlist
+\item
+  \href{https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/}{Chapter
+  5 --- Regression} and the
+  \href{https://github.com/oliviergimenez/bayesian-stats-with-R/blob/master/slides/modelselection.Rmd}{original
+  model selection lecture}.
+\item
+  Spiegelhalter et al.~(2002).
+  \href{https://doi.org/10.1111/1467-9868.00353}{Bayesian measures of
+  model complexity and fit}.
+\item
+  Vehtari, Gelman \& Gabry (2017).
+  \href{https://doi.org/10.1007/s11222-016-9696-4}{Practical Bayesian
+  model evaluation using leave-one-out cross-validation and WAIC}.
+\item
+  The \texttt{loo} package guide to
+  \href{https://mc-stan.org/loo/reference/waic.html}{WAIC},
+  \href{https://mc-stan.org/loo/reference/pareto-k-diagnostic.html}{Pareto
+  k} and
+  \href{https://mc-stan.org/loo/reference/loo_compare.html}{paired
+  comparisons}.
+\end{itemize}
+\end{frame}
+
+
+
+
+\end{document}

@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Olivier Gimenez">
+
+<title>4. Prior distributions – Introduction to Bayesian statistics with R</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Introduction to Bayesian statistics with R</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/oliviergimenez/bayes-course-revamped.git"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-references-" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">References</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-references-">    
+        <li>
+    <a class="dropdown-item" href="../references_statspat.qmd">
+ <span class="dropdown-text">Lecture</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lectures" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Lectures</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lectures">    
+        <li>
+    <a class="dropdown-item" href="../slides/motivations.qmd">
+ <span class="dropdown-text"></span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/likelihood.qmd">
+ <span class="dropdown-text"></span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/example.qmd">
+ <span class="dropdown-text"></span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/mcmc.qmd">
+ <span class="dropdown-text"></span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/modelselection.qmd">
+ <span class="dropdown-text"></span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/mixedmodels.qmd">
+ <span class="dropdown-text"></span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/conclusions.qmd">
+ <span class="dropdown-text"></span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#would-you-believe-a-colleague-who-said-95" id="toc-would-you-believe-a-colleague-who-said-95" class="nav-link active" data-scroll-target="#would-you-believe-a-colleague-who-said-95">Would you believe a colleague who said 95%?</a></li>
+  <li><a href="#same-proportion-more-animals" id="toc-same-proportion-more-animals" class="nav-link" data-scroll-target="#same-proportion-more-animals">Same proportion, more animals</a></li>
+  <li><a href="#the-role-of-the-prior" id="toc-the-role-of-the-prior" class="nav-link" data-scroll-target="#the-role-of-the-prior">The role of the prior</a>
+  <ul class="collapse">
+  <li><a href="#what-does-a-prior-do" id="toc-what-does-a-prior-do" class="nav-link" data-scroll-target="#what-does-a-prior-do">What does a prior do?</a></li>
+  <li><a href="#three-starting-points" id="toc-three-starting-points" class="nav-link" data-scroll-target="#three-starting-points">Three starting points</a></li>
+  <li><a href="#three-colleagues-three-priors" id="toc-three-colleagues-three-priors" class="nav-link" data-scroll-target="#three-colleagues-three-priors">Three colleagues, three priors</a></li>
+  <li><a href="#how-strong-is-almost-all" id="toc-how-strong-is-almost-all" class="nav-link" data-scroll-target="#how-strong-is-almost-all">How strong is “almost all”?</a></li>
+  </ul></li>
+  <li><a href="#sensitivity-to-the-prior" id="toc-sensitivity-to-the-prior" class="nav-link" data-scroll-target="#sensitivity-to-the-prior">Sensitivity to the prior</a>
+  <ul class="collapse">
+  <li><a href="#update-by-hand" id="toc-update-by-hand" class="nav-link" data-scroll-target="#update-by-hand">Update by hand</a></li>
+  <li><a href="#check-your-answers-in-r" id="toc-check-your-answers-in-r" class="nav-link" data-scroll-target="#check-your-answers-in-r">Check your answers in R</a></li>
+  <li><a href="#now-use-the-full-sample" id="toc-now-use-the-full-sample" class="nav-link" data-scroll-target="#now-use-the-full-sample">Now use the full sample</a></li>
+  <li><a href="#six-analyses-in-one-figure" id="toc-six-analyses-in-one-figure" class="nav-link" data-scroll-target="#six-analyses-in-one-figure">Six analyses in one figure</a></li>
+  <li><a href="#where-does-the-posterior-mean-sit" id="toc-where-does-the-posterior-mean-sit" class="nav-link" data-scroll-target="#where-does-the-posterior-mean-sit">Where does the posterior mean sit?</a></li>
+  <li><a href="#how-quickly-does-the-prior-lose-weight" id="toc-how-quickly-does-the-prior-lose-weight" class="nav-link" data-scroll-target="#how-quickly-does-the-prior-lose-weight">How quickly does the prior lose weight?</a></li>
+  <li><a href="#does-the-choice-change-our-conclusion" id="toc-does-the-choice-change-our-conclusion" class="nav-link" data-scroll-target="#does-the-choice-change-our-conclusion">Does the choice change our conclusion?</a></li>
+  <li><a href="#your-turn.-a-different-baseline" id="toc-your-turn.-a-different-baseline" class="nav-link" data-scroll-target="#your-turn.-a-different-baseline">Your turn. A different baseline</a></li>
+  </ul></li>
+  <li><a href="#how-can-we-use-prior-information" id="toc-how-can-we-use-prior-information" class="nav-link" data-scroll-target="#how-can-we-use-prior-information">How can we use prior information?</a>
+  <ul class="collapse">
+  <li><a href="#a-change-of-species" id="toc-a-change-of-species" class="nav-link" data-scroll-target="#a-change-of-species">A change of species</a></li>
+  <li><a href="#a-missing-bird" id="toc-a-missing-bird" class="nav-link" data-scroll-target="#a-missing-bird">A missing bird</a></li>
+  <li><a href="#two-processes-behind-one-history" id="toc-two-processes-behind-one-history" class="nav-link" data-scroll-target="#two-processes-behind-one-history">Two processes behind one history</a></li>
+  <li><a href="#borrowing-information-from-other-species" id="toc-borrowing-information-from-other-species" class="nav-link" data-scroll-target="#borrowing-information-from-other-species">Borrowing information from other species</a></li>
+  <li><a href="#change-one-assumption-at-a-time" id="toc-change-one-assumption-at-a-time" class="nav-link" data-scroll-target="#change-one-assumption-at-a-time">Change one assumption at a time</a></li>
+  <li><a href="#seven-years-of-observations" id="toc-seven-years-of-observations" class="nav-link" data-scroll-target="#seven-years-of-observations">Seven years of observations</a></li>
+  <li><a href="#what-if-wed-stopped-in-1983" id="toc-what-if-wed-stopped-in-1983" class="nav-link" data-scroll-target="#what-if-wed-stopped-in-1983">What if we’d stopped in 1983?</a></li>
+  <li><a href="#the-same-prior-in-two-studies" id="toc-the-same-prior-in-two-studies" class="nav-link" data-scroll-target="#the-same-prior-in-two-studies">The same prior in two studies</a></li>
+  <li><a href="#before-borrowing-a-prior" id="toc-before-borrowing-a-prior" class="nav-link" data-scroll-target="#before-borrowing-a-prior">Before borrowing a prior</a></li>
+  </ul></li>
+  <li><a href="#building-a-prior" id="toc-building-a-prior" class="nav-link" data-scroll-target="#building-a-prior">Building a prior</a>
+  <ul class="collapse">
+  <li><a href="#a-normal-distribution-for-a-probability" id="toc-a-normal-distribution-for-a-probability" class="nav-link" data-scroll-target="#a-normal-distribution-for-a-probability">A normal distribution for a probability?</a></li>
+  <li><a href="#moment-matching" id="toc-moment-matching" class="nav-link" data-scroll-target="#moment-matching">Moment matching</a></li>
+  <li><a href="#from-two-moments-to-two-shapes" id="toc-from-two-moments-to-two-shapes" class="nav-link" data-scroll-target="#from-two-moments-to-two-shapes">From two moments to two shapes</a></li>
+  <li><a href="#did-we-get-what-we-asked-for" id="toc-did-we-get-what-we-asked-for" class="nav-link" data-scroll-target="#did-we-get-what-we-asked-for">Did we get what we asked for?</a></li>
+  <li><a href="#same-moments-slightly-different-shapes" id="toc-same-moments-slightly-different-shapes" class="nav-link" data-scroll-target="#same-moments-slightly-different-shapes">Same moments, slightly different shapes</a></li>
+  <li><a href="#ask-an-expert-about-an-effect" id="toc-ask-an-expert-about-an-effect" class="nav-link" data-scroll-target="#ask-an-expert-about-an-effect">Ask an expert about an effect</a></li>
+  <li><a href="#translate-the-interval-into-a-normal-prior" id="toc-translate-the-interval-into-a-normal-prior" class="nav-link" data-scroll-target="#translate-the-interval-into-a-normal-prior">Translate the interval into a normal prior</a></li>
+  <li><a href="#ask-the-expert-a-second-question" id="toc-ask-the-expert-a-second-question" class="nav-link" data-scroll-target="#ask-the-expert-a-second-question">Ask the expert a second question</a></li>
+  </ul></li>
+  <li><a href="#how-vague-is-vague" id="toc-how-vague-is-vague" class="nav-link" data-scroll-target="#how-vague-is-vague">How vague is vague?</a>
+  <ul class="collapse">
+  <li><a href="#back-to-the-intercept-in-brms" id="toc-back-to-the-intercept-in-brms" class="nav-link" data-scroll-target="#back-to-the-intercept-in-brms">Back to the intercept in brms</a></li>
+  <li><a href="#check-by-simulation" id="toc-check-by-simulation" class="nav-link" data-scroll-target="#check-by-simulation">Check by simulation</a></li>
+  <li><a href="#three-priors-on-the-same-survival-scale" id="toc-three-priors-on-the-same-survival-scale" class="nav-link" data-scroll-target="#three-priors-on-the-same-survival-scale">Three priors on the same survival scale</a></li>
+  <li><a href="#why-do-the-extremes-pile-up" id="toc-why-do-the-extremes-pile-up" class="nav-link" data-scroll-target="#why-do-the-extremes-pile-up">Why do the extremes pile up?</a></li>
+  <li><a href="#what-about-jeffreys-prior" id="toc-what-about-jeffreys-prior" class="nav-link" data-scroll-target="#what-about-jeffreys-prior">What about Jeffreys’ prior?</a></li>
+  </ul></li>
+  <li><a href="#prior-predictive-checks" id="toc-prior-predictive-checks" class="nav-link" data-scroll-target="#prior-predictive-checks">Prior predictive checks</a>
+  <ul class="collapse">
+  <li><a href="#from-probabilities-to-animals" id="toc-from-probabilities-to-animals" class="nav-link" data-scroll-target="#from-probabilities-to-animals">From probabilities to animals</a></li>
+  <li><a href="#what-would-we-see-in-the-field" id="toc-what-would-we-see-in-the-field" class="nav-link" data-scroll-target="#what-would-we-see-in-the-field">What would we see in the field?</a></li>
+  <li><a href="#a-quick-check-we-can-do-by-hand" id="toc-a-quick-check-we-can-do-by-hand" class="nav-link" data-scroll-target="#a-quick-check-we-can-do-by-hand">A quick check we can do by hand</a></li>
+  <li><a href="#your-turn.-bring-back-the-storks" id="toc-your-turn.-bring-back-the-storks" class="nav-link" data-scroll-target="#your-turn.-bring-back-the-storks">Your turn. Bring back the storks</a></li>
+  <li><a href="#what-would-you-report" id="toc-what-would-you-report" class="nav-link" data-scroll-target="#what-would-you-report">What would you report?</a></li>
+  <li><a href="#before-you-leave" id="toc-before-you-leave" class="nav-link" data-scroll-target="#before-you-leave">Before you leave</a></li>
+  <li><a href="#reading-and-data" id="toc-reading-and-data" class="nav-link" data-scroll-target="#reading-and-data">Reading and data</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="04-priors.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="04-priors.pdf"><i class="bi bi-file-pdf"></i>Beamer (mpe)</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">4. Prior distributions</h1>
+<p class="subtitle lead">Bayesian statistics with R</p>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Author</div>
+  <div class="quarto-title-meta-heading">Affiliations</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Olivier Gimenez <a href="mailto:olivier.gimenez@cefe.cnrs.fr" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            CNRS – CEFE, Montpellier, France
+          </p>
+        <p class="affiliation">
+            https://oliviergimenez.github.io/bayes-course-revamped/
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">Last updated on 30 December 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="would-you-believe-a-colleague-who-said-95" class="level2">
+<h2 class="anchored" data-anchor-id="would-you-believe-a-colleague-who-said-95">Would you believe a colleague who said 95%?</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><img src="img/ragondin2.jpg" class="img-fluid" style="width:97.0%"></p>
+<p><em>Lez watershed. Photo by Yann Raulet.</em></p>
+</div><div class="column" style="width:52%;">
+<p>Before we start fieldwork, a colleague says, “Almost all the coypus here survive the winter.”</p>
+<p>Then <strong>two out of six</strong> survive.</p>
+<p>. . .</p>
+<p>What would you ask your colleague before using that information?</p>
+</div>
+</div>
+</section>
+<section id="same-proportion-more-animals" class="level2">
+<h2 class="anchored" data-anchor-id="same-proportion-more-animals">Same proportion, more animals</h2>
+<p>Now imagine we had monitored <strong>57 coypus</strong> and <strong>19 survived</strong>.</p>
+<p>In both studies, one third survived. Would you give your colleague’s opinion the same weight in both analyses?</p>
+<p>. . .</p>
+<p>Today we’ll learn how to express that opinion, check its consequences and report how much our conclusion depends on it.</p>
+</section>
+<section id="the-role-of-the-prior" class="level1">
+<h1>The role of the prior</h1>
+<section id="what-does-a-prior-do" class="level2">
+<h2 class="anchored" data-anchor-id="what-does-a-prior-do">What does a prior do?</h2>
+<p><span class="math display">\[p(\theta\mid y)\propto p(y\mid\theta)\,p(\theta).\]</span></p>
+<p>A prior can help us</p>
+<ul>
+<li>use evidence from other populations or species,</li>
+<li>estimate a parameter when observations are scarce,</li>
+<li>limit implausible effects in a model with many predictors.</li>
+</ul>
+<p>Which of these reasons would justify a very precise prior on winter survival in Montpellier?</p>
+</section>
+<section id="three-starting-points" class="level2">
+<h2 class="anchored" data-anchor-id="three-starting-points">Three starting points</h2>
+<p><strong>A reference prior.</strong> We might start with a uniform distribution on the survival scale to provide a baseline for comparison.</p>
+<p><strong>A weakly informative prior.</strong> We use the biology to downweight extreme values while leaving a broad range of plausible outcomes.</p>
+<p><strong>An informative prior.</strong> Previous studies or elicited judgements give us a location and a defensible measure of uncertainty.</p>
+<p>. . .</p>
+<p>How informative a prior is also depends on the data and the scale we use.</p>
+</section>
+<section id="three-colleagues-three-priors" class="level2">
+<h2 class="anchored" data-anchor-id="three-colleagues-three-priors">Three colleagues, three priors</h2>
+<p>Suppose our colleagues propose these distributions for winter survival.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Prior</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: left;">Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Beta(1, 1)</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: left;">Equal density everywhere</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Beta(5, 5)</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: left;">More weight near 0.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Beta(20, 1)</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: left;">Very high survival expected</td>
+</tr>
+</tbody>
+</table>
+<p>The last one is deliberately extreme. We’ll use it to see what happens when prior information conflicts with the data.</p>
+</section>
+<section id="how-strong-is-almost-all" class="level2">
+<h2 class="anchored" data-anchor-id="how-strong-is-almost-all">How strong is “almost all”?</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">20</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>labels_ab <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"Beta(%d, %d)"</span>, a, b)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cbind</span>(<span class="at">mean =</span> a<span class="sc">/</span>(a<span class="sc">+</span>b),</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">above_90 =</span> <span class="fu">pbeta</span>(.<span class="dv">9</span>, a, b, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)), <span class="dv">3</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       mean above_90</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1,] 0.500    0.100</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [2,] 0.500    0.001</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [3,] 0.952    0.878</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Ask your colleague whether they really want to put that much probability on survival exceeding 90%.</p>
+</section>
+</section>
+<section id="sensitivity-to-the-prior" class="level1">
+<h1>Sensitivity to the prior</h1>
+<section id="update-by-hand" class="level2">
+<h2 class="anchored" data-anchor-id="update-by-hand">Update by hand</h2>
+<p>With <span class="math inline">\(y\)</span> survivors out of <span class="math inline">\(n\)</span> and a <span class="math inline">\(\mathrm{Beta}(a,b)\)</span> prior,</p>
+<p><span class="math display">\[\theta\mid y\sim\mathrm{Beta}(a+y,b+n-y).\]</span></p>
+<p>For two survivors out of six, fill in the missing entries.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Prior</th>
+<th style="text-align: left;">Posterior</th>
+<th style="text-align: right;">Posterior mean</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Beta(1, 1)</td>
+<td style="text-align: left;">Beta(3, 5)</td>
+<td style="text-align: right;">0.375</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Beta(5, 5)</td>
+<td style="text-align: left;">?</td>
+<td style="text-align: right;">?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Beta(20, 1)</td>
+<td style="text-align: left;">?</td>
+<td style="text-align: right;">?</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="check-your-answers-in-r" class="level2">
+<h2 class="anchored" data-anchor-id="check-your-answers-in-r">Check your answers in R</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>update_beta <span class="ot">&lt;-</span> <span class="cf">function</span>(y, n) {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  A <span class="ot">&lt;-</span> a <span class="sc">+</span> y</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  B <span class="ot">&lt;-</span> b <span class="sc">+</span> n <span class="sc">-</span> y</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">prior =</span> labels_ab, A, B,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">mean =</span> <span class="fu">round</span>(A<span class="sc">/</span>(A<span class="sc">+</span>B), <span class="dv">3</span>),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">below_half =</span> <span class="fu">round</span>(<span class="fu">pbeta</span>(.<span class="dv">5</span>, A, B), <span class="dv">4</span>))</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">update_beta</span>(<span class="dv">2</span>, <span class="dv">6</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;         prior  A B  mean below_half</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1  Beta(1, 1)  3 5 0.375     0.7734</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  Beta(5, 5)  7 9 0.438     0.6964</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 Beta(20, 1) 22 5 0.815     0.0003</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Under which prior would you be most surprised to learn that survival was below 50%?</p>
+</section>
+<section id="now-use-the-full-sample" class="level2">
+<h2 class="anchored" data-anchor-id="now-use-the-full-sample">Now use the full sample</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">update_beta</span>(<span class="dv">19</span>, <span class="dv">57</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;         prior  A  B  mean below_half</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1  Beta(1, 1) 20 39 0.339     0.9940</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  Beta(5, 5) 24 43 0.358     0.9907</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 Beta(20, 1) 39 39 0.500     0.5000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>. . .</p>
+<p>Look at the last row. We observed 19 survivors and 38 deaths, yet the posterior is centred at 0.5.</p>
+<p>Can you explain why just by looking at the two beta parameters?</p>
+</section>
+<section id="six-analyses-in-one-figure" class="level2">
+<h2 class="anchored" data-anchor-id="six-analyses-in-one-figure">Six analyses in one figure</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="04-priors_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Dashed red is the prior. Solid blue is the posterior. The vertical line marks the observed proportion. Density scales vary by panel.</p>
+</section>
+<section id="where-does-the-posterior-mean-sit" class="level2">
+<h2 class="anchored" data-anchor-id="where-does-the-posterior-mean-sit">Where does the posterior mean sit?</h2>
+<p><span class="math display">\[
+\begin{aligned}
+\mathrm E(\theta\mid y)&amp;=\frac{a+y}{a+b+n}\\
+&amp;=\underbrace{\frac{a+b}{a+b+n}}_{w}
+\frac{a}{a+b}
++\underbrace{\frac{n}{a+b+n}}_{1-w}\frac{y}{n}.
+\end{aligned}
+\]</span></p>
+<p>. . .</p>
+<p>The posterior mean is a weighted average of the prior mean and the observed proportion.</p>
+<p>Here <span class="math inline">\(a+b\)</span> measures the weight of the beta prior in the mean. It needn’t represent animals anyone actually observed.</p>
+</section>
+<section id="how-quickly-does-the-prior-lose-weight" class="level2">
+<h2 class="anchored" data-anchor-id="how-quickly-does-the-prior-lose-weight">How quickly does the prior lose weight?</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="04-priors_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>For Beta(20, 1), the weight drops from <span class="math inline">\(21/27\)</span> to <span class="math inline">\(21/78\)</span>. That’s still about <strong>27%</strong> in the larger study.</p>
+</section>
+<section id="does-the-choice-change-our-conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="does-the-choice-change-our-conclusion">Does the choice change our conclusion?</h2>
+<p>With 19 survivors out of 57, consider the question</p>
+<p><span class="math display">\[\Pr(\theta&lt;0.5\mid y)=\;?\]</span></p>
+<ul>
+<li>Beta(1, 1) gives <strong>99.4%</strong>.</li>
+<li>Beta(5, 5) gives <strong>99.1%</strong>.</li>
+<li>Beta(20, 1) gives <strong>50%</strong>.</li>
+</ul>
+<p>. . .</p>
+<p>Which priors would you defend in a paper? What evidence would you need before including the last one?</p>
+</section>
+<section id="your-turn.-a-different-baseline" class="level2">
+<h2 class="anchored" data-anchor-id="your-turn.-a-different-baseline">Your turn. A different baseline</h2>
+<p>Revisit two priors from the original course.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">c</span>(.<span class="dv">5</span>, <span class="dv">2</span>)) {</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">qbeta</span>(<span class="fu">c</span>(.<span class="dv">025</span>, .<span class="dv">5</span>, .<span class="dv">975</span>), <span class="dv">19</span><span class="sc">+</span>k, <span class="dv">38</span><span class="sc">+</span>k))</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Repeat with two survivors and four deaths. Compare the medians and the widths of the intervals.</p>
+<p><a href="https://oliviergimenez.github.io/bayesian-stats-with-R/practicals/practical3.html">Practical 3</a></p>
+</section>
+</section>
+<section id="how-can-we-use-prior-information" class="level1">
+<h1>How can we use prior information?</h1>
+<section id="a-change-of-species" class="level2">
+<h2 class="anchored" data-anchor-id="a-change-of-species">A change of species</h2>
+<div class="columns">
+<div class="column" style="width:32%;">
+<p><img src="img/dipper.png" class="img-fluid" style="width:90.0%"></p>
+</div><div class="column" style="width:68%;">
+<p>Gilbert Marzolin studied white-throated dippers (<em>Cinclus cinclus</em>) in eastern France.</p>
+<p>We’ll use encounter histories for <strong>294 birds</strong> across seven years, from 1981 to 1987.</p>
+<p>Can information from other passerines help us estimate annual survival?</p>
+</div>
+</div>
+</section>
+<section id="a-missing-bird" class="level2">
+<h2 class="anchored" data-anchor-id="a-missing-bird">A missing bird</h2>
+<p>Suppose a ringed dipper has encounter history <strong>101</strong>.</p>
+<ul>
+<li>In year 1, we caught and marked it.</li>
+<li>In year 2, we didn’t see it.</li>
+<li>In year 3, we saw it again.</li>
+</ul>
+<p>. . .</p>
+<p>What must have happened in year 2? How would your answer change for a bird with history <strong>100</strong>?</p>
+</section>
+<section id="two-processes-behind-one-history" class="level2">
+<h2 class="anchored" data-anchor-id="two-processes-behind-one-history">Two processes behind one history</h2>
+<p>Let <span class="math inline">\(\phi\)</span> be annual apparent survival and <span class="math inline">\(p\)</span> the probability of detecting a bird that’s alive and present.</p>
+<p>Conditioning on first capture,</p>
+<p><span class="math display">\[\Pr(101\mid\text{seen in year 1})=\phi(1-p)\phi p.\]</span></p>
+<p>. . .</p>
+<p>A bird can survive and go undetected. Permanent emigration and death are indistinguishable here. Can we use a prior on true survival without thinking about movement?</p>
+</section>
+<section id="borrowing-information-from-other-species" class="level2">
+<h2 class="anchored" data-anchor-id="borrowing-information-from-other-species">Borrowing information from other species</h2>
+<p>A regression for <strong>27 European passerine species</strong> relates body mass to annual survival (McCarthy, 2007).</p>
+<p>For a dipper weighing <strong>59.8 g</strong>, the book reports a predicted survival of <strong>0.57</strong> with a standard error of <strong>0.075</strong>.</p>
+<p>. . .</p>
+<p>We’ll use those numbers for illustration. If 0.075 describes uncertainty in the fitted mean, what extra variability might we need for a new species?</p>
+</section>
+<section id="change-one-assumption-at-a-time" class="level2">
+<h2 class="anchored" data-anchor-id="change-one-assumption-at-a-time">Change one assumption at a time</h2>
+<p>Fit the same Cormack–Jolly–Seber model twice. Keep <span class="math inline">\(\phi\)</span> and <span class="math inline">\(p\)</span> constant across years, and use <span class="math inline">\(p\sim\mathrm{Uniform}(0,1)\)</span> in both fits.</p>
+<ul>
+<li><strong>A.</strong> Uniform prior on <span class="math inline">\(\phi\)</span>.</li>
+<li><strong>B.</strong> Normal prior with mean 0.57 and SD 0.075, restricted to <span class="math inline">\([0,1]\)</span>.</li>
+</ul>
+<p>We’ll use all seven years, then repeat with just the first three. We condition on first capture in each analysis.</p>
+</section>
+<section id="seven-years-of-observations" class="level2">
+<h2 class="anchored" data-anchor-id="seven-years-of-observations">Seven years of observations</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(dip[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, ], <span class="dv">3</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                 mean lower upper</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7 yr, uniform  0.562 0.513 0.611</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7 yr, external 0.562 0.515 0.609</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>These are posterior means and central 95% credible intervals for apparent survival. We integrated over detection probability on a grid.</p>
+<p>. . .</p>
+<p>The two means agree to two decimal places. Does this show that the external information was useless?</p>
+</section>
+<section id="what-if-wed-stopped-in-1983" class="level2">
+<h2 class="anchored" data-anchor-id="what-if-wed-stopped-in-1983">What if we’d stopped in 1983?</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(dip[<span class="dv">3</span><span class="sc">:</span><span class="dv">4</span>, ], <span class="dv">3</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                 mean lower upper</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 yr, uniform  0.693 0.469 0.957</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 yr, external 0.596 0.481 0.721</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>width <span class="ot">&lt;-</span> dip[, <span class="st">"upper"</span>] <span class="sc">-</span> dip[, <span class="st">"lower"</span>]</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> width[<span class="dv">4</span>]<span class="sc">/</span>width[<span class="dv">3</span>]), <span class="dv">1</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 yr, external </span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;           50.8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The external prior cuts the interval width by about half. It also pulls the mean down. Which of those changes matters more to you?</p>
+</section>
+<section id="the-same-prior-in-two-studies" class="level2">
+<h2 class="anchored" data-anchor-id="the-same-prior-in-two-studies">The same prior in two studies</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="04-priors_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Points show posterior means and lines show 95% credible intervals. The dotted line marks the external estimate.</p>
+</section>
+<section id="before-borrowing-a-prior" class="level2">
+<h2 class="anchored" data-anchor-id="before-borrowing-a-prior">Before borrowing a prior</h2>
+<ul>
+<li>Did the original studies estimate the same kind of survival over the same time interval?</li>
+<li>Did they include any of the birds in our analysis?</li>
+<li>How much do species and study sites differ at the same body mass?</li>
+<li>Would our conclusion survive a wider prior?</li>
+</ul>
+<p>. . .</p>
+<p>A narrower interval is only useful if we can defend the information that narrowed it.</p>
+</section>
+</section>
+<section id="building-a-prior" class="level1">
+<h1>Building a prior</h1>
+<section id="a-normal-distribution-for-a-probability" class="level2">
+<h2 class="anchored" data-anchor-id="a-normal-distribution-for-a-probability">A normal distribution for a probability?</h2>
+<p>A normal distribution assigns some probability below zero and above one.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> .<span class="dv">57</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> .<span class="dv">075</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>outside <span class="ot">&lt;-</span> <span class="cf">function</span>(m, s) {</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pnorm</span>(<span class="dv">0</span>, m, s) <span class="sc">+</span> <span class="fu">pnorm</span>(<span class="dv">1</span>, m, s, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">outside</span>(mu, sigma)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 4.923806e-09</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">outside</span>(.<span class="dv">95</span>, sigma)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.2524925</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>For the dippers the issue is tiny. Near the boundary it can become substantial. Can we match the mean and SD with a beta distribution?</p>
+</section>
+<section id="moment-matching" class="level2">
+<h2 class="anchored" data-anchor-id="moment-matching">Moment matching</h2>
+<p>For <span class="math inline">\(\phi\sim\mathrm{Beta}(a,b)\)</span>, write <span class="math inline">\(\kappa=a+b\)</span>.</p>
+<p><span class="math display">\[
+\mu=\frac{a}{a+b},\qquad
+\sigma^2=\frac{\mu(1-\mu)}{\kappa+1}.
+\]</span></p>
+<p>Solve for the concentration and split it between the two shapes.</p>
+<p><span class="math display">\[
+\kappa=\frac{\mu(1-\mu)}{\sigma^2}-1,
+\qquad a=\mu\kappa,\quad b=(1-\mu)\kappa.
+\]</span></p>
+<p>Which combinations of mean and variance would give an impossible prior?</p>
+</section>
+<section id="from-two-moments-to-two-shapes" class="level2">
+<h2 class="anchored" data-anchor-id="from-two-moments-to-two-shapes">From two moments to two shapes</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>beta_shapes <span class="ot">&lt;-</span> <span class="cf">function</span>(m, s) {</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(m <span class="sc">&gt;</span> <span class="dv">0</span>, m <span class="sc">&lt;</span> <span class="dv">1</span>, s <span class="sc">&gt;</span> <span class="dv">0</span>, s<span class="sc">^</span><span class="dv">2</span> <span class="sc">&lt;</span> m<span class="sc">*</span>(<span class="dv">1</span><span class="sc">-</span>m))</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  k <span class="ot">&lt;-</span> m<span class="sc">*</span>(<span class="dv">1</span><span class="sc">-</span>m)<span class="sc">/</span>s<span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">a =</span> m<span class="sc">*</span>k, <span class="at">b =</span> (<span class="dv">1</span><span class="sc">-</span>m)<span class="sc">*</span>k)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>ab <span class="ot">&lt;-</span> <span class="fu">beta_shapes</span>(mu, sigma)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(ab, <span class="dv">2</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     a     b </span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 24.27 18.31</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>In JAGS we could now write</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>phi <span class="sc">~</span> <span class="fu">dbeta</span>(<span class="fl">24.27</span>, <span class="fl">18.31</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="did-we-get-what-we-asked-for" class="level2">
+<h2 class="anchored" data-anchor-id="did-we-get-what-we-asked-for">Did we get what we asked for?</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">666</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>phi <span class="ot">&lt;-</span> <span class="fu">rbeta</span>(<span class="dv">50000</span>, ab[<span class="dv">1</span>], ab[<span class="dv">2</span>])</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">mean =</span> <span class="fu">mean</span>(phi), <span class="at">sd =</span> <span class="fu">sd</span>(phi)), <span class="dv">3</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  mean    sd </span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 0.569 0.075</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(phi, <span class="fu">c</span>(.<span class="dv">025</span>, .<span class="dv">975</span>))</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      2.5%     97.5% </span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 0.4205923 0.7119070</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>We matched the first two moments. Would that guarantee that two distributions have the same tails?</p>
+</section>
+<section id="same-moments-slightly-different-shapes" class="level2">
+<h2 class="anchored" data-anchor-id="same-moments-slightly-different-shapes">Same moments, slightly different shapes</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="04-priors_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>These distributions are close for the dipper example. Try changing the mean to 0.95 while keeping the same SD.</p>
+</section>
+<section id="ask-an-expert-about-an-effect" class="level2">
+<h2 class="anchored" data-anchor-id="ask-an-expert-about-an-effect">Ask an expert about an effect</h2>
+<p>Suppose we’re modelling the effect of body mass on coypu survival. We agree to measure the effect as the change in log odds per standard deviation of mass.</p>
+<p>An expert says, “I’m 80% sure the effect is between −0.15 and 0.25.”</p>
+<p>. . .</p>
+<p>Before reaching for R, ask whether the two tails are equally plausible and whether a symmetric distribution makes sense.</p>
+</section>
+<section id="translate-the-interval-into-a-normal-prior" class="level2">
+<h2 class="anchored" data-anchor-id="translate-the-interval-into-a-normal-prior">Translate the interval into a normal prior</h2>
+<p>Assume a central 80% interval and a normal prior for <span class="math inline">\(\beta\)</span>. That leaves 10% in each tail.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>lo <span class="ot">&lt;-</span> <span class="sc">-</span>.<span class="dv">15</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>hi <span class="ot">&lt;-</span> .<span class="dv">25</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> (lo <span class="sc">+</span> hi)<span class="sc">/</span><span class="dv">2</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> (hi <span class="sc">-</span> lo)<span class="sc">/</span>(<span class="dv">2</span><span class="sc">*</span><span class="fu">qnorm</span>(.<span class="dv">90</span>))</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mean =</span> m, <span class="at">sd =</span> s)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      mean        sd </span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 0.0500000 0.1560608</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(hi, m, s) <span class="sc">-</span> <span class="fu">pnorm</span>(lo, m, s)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>What probability does this prior assign to a negative effect?</p>
+</section>
+<section id="ask-the-expert-a-second-question" class="level2">
+<h2 class="anchored" data-anchor-id="ask-the-expert-a-second-question">Ask the expert a second question</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="04-priors_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>About <strong>37%</strong> of this distribution lies to the left of zero. Does the expert find that plausible? If not, revisit the assumptions together.</p>
+</section>
+</section>
+<section id="how-vague-is-vague" class="level1">
+<h1>How vague is vague?</h1>
+<section id="back-to-the-intercept-in-brms" class="level2">
+<h2 class="anchored" data-anchor-id="back-to-the-intercept-in-brms">Back to the intercept in brms</h2>
+<p>Suppose <span class="math inline">\(\mathrm{logit}(\theta)=\beta_0\)</span>. To avoid saying much about survival, a colleague proposes</p>
+<p><span class="math display">\[\beta_0\sim\mathrm{Normal}(0,10^2).\]</span></p>
+<p>. . .</p>
+<p>Sketch the distribution you expect for <span class="math inline">\(\theta\)</span> on the board. Where will most of the probability lie?</p>
+</section>
+<section id="check-by-simulation" class="level2">
+<h2 class="anchored" data-anchor-id="check-by-simulation">Check by simulation</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="dv">50000</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>wide <span class="ot">&lt;-</span> <span class="fu">plogis</span>(<span class="fu">rnorm</span>(B, <span class="dv">0</span>, <span class="dv">10</span>))</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>weak <span class="ot">&lt;-</span> <span class="fu">plogis</span>(<span class="fu">rnorm</span>(B, <span class="dv">0</span>, <span class="fl">1.5</span>))</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>flat <span class="ot">&lt;-</span> <span class="fu">plogis</span>(<span class="fu">rlogis</span>(B, <span class="dv">0</span>, <span class="dv">1</span>))</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>extreme <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">mean</span>(x <span class="sc">&lt;</span> .<span class="dv">01</span> <span class="sc">|</span> x <span class="sc">&gt;</span> .<span class="dv">99</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">sapply</span>(<span class="fu">list</span>(wide, weak, flat), extreme), <span class="dv">3</span>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.646 0.002 0.020</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Each number is the prior probability of survival below 1% or above 99%, estimated by simulation.</p>
+</section>
+<section id="three-priors-on-the-same-survival-scale" class="level2">
+<h2 class="anchored" data-anchor-id="three-priors-on-the-same-survival-scale">Three priors on the same survival scale</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="04-priors_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The dashed line is a uniform density. Notice the different vertical scales. The standard logistic prior on the logit scale gives exactly uniform survival.</p>
+</section>
+<section id="why-do-the-extremes-pile-up" class="level2">
+<h2 class="anchored" data-anchor-id="why-do-the-extremes-pile-up">Why do the extremes pile up?</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="04-priors_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Outside roughly <span class="math inline">\([-4.6,4.6]\)</span>, the inverse logit maps every value to a probability within 0.01 of a boundary.</p>
+</section>
+<section id="what-about-jeffreys-prior" class="level2">
+<h2 class="anchored" data-anchor-id="what-about-jeffreys-prior">What about Jeffreys’ prior?</h2>
+<p>For a binomial probability, Jeffreys’ rule gives</p>
+<p><span class="math display">\[\theta\sim\mathrm{Beta}(1/2,1/2).\]</span></p>
+<p>It assigns more density near the boundaries than a uniform prior.</p>
+<p>. . .</p>
+<p>The rule is invariant under smooth one-to-one reparameterisations. This means we get the same probability assignments whether we apply the rule before or after changing scale. The density can still change shape.</p>
+</section>
+</section>
+<section id="prior-predictive-checks" class="level1">
+<h1>Prior predictive checks</h1>
+<section id="from-probabilities-to-animals" class="level2">
+<h2 class="anchored" data-anchor-id="from-probabilities-to-animals">From probabilities to animals</h2>
+<p>So far we’ve simulated parameters. What kind of <strong>field data</strong> would those parameters produce?</p>
+<p><span class="math display">\[
+\theta^{(s)}\sim p(\theta),\quad
+Y^{(s)}\sim\mathrm{Binomial}(57,\theta^{(s)}).
+\]</span></p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="fu">lapply</span>(ps, <span class="cf">function</span>(p) <span class="fu">rbinom</span>(B, <span class="dv">57</span>, p))</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>all_or_none <span class="ot">&lt;-</span> <span class="cf">function</span>(y) <span class="fu">mean</span>(y <span class="sc">==</span> <span class="dv">0</span> <span class="sc">|</span> y <span class="sc">==</span> <span class="dv">57</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">sapply</span>(counts, all_or_none), <span class="dv">3</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.650 0.012 0.036</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Would you expect many winters in which all 57 animals lived or all 57 died?</p>
+</section>
+<section id="what-would-we-see-in-the-field" class="level2">
+<h2 class="anchored" data-anchor-id="what-would-we-see-in-the-field">What would we see in the field?</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="04-priors_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>With SD 10, all or none survive in about <strong>65%</strong> of simulated winters. With SD 1.5, that falls to <strong>1.2%</strong>. The vertical scales differ.</p>
+</section>
+<section id="a-quick-check-we-can-do-by-hand" class="level2">
+<h2 class="anchored" data-anchor-id="a-quick-check-we-can-do-by-hand">A quick check we can do by hand</h2>
+<p>Under a uniform prior and binomial sampling, every possible count has the same prior predictive probability.</p>
+<p><span class="math display">\[\Pr(Y=y)=\binom{57}{y}\mathrm{B}(y+1,58-y)=1/58.\]</span></p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">exact =</span> <span class="dv">2</span><span class="sc">/</span><span class="dv">58</span>, <span class="at">simulated =</span> <span class="fu">all_or_none</span>(counts[[<span class="dv">3</span>]]))</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      exact  simulated </span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 0.03448276 0.03610000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Here <span class="math inline">\(\mathrm{B}\)</span> is the beta function. Would you be comfortable treating 0, 19 and 57 survivors as equally plausible before fieldwork?</p>
+</section>
+<section id="your-turn.-bring-back-the-storks" class="level2">
+<h2 class="anchored" data-anchor-id="your-turn.-bring-back-the-storks">Your turn. Bring back the storks</h2>
+<p>Let <span class="math inline">\(x\)</span> be standardised rainfall and <span class="math inline">\(\mathrm{logit}(p)=\alpha+\beta x\)</span>.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>intercept <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(B, <span class="dv">0</span>, <span class="fl">1.5</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>slope <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(B, <span class="dv">0</span>, <span class="fl">1.5</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>p_dry <span class="ot">&lt;-</span> <span class="fu">plogis</span>(intercept <span class="sc">-</span> <span class="dv">2</span><span class="sc">*</span>slope)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>p_wet <span class="ot">&lt;-</span> <span class="fu">plogis</span>(intercept <span class="sc">+</span> <span class="dv">2</span><span class="sc">*</span>slope)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">abs</span>(p_wet <span class="sc">-</span> p_dry) <span class="sc">&gt;</span> .<span class="dv">8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>How often do these priors imply a change exceeding 80 percentage points? Try a smaller SD for the slope. Then simulate outcomes for 100 breeding pairs per site.</p>
+</section>
+<section id="what-would-you-report" class="level2">
+<h2 class="anchored" data-anchor-id="what-would-you-report">What would you report?</h2>
+<p>“Using a uniform prior, the probability that winter survival was below 0.5 was 0.994. With a Beta(5, 5) prior it was 0.991.”</p>
+<p>. . .</p>
+<p>Is that enough? Explain <strong>why</strong> you considered these priors, how you checked their predictions, and what you learnt from the deliberately conflicting Beta(20, 1) prior.</p>
+</section>
+<section id="before-you-leave" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-leave">Before you leave</h2>
+<ul>
+<li>Which prior assumptions had the greatest effect on the dipper analysis?</li>
+<li>How would you turn a mean and SD into a prior on a probability?</li>
+<li>Why might a large SD on the logit scale imply strong biological claims?</li>
+<li>What extra step turns a simulation of parameters into a prior predictive check?</li>
+</ul>
+<p><a href="https://oliviergimenez.github.io/bayesian-stats-with-R/practicals/practical4.html">Practical 4</a></p>
+</section>
+<section id="reading-and-data" class="level2">
+<h2 class="anchored" data-anchor-id="reading-and-data">Reading and data</h2>
+<ul>
+<li><a href="https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/">Chapter 4 — Prior distributions</a></li>
+<li>McCarthy &amp; Masters (2005). Profiting from prior information in Bayesian analyses of ecological data. <em>Journal of Applied Ecology</em> 42, 1012–1019.</li>
+<li>Mikkola et al.&nbsp;(2024). Prior knowledge elicitation. <em>Bayesian Analysis</em> 19, 1129–1161.</li>
+<li><a href="https://github.com/oliviergimenez/bayesian-stats-with-R/blob/master/slides/priors.Rmd">Original lecture and images</a> and <a href="https://github.com/oliviergimenez/bayesian-stats-with-R/blob/master/slides/dat/dipper.dat">dipper histories</a> from Gilbert Marzolin’s study.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

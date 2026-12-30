@@ -1,0 +1,532 @@
+---
+title: "1. The Bayesian approach"
+subtitle: "Bayesian statistics with R"
+---
+
+```{r}
+#| include: false
+n <- 57
+y <- 19
+grid <- seq(0, 1, length.out = 1201)
+blue <- "#33658A"
+red <- "#C94326"
+green <- "#147C75"
+knitr::opts_chunk$set(fig.width = 8, fig.height = 3.5,
+                      fig.align = "center", out.width = "82%",
+                      comment = "#>", collapse = TRUE)
+plot_style <- function() {
+  par(mar = c(3.6, 4, 1, 1), mgp = c(2.2, 0.6, 0),
+      las = 1, bty = "l", col.axis = blue, col.lab = blue)
+}
+```
+
+## How tough is winter for a coypu?
+
+:::: {.columns}
+::: {.column width="54%"}
+![](img/ragondin2.jpg){width="97%"}
+
+*Lez watershed, near Montpellier. Photo by Yann Raulet.*
+:::
+::: {.column width="46%"}
+We fit **57 coypus** with GPS tags at the start of winter.
+
+By spring, **19 are still alive**.
+
+What would you say is the probability of surviving the winter?
+:::
+::::
+
+## A quick vote
+
+Would you bet that winter survival is **below 50%**?
+
+. . .
+
+How confident are you? Would you give the same answer if we had seen **1 survivor out of 3**?
+
+. . .
+
+The observed proportion is the same. By the end of this lecture, we'll be able to put a number on the difference in uncertainty.
+
+# Bayes' theorem
+
+## I've rolled a die
+
+It's a fair, six-sided die. What's the probability that I rolled a six?
+
+. . .
+
+$$\Pr(6)=1/6.$$
+
+I'll give you a hint. **The number is even.**
+
+. . .
+
+Only 2, 4 and 6 are still possible, so
+
+$$\Pr(6\mid\text{even})=1/3.$$
+
+## Which way round?
+
+What if I told you I rolled a six? What's the probability that the number is even?
+
+. . .
+
+$$\Pr(\text{even}\mid 6)=1
+\qquad\text{and}\qquad
+\Pr(6\mid\text{even})=1/3.$$
+
+Read the part **to the right of the bar** first. That's the information you're given.
+
+## Two ways to get the same joint probability
+
+For events $A$ and $B$ with positive probabilities,
+
+$$
+\Pr(A\cap B)=\Pr(A\mid B)\Pr(B)
+            =\Pr(B\mid A)\Pr(A).
+$$
+
+Divide by $\Pr(B)$ to get **Bayes' theorem**.
+
+$$
+\Pr(A\mid B)=\frac{\Pr(B\mid A)\Pr(A)}{\Pr(B)}.
+$$
+
+. . .
+
+For the die, $1\times(1/6)/(1/2)=1/3$.
+
+## You tested positive for vampirism
+
+The test developers tell you that
+
+- 90% of vampires test positive (*sensitivity*).
+- 95% of mortals test negative (*specificity*).
+
+**What is the probability that you're a vampire?**
+
+. . .
+
+We're missing one piece of information. How common are vampires in the population being tested?
+
+## Your turn
+
+Suppose **1 in 1,000** people is a vampire.
+
+Start with 100,000 people. Fill in the expected counts with your neighbour.
+
+|                       | Positive | Negative | Total |
+|:----------------------|---------:|---------:|------:|
+| Vampires              | ?        | ?        | 100 |
+| Mortals               | ?        | ?        | 99,900 |
+
+Which column should you look at if you've just tested positive?
+
+## Good news for garlic lovers
+
+|                       | Positive | Negative | Total |
+|:----------------------|---------:|---------:|------:|
+| Vampires              | **90**   | 10       | 100 |
+| Mortals               | 4,995    | 94,905   | 99,900 |
+| Total                 | **5,085**| 94,915   | 100,000 |
+
+Among the 5,085 people who test positive, only 90 are vampires.
+
+$$\Pr(V\mid +)=\frac{90}{5{,}085}\approx 1.77\%.$$
+
+## Where did the denominator come from?
+
+A positive result can arise in two mutually exclusive ways.
+
+$$
+\begin{aligned}
+\Pr(+)&=\Pr(+\mid V)\Pr(V)+\Pr(+\mid M)\Pr(M)\\
+&=0.90\times0.001+0.05\times0.999.
+\end{aligned}
+$$
+
+Here $V$ means vampire and $M$ means mortal.
+
+. . .
+
+$$\Pr(V\mid +)=\frac{0.90\times0.001}{0.05085}.$$
+
+What would happen if we ran the same test in a vampire nightclub?
+
+# What is Bayesian statistics?
+
+## From a test result to a scientific question
+
+$$
+\Pr(H\mid y)=\frac{\Pr(y\mid H)\Pr(H)}{\Pr(y)}.
+$$
+
+In the vampire example, $H$ was a hypothesis and $y$ a test result.
+
+In ecology we often want to estimate a **parameter**. Our winter survival probability $\theta$ could take any value between 0 and 1.
+
+How do we update our uncertainty over all those possible values?
+
+## The four ingredients
+
+$$
+p(\theta\mid y)=\frac{p(y\mid\theta)\,p(\theta)}{p(y)}.
+$$
+
+- **Prior** $p(\theta)$ — what we know before observing $y$.
+- **Likelihood** $p(y\mid\theta)$ — how well each value of $\theta$ explains the observed data.
+- **Posterior** $p(\theta\mid y)$ — what we know after observing $y$.
+- **Marginal likelihood** $p(y)$ — the probability of the data averaged over the prior.
+
+For continuous $\theta$, the prior and posterior are **densities**.
+
+## Why can we get away with a proportionality sign?
+
+For winter survival,
+
+$$p(y)=\int_0^1 p(y\mid u)\,p(u)\,du.$$
+
+Once we've observed $y$, this is a number. It scales the posterior density so that its area is one.
+
+. . .
+
+To find the **shape** of the posterior, we can write
+
+$$p(\theta\mid y)\propto p(y\mid\theta)\,p(\theta).$$
+
+# A running example
+
+## Back to the Lez
+
+Coypus (*Myocastor coypus*) are semi-aquatic rodents native to South America. Cold winters can be hard on them.
+
+```{r}
+n <- 57  # tagged at the start of winter
+y <- 19  # known to be alive in spring
+y / n
+```
+
+We're assuming we know the fate of every animal.
+
+**What could go wrong if a GPS tag stopped transmitting?**
+
+## From one animal to 57
+
+Let $X_i=1$ if animal $i$ survives and $0$ otherwise.
+
+$$X_i\sim\mathrm{Bernoulli}(\theta).$$
+
+Assume a common survival probability and independent outcomes. Then the number of survivors is
+
+$$Y=\sum_{i=1}^{n}X_i\sim\mathrm{Binomial}(n,\theta).$$
+
+. . .
+
+Would you expect juveniles and adults to have the same survival probability? What if several animals share a burrow?
+
+## What does the model predict?
+
+```{r}
+#| echo: false
+#| fig-height: 4
+plot_style()
+par(mfrow = c(2, 3), mar = c(2.6, 2.8, 2, 0.5), cex = 0.86)
+for (N in c(1, n)) for (p in c(.2, .5, .8)) {
+  k <- 0:N
+  plot(k, dbinom(k, N, p), type = "h", col = blue,
+       lwd = if (N == 1) 9 else 2, xlab = "", ylab = "",
+       xaxt = "n", xlim = c(-.1, N + .1),
+       ylim = c(0, if (N == 1) 1 else .15),
+       main = bquote(n == .(N) ~ "," ~ theta == .(p)))
+  axis(1, if (N == 1) 0:1 else seq(0, 50, 10))
+}
+```
+
+Each bar gives the probability of a particular number of survivors. What changes as you move from left to right?
+
+## Counting possible outcomes
+
+If nobody survives, the probability is $(1-\theta)^n$.
+
+If exactly one animal survives, any of the $n$ animals could be the survivor. The probability is $n\theta(1-\theta)^{n-1}$.
+
+. . .
+
+For exactly $y$ survivors,
+
+$$
+\Pr(Y=y\mid\theta)=
+\underbrace{\binom{n}{y}}_{\text{ways to pick the survivors}}
+\theta^y(1-\theta)^{n-y}.
+$$
+
+## One function in R, two questions
+
+**Fix survival** at 0.5. How probable are different counts?
+
+```{r}
+dbinom(x = c(15, 19, 28), size = n, prob = 0.5)
+```
+
+. . .
+
+**Fix the observed count** at 19. How well do different survival probabilities explain it?
+
+```{r}
+dbinom(x = y, size = n, prob = c(0.2, 1/3, 0.5))
+```
+
+The second calculation gives three values of the likelihood.
+
+# Maximum likelihood
+
+## Same expression, different horizontal axis
+
+```{r}
+#| echo: false
+plot_style()
+par(mfrow = c(1, 2))
+k <- 0:n
+plot(k, dbinom(k, n, .5), type = "h", lwd = 2, col = blue,
+     xlab = "Survivors", ylab = "Probability")
+points(y, dbinom(y, n, .5), col = red, pch = 19)
+plot(grid, dbinom(y, n, grid), type = "l", lwd = 3, col = blue,
+     xlab = "Survival probability", ylab = "Likelihood")
+points(.5, dbinom(y, n, .5), col = red, pch = 19)
+```
+
+Both red dots represent $\Pr(Y=19\mid\theta=0.5)$.
+
+Which graph would you use to estimate $\theta$?
+
+## Find the peak in R
+
+```{r}
+grid <- seq(0, 1, length.out = 1201)
+likelihood <- dbinom(y, n, grid)
+grid[which.max(likelihood)]
+```
+
+. . .
+
+For a continuous search, we can use an optimiser.
+
+```{r}
+fit <- optimize(function(p) dbinom(y, n, p),
+                interval = c(0, 1), maximum = TRUE)
+fit$maximum
+```
+
+## Can we find the peak by hand?
+
+The log is increasing, so the likelihood and log-likelihood peak at the same value.
+
+$$
+\ell(\theta)=\log\binom{n}{y}+y\log\theta+(n-y)\log(1-\theta).
+$$
+
+The first term is constant with respect to $\theta$. For $0<y<n$ we set the derivative to zero.
+
+$$
+\frac{d\ell}{d\theta}=\frac{y}{\theta}-\frac{n-y}{1-\theta}=0.
+$$
+
+## Your intuition was right
+
+$$
+\begin{aligned}
+y(1-\hat\theta)&=(n-y)\hat\theta\\
+y&=n\hat\theta\\
+\hat\theta&=y/n=19/57\approx 0.333.
+\end{aligned}
+$$
+
+The log-likelihood is concave, so this is a maximum.
+
+. . .
+
+The proportion we guessed at the start is the **maximum likelihood estimate** under our binomial model.
+
+## You may have fitted this model before
+
+An intercept-only logistic regression fits the same model.
+
+```{r}
+fit <- glm(cbind(y, n - y) ~ 1, family = binomial())
+coef(fit)
+plogis(coef(fit))
+```
+
+The intercept is on the log-odds scale. The inverse logit takes us back to a survival probability.
+
+# And in the Bayesian framework?
+
+## What do we know before winter?
+
+A survival probability lies between zero and one. A flexible family of prior distributions on this interval is
+
+$$\theta\sim\mathrm{Beta}(a,b),\qquad a,b>0.$$
+
+Its density is proportional to
+
+$$\theta^{a-1}(1-\theta)^{b-1}.$$
+
+. . .
+
+What does this expression become when $a=b=1$?
+
+## Six possible priors for survival
+
+```{r}
+#| echo: false
+#| fig-height: 4
+plot_style()
+par(mfrow = c(2, 3), mar = c(2.5, 2.5, 2, .5), cex = .85)
+x <- grid[grid > 0 & grid < 1]
+for (ab in list(c(1,1), c(2,1), c(1,2), c(2,2),
+                c(10,10), c(.8,.8))) {
+  plot(x, dbeta(x, ab[1], ab[2]), type = "l", lwd = 3,
+       col = green, xlab = "", ylab = "", ylim = c(0, 4),
+       main = sprintf("Beta(%g, %g)", ab[1], ab[2]))
+}
+```
+
+Which priors have mean 0.5? Do they express the same uncertainty?
+
+## Multiply the likelihood by the prior
+
+Keeping only the terms that depend on $\theta$,
+
+$$
+\begin{aligned}
+p(\theta\mid y)&\propto
+\underbrace{\theta^y(1-\theta)^{n-y}}_{\text{likelihood}}
+\underbrace{\theta^{a-1}(1-\theta)^{b-1}}_{\text{prior}}\\
+&\propto \theta^{a+y-1}(1-\theta)^{b+n-y-1}.
+\end{aligned}
+$$
+
+. . .
+
+Recognise that shape? It's another beta distribution.
+
+$$\theta\mid y\sim\mathrm{Beta}(a+y,b+n-y).$$
+
+This is called **conjugacy**.
+
+## Update the two parameters
+
+Let's start with a uniform prior, $\mathrm{Beta}(1,1)$.
+
+- Add the **19 survivors** to the first parameter.
+- Add the **38 deaths** to the second.
+
+$$\theta\mid y\sim\mathrm{Beta}(20,39).$$
+
+. . .
+
+For a $\mathrm{Beta}(a,b)$ distribution the mean is $a/(a+b)$.
+
+$$\mathrm{E}(\theta\mid y)=20/59\approx 0.339.$$
+
+## Where did the likelihood peak go?
+
+```{r}
+#| echo: false
+plot_style()
+plot(grid, dbeta(grid, 20, 39), type = "l", col = blue,
+     lwd = 3, xlab = "Winter survival probability", ylab = "Density")
+abline(h = 1, col = green, lty = 2, lwd = 2)
+abline(v = y/n, col = red, lty = 3, lwd = 2)
+legend("topright", c("Posterior", "Uniform prior", "MLE"),
+       col = c(blue, green, red), lty = 1:3, lwd = 2, bty = "n")
+```
+
+With a **uniform prior on this scale**, the posterior mode coincides with the MLE. The posterior mean is slightly higher.
+
+## Back to our bet
+
+Under this model and prior, what's the probability that winter survival is below 50%?
+
+```{r}
+pbeta(0.5, 20, 39)
+qbeta(c(0.025, 0.975), 20, 39)
+```
+
+. . .
+
+The posterior probability is **99.4%**. The central 95% credible interval runs from **0.225 to 0.463**.
+
+## Same proportion, different evidence
+
+```{r}
+#| echo: false
+plot_style()
+plot(grid, dbeta(grid, 20, 39), type = "l", lwd = 3, col = blue,
+     xlab = "Winter survival probability", ylab = "Posterior density")
+lines(grid, dbeta(grid, 2, 3), col = red, lty = 2, lwd = 3)
+abline(v = .5, lty = 3)
+legend("topright", c("19 out of 57", "1 out of 3"),
+       lty = 1:2, col = c(blue, red), lwd = 3, bty = "n")
+```
+
+With the same uniform prior, $\Pr(\theta<0.5\mid y)$ drops from **99.4%** to **68.75%** when we observe just one survivor out of three.
+
+## Your turn in R
+
+A colleague proposes a $\mathrm{Beta}(10,10)$ prior.
+
+Before running the code, predict which way the posterior mean will move.
+
+```{r}
+#| eval: false
+a <- 10
+b <- 10
+(a + y) / (a + b + n)
+pbeta(0.5, a + y, b + n - y)
+```
+
+Now repeat with $y=1$ and $n=3$. In which study does the choice of prior matter more?
+
+## What changed?
+
+| Data | Prior | Posterior mean | Probability below 0.5 |
+|:-----|:------|---------------:|----------------------:|
+| 19/57 | Beta(1, 1) | 0.339 | 99.4% |
+| 19/57 | Beta(10, 10) | 0.377 | 98.6% |
+| 1/3 | Beta(1, 1) | 0.400 | 68.8% |
+| 1/3 | Beta(10, 10) | 0.478 | 58.4% |
+
+The prior mean is 0.5 in both cases. Increasing its weight has a much larger effect on the smaller sample.
+
+## Two ways of talking about uncertainty
+
+**Frequentist.** Imagine repeating the study many times with the same $\theta$. How would our estimates vary? How often would our interval procedure cover $\theta$?
+
+. . .
+
+**Bayesian.** Given the observed data, model and prior, how much posterior probability lies between two values of $\theta$?
+
+Both analyses use the same binomial likelihood.
+
+## Before you leave
+
+1. Why did only 1.77% of positive tests come from vampires?
+2. What stays fixed when we plot a likelihood?
+3. Why did we add 38 to the second beta parameter?
+4. When does a failed tag become a statistical problem?
+
+. . .
+
+**Next question.** What happens when we can no longer recognise the posterior distribution by eye? That's where simulation comes in.
+
+## Reading and practice
+
+- [Chapter 1 — The Bayesian approach](https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/)
+- [Practical 1 — Bayes' theorem](https://oliviergimenez.github.io/bayesian-stats-with-R/practicals/practical1.html)
+- [Practical 2 — Likelihood](https://oliviergimenez.github.io/bayesian-stats-with-R/practicals/practical2.html)
+- [Course website](https://oliviergimenez.github.io/bayes-course-revamped/)
+
+The vampire exercise and the likelihood demonstration build on the [original course](https://oliviergimenez.github.io/bayesian-stats-with-R/).

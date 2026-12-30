@@ -15,10 +15,10 @@ website:
       - icon: github
         href: https://github.com/oliviergimenez/bayes-course-revamped.git
         aria-label: GitHub
-      - text: "References "
-        menu: 
-          - text: Lecture        
-            href: references_statspat.qmd
+      # - text: "References "
+      #   menu: 
+      #     - text: Lecture        
+      #       href: references_statspat.qmd
       - text: "Lectures"
         menu: 
           - href: slides/motivations.qmd

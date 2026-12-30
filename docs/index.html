@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Olivier Gimenez">
-<meta name="dcterms.date" content="2026-12-29">
+<meta name="dcterms.date" content="2026-12-30">
 
-<title>Introduction to Bayesian statistics with R</title>
+<title>Bayesian statistics with R – Introduction to Bayesian statistics with R</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -27,6 +27,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -103,48 +138,37 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-references-" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">References</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-references-">    
-        <li>
-    <a class="dropdown-item" href="./references_statspat.qmd">
- <span class="dropdown-text">Lecture</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lectures" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Lectures</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-lectures">    
         <li>
-    <a class="dropdown-item" href="./slides/motivations.html">
- <span class="dropdown-text">An introduction to Bayesian inference</span></a>
+    <a class="dropdown-item" href="./slides/motivations.qmd">
+ <span class="dropdown-text"></span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./slides/likelihood.html">
- <span class="dropdown-text">The likelihood</span></a>
+    <a class="dropdown-item" href="./slides/likelihood.qmd">
+ <span class="dropdown-text"></span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./slides/example.html">
- <span class="dropdown-text">Analyses by hand</span></a>
+    <a class="dropdown-item" href="./slides/example.qmd">
+ <span class="dropdown-text"></span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./slides/mcmc.html">
- <span class="dropdown-text">Markov chains Monte Carlo (MCMC)</span></a>
+    <a class="dropdown-item" href="./slides/mcmc.qmd">
+ <span class="dropdown-text"></span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./slides/modelselection.html">
- <span class="dropdown-text">Contrast scientific hypotheses with model selection</span></a>
+    <a class="dropdown-item" href="./slides/modelselection.qmd">
+ <span class="dropdown-text"></span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./slides/mixedmodels.html">
- <span class="dropdown-text">Heterogeneity and multilevel models (aka mixed models)</span></a>
+    <a class="dropdown-item" href="./slides/mixedmodels.qmd">
+ <span class="dropdown-text"></span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./slides/conclusions.html">
- <span class="dropdown-text">Conclusions</span></a>
+    <a class="dropdown-item" href="./slides/conclusions.qmd">
+ <span class="dropdown-text"></span></a>
   </li>  
     </ul>
   </li>
@@ -171,9 +195,14 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#description-du-cours" id="toc-description-du-cours" class="nav-link active" data-scroll-target="#description-du-cours">Description du cours</a></li>
-  <li><a href="#contenu" id="toc-contenu" class="nav-link" data-scroll-target="#contenu">Contenu</a></li>
-  <li><a href="#organisation-du-cours" id="toc-organisation-du-cours" class="nav-link" data-scroll-target="#organisation-du-cours">Organisation du cours</a></li>
+  <li><a href="#welcome" id="toc-welcome" class="nav-link active" data-scroll-target="#welcome">Welcome!</a></li>
+  <li><a href="#why-learn-bayesian-statistics" id="toc-why-learn-bayesian-statistics" class="nav-link" data-scroll-target="#why-learn-bayesian-statistics">Why learn Bayesian statistics?</a></li>
+  <li><a href="#what-will-you-learn" id="toc-what-will-you-learn" class="nav-link" data-scroll-target="#what-will-you-learn">What will you learn?</a></li>
+  <li><a href="#course-content" id="toc-course-content" class="nav-link" data-scroll-target="#course-content">Course content</a></li>
+  <li><a href="#how-is-the-course-organised" id="toc-how-is-the-course-organised" class="nav-link" data-scroll-target="#how-is-the-course-organised">How is the course organised?</a></li>
+  <li><a href="#prerequisites" id="toc-prerequisites" class="nav-link" data-scroll-target="#prerequisites">Prerequisites</a></li>
+  <li><a href="#software" id="toc-software" class="nav-link" data-scroll-target="#software">Software</a></li>
+  <li><a href="#previous-versions-of-the-course" id="toc-previous-versions-of-the-course" class="nav-link" data-scroll-target="#previous-versions-of-the-course">Previous versions of the course</a></li>
   </ul>
 </nav>
     </div>
@@ -182,7 +211,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Introduction to Bayesian statistics with R</h1>
+<h1 class="title">Bayesian statistics with R</h1>
+<p class="subtitle lead">Using JAGS and brms</p>
 </div>
 
 
@@ -199,7 +229,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 29, 2026</p>
+      <p class="date">December 30, 2026</p>
     </div>
   </div>
   
@@ -211,29 +241,104 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="description-du-cours" class="level1">
-<h1>Description du cours</h1>
-<p>Blabla.</p>
+<section id="welcome" class="level2">
+<h2 class="anchored" data-anchor-id="welcome">Welcome!</h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<p>How do we learn from experience? We start with what we already know, collect new information, and update our knowledge accordingly. Well, that’s pretty much what Bayesian statistics is all about!</p>
+<p>In this course, I’ll introduce you to Bayesian statistics, with a particular emphasis on applications in ecology. We’ll explore the ideas behind the Bayesian approach, see how it differs from frequentist statistics, and get our hands dirty analysing real data with <code>R</code>.</p>
+<p>We’ll do a bit of maths, quite a bit of coding, and hopefully have some fun along the way.</p>
+<p>This course is based on my book <a href="https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/"><em>Introduction to Bayesian Statistics with R</em></a>, which is freely available online. A <a href="https://oliviergimenez.github.io/statistique-bayes-quae/">French edition</a> is also available.</p>
+</div><div class="column" style="width:30%;">
+<p><a href="https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/"><img src="slides/img/cover.png" class="img-fluid" style="width:90.0%"></a></p>
+</div>
+</div>
+<div style="clear: both;">
+
+</div>
 </section>
-<section id="contenu" class="level1">
-<h1>Contenu</h1>
+<section id="why-learn-bayesian-statistics" class="level2">
+<h2 class="anchored" data-anchor-id="why-learn-bayesian-statistics">Why learn Bayesian statistics?</h2>
+<p>There are several reasons why you might want to add Bayesian statistics to your statistical toolbox.</p>
 <ul>
-<li><a href="./slides/motivations.html">An introduction to Bayesian inference</a></li>
-<li><a href="./slides/likelihood.html">The likelihood</a></li>
-<li><a href="./slides/example.html">Analyses by hand</a></li>
-<li><a href="./slides/priors.html">A detour with priors</a></li>
-<li><a href="./slides/mcmc.html">Markov chains Monte Carlo (MCMC)</a></li>
-<li><a href="./slides/jagsbrms.html">Bayesian analyses in R with JAGS</a></li>
-<li><a href="./slides/modelselection.html">Contrast scientific hypotheses with model selection</a></li>
-<li><a href="./slides/mixedmodels.html">Heterogeneity and multilevel models (aka mixed models)</a></li>
-<li><a href="./slides/conclusions.html">Conclusions</a></li>
+<li><strong>An intuitive interpretation of probability.</strong> You can directly address questions such as <em>What is the probability that a population is declining?</em></li>
+<li><strong>Making use of existing knowledge.</strong> You can incorporate information from previous studies or expert knowledge into your analyses.</li>
+<li><strong>Flexibility.</strong> You can tackle complex ecological problems involving missing data, imperfect detection, individual heterogeneity or multiple sources of information.</li>
+<li><strong>Quantifying uncertainty.</strong> You can readily propagate uncertainty from model parameters to predictions and ultimately to decisions.</li>
 </ul>
 </section>
-<section id="organisation-du-cours" class="level1">
-<h1>Organisation du cours</h1>
-<p>Blabla.</p>
-<!-- ## Additional versions -->
-<!-- [Practicals, scripts and recordings](https://oliviergimenez.github.io/bayesian-stats-with-R/) -->
+<section id="what-will-you-learn" class="level2">
+<h2 class="anchored" data-anchor-id="what-will-you-learn">What will you learn?</h2>
+<p>By the end of this course, you should be able to:</p>
+<ul>
+<li>Understand the basic principles of Bayesian inference.</li>
+<li>Explain the differences between Bayesian and frequentist approaches.</li>
+<li>Understand how Markov chain Monte Carlo (MCMC) methods work and assess convergence.</li>
+<li>Critically read the Methods and Results sections of scientific papers using Bayesian statistics.</li>
+<li>Build, fit and interpret your own Bayesian models in <code>R</code> using <code>JAGS</code> and <code>brms</code>.</li>
+</ul>
+</section>
+<section id="course-content" class="level2">
+<h2 class="anchored" data-anchor-id="course-content">Course content</h2>
+<p>The course follows the structure of the book, with seven chapters.</p>
+<ol type="1">
+<li><a href="./slides/01-principles.html">The Bayesian approach</a></li>
+<li><a href="./slides/02-mcmc.html">Markov chain Monte Carlo (MCMC) methods</a></li>
+<li><a href="./slides/03-implementation.html">Practical implementation with JAGS and brms</a></li>
+<li><a href="./slides/04-priors.html">Prior distributions</a></li>
+<li><a href="./slides/05-regression.html">Regression and model comparison</a></li>
+<li><a href="./slides/06-glms.html">Generalized linear (mixed) models</a></li>
+<li><a href="./slides/07-conclusions.html">Conclusions</a></li>
+</ol>
+</section>
+<section id="how-is-the-course-organised" class="level2">
+<h2 class="anchored" data-anchor-id="how-is-the-course-organised">How is the course organised?</h2>
+<p>This course is part of the second year of the Master’s programme in Biodiversity, Ecology and Evolution at the University of Montpellier, France. I’ve also taught various versions of this course at workshops and to PhD students through the University of Montpellier’s Doctoral College.</p>
+<p>Because we learn best by doing, we’ll alternate between short lectures and hands-on practicals in <code>R</code>. Throughout the course, we’ll work with examples drawn from ecological research.</p>
+<p>Feel free to interrupt me at any time. Chances are that if you’re wondering about something, someone else in the room is wondering about it too!</p>
+</section>
+<section id="prerequisites" class="level2">
+<h2 class="anchored" data-anchor-id="prerequisites">Prerequisites</h2>
+<p>You’ll need some basic knowledge of probability and statistics, including probability distributions and linear regression, as well as some familiarity with <code>R</code>.</p>
+<p>No prior experience with Bayesian statistics or MCMC methods is required.</p>
+</section>
+<section id="software" class="level2">
+<h2 class="anchored" data-anchor-id="software">Software</h2>
+<p>We’ll use <code>R</code> throughout the course, together with two complementary tools for Bayesian analyses:</p>
+<ul>
+<li><code>JAGS</code>, which allows us to explicitly write down our statistical models and understand what goes on under the hood.</li>
+<li><code>brms</code>, which provides a familiar and convenient formula-based syntax for fitting a wide range of regression models (using Stan).</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A small difference from the book
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In the book, I use <code>NIMBLE</code> and <code>brms</code>. For this course, I’ve opted for <code>JAGS</code> instead of <code>NIMBLE</code>, mainly because it’s easier to install. The underlying statistical principles are the same, and the model syntax is very similar.</p>
+</div>
+</div>
+<p>Before the course, please:</p>
+<ol type="1">
+<li>Install <a href="https://cloud.r-project.org/">R</a> and <a href="https://posit.co/download/rstudio-desktop/">RStudio</a>.</li>
+<li>Download and install <a href="https://sourceforge.net/projects/mcmc-jags/files/">JAGS</a>.</li>
+<li>Install the following R packages by running this code in your R console.</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"tidyverse"</span>, <span class="st">"R2jags"</span>, <span class="st">"brms"</span>, <span class="st">"posterior"</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"here"</span>, <span class="st">"lme4"</span>, <span class="st">"visreg"</span>, <span class="st">"lattice"</span>, <span class="st">"coda"</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"bayesplot"</span>, <span class="st">"patchwork"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Note that <code>brms</code> also requires a working C++ compiler.</p>
+</section>
+<section id="previous-versions-of-the-course" class="level2">
+<h2 class="anchored" data-anchor-id="previous-versions-of-the-course">Previous versions of the course</h2>
+<p>I’ve been teaching Bayesian statistics for quite a few years now, and the course has evolved considerably over time.</p>
+<p>For those interested, the <a href="https://oliviergimenez.github.io/bayesian-stats-with-R/">previous version of the course</a> is still available, including lecture slides, practicals, R scripts and video recordings.</p>
 
 
 </section>

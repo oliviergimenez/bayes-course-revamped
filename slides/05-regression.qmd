@@ -1,0 +1,764 @@
+---
+title: "5. Regression"
+subtitle: "Bayesian statistics with R"
+---
+
+```{r}
+#| include: false
+blue <- "#33658A"
+red <- "#C94326"
+green <- "#147C75"
+cols <- c(blue, red, green)
+knitr::opts_chunk$set(fig.width = 8, fig.height = 3.5,
+                      fig.align = "center", out.width = "82%",
+                      comment = "#>", collapse = TRUE)
+plot_style <- function() {
+  par(mar = c(3.6, 4, 1, 1), mgp = c(2.2, 0.6, 0),
+      las = 1, bty = "l", col.axis = blue, col.lab = blue)
+}
+```
+
+## Can a model get the average right and miss the point?
+
+Imagine measuring the growth of 100 plants along a moisture gradient.
+
+Two models predict almost exactly the same **average growth**. Only one uses moisture.
+
+. . .
+
+What would you plot to decide whether moisture helps? What would you measure if the goal were to predict growth for a **new plant**?
+
+## Our plan
+
+1. Simulate a study so that we know the truth.
+2. Fit the same regression with `brms`, JAGS and `lm()`.
+3. Check what the fitted models can reproduce.
+4. Predict observations we left out.
+
+The plant story gives us a way to interpret the simulation. All values in this lecture are simulated.
+
+# Linear regression
+
+## What does the line represent?
+
+Let $x_i$ be a moisture index and $y_i$ a continuous growth index. Both are measured relative to reference values, so negative values are possible.
+
+$$
+\begin{aligned}
+Y_i\mid x_i &\sim \mathrm{Normal}(\mu_i,\sigma^2),\\
+\mu_i &= \beta_0+\beta_1 x_i.
+\end{aligned}
+$$
+
+Which quantity describes **average growth** at a given moisture level? What determines how much two plants at that level can differ?
+
+## Build a population in R
+
+```{r}
+set.seed(666)
+n <- 100
+x <- rnorm(n)
+y <- 0.1 + x + rnorm(n, sd = 0.5)
+dat <- data.frame(x, y)
+head(dat, 3)
+```
+
+The true intercept is 0.1, the slope is 1 and the residual SD is 0.5. We know them because we chose them.
+
+## Before fitting anything
+
+```{r}
+#| echo: false
+scatter <- function() {
+  plot_style()
+  plot(dat$x, dat$y, pch = 16, col = blue,
+       xlab = "Moisture index", ylab = "Growth index")
+}
+scatter()
+```
+
+Sketch the line you would fit. At $x=1$, mark your guess for the mean and a plausible range for one new plant.
+
+## A line and a cloud of observations
+
+```{r}
+#| echo: false
+scatter()
+abline(.1, 1, col = red, lwd = 3)
+abline(.1 - 1.96*.5, 1, lty = 2, col = green, lwd = 2)
+abline(.1 + 1.96*.5, 1, lty = 2, col = green, lwd = 2)
+```
+
+The red line is the true mean. With known parameters, about 95% of outcomes at any given $x$ lie within $1.96\sigma$ of that line.
+
+## Which assumptions did we just make?
+
+- The conditional mean changes linearly with $x$.
+- Conditional on $x$, the residual SD is constant.
+- The errors are normally distributed and independent across plants.
+
+. . .
+
+Suppose we sampled ten plants in each of ten plots. Which assumption would you question first? What information would you want about the sampling design?
+
+# Fitting the model with brms
+
+## Start with the priors
+
+We'll use the priors from Chapter 5.
+
+$$
+\beta_0,\beta_1\ \overset{\mathrm{ind}}{\sim}\
+\mathrm{Normal}(0,1.5^2),\qquad
+\sigma\sim\mathrm{Exponential}(1).
+$$
+
+For a one-unit increase in moisture, a slope of 100 would imply an increase of 100 growth units.
+
+**Would that make sense on our scale?**
+
+## Draw 100 possible regression lines
+
+```{r}
+#| echo: false
+set.seed(51)
+plot_style()
+par(mfrow = c(1,2), mar = c(3.5,4,3.5,.7), cex = .9)
+for (s in c(100,1.5)) {
+  cf <- matrix(rnorm(200, sd = s), 2)
+  plot(c(-2,2), c(-6,6), type="n", xlab="Moisture", ylab="Mean growth",
+       main=paste("Coefficient SD",s))
+  for (j in 1:100) abline(cf[1,j], cf[2,j], col="#33658A70")
+  abline(h=0, lty=2)
+}
+```
+
+Same axes in both panels. Many lines from the broad prior barely cross the plotting window. These are possible **means**. We haven't added residual noise yet.
+
+## How much scatter do we expect?
+
+```{r}
+qexp(c(.5, .95), rate = 1)
+pexp(2, rate = 1, lower.tail = FALSE)
+```
+
+An exponential prior with rate 1 puts about 14% probability on $\sigma>2$.
+
+. . .
+
+At $\sigma=2$, the central 95% of observations at a fixed moisture level span nearly eight growth units. Is that plausible?
+
+## A prior predictive check at a wet site
+
+```{r}
+set.seed(52)
+B <- 10000
+b0 <- rnorm(B, 0, 1.5)
+b1 <- rnorm(B, 0, 1.5)
+s <- rexp(B, 1)
+wet <- rnorm(B, b0 + 2*b1, s)
+quantile(wet, c(.025, .5, .975))
+```
+
+Here $x=2$. Ask a field ecologist whether these predictions are reasonable **before** using the growth measurements to fit the model.
+
+## Why write the intercept explicitly?
+
+```{r}
+library(brms)
+pri <- c(prior(normal(0, 1.5), class = "b"),
+         prior(exponential(1), class = "sigma"))
+```
+
+With `y ~ 0 + Intercept + x`, both the intercept at $x=0$ and the slope belong to class `b`.
+
+This lets us put the same prior on the same parameters in JAGS and `brms`. With the usual `y ~ x` syntax, `brms` applies the intercept prior at the mean of the predictors by default.
+
+## Fit the regression
+
+```{r}
+fit_x <- brm(
+  y ~ 0 + Intercept + x, data = dat,
+  family = gaussian(), prior = pri,
+  chains = 3, iter = 2000, warmup = 1000,
+  seed = 666, refresh = 0
+)
+```
+
+Three chains, each with 1,000 retained draws. Before interpreting the slope, what would you check?
+
+## Did the sampler behave?
+
+```{r}
+check_fit <- function(fit) {
+  draws <- posterior::as_draws_array(fit)
+  pars <- grep("^(b_|sigma$)", dimnames(draws)[[3]])
+  t(sapply(pars, function(j) {
+    z <- draws[, , j, drop = TRUE]
+    c(Rhat = posterior::rhat(z),
+      bulk = posterior::ess_bulk(z),
+      tail = posterior::ess_tail(z))
+  }))
+}
+round(check_fit(fit_x), 3)
+```
+
+Rows correspond to the intercept, slope and residual SD. Also inspect the traces and Stan warnings.
+
+## What did we learn about the slope?
+
+```{r}
+post <- as.data.frame(fit_x)
+summary3 <- function(z) {
+  c(mean = mean(z), quantile(z, c(.025, .975)))
+}
+vars <- c("b_Intercept", "b_x", "sigma")
+round(t(sapply(post[vars], summary3)), 3)
+mean(post$b_x > .8)
+```
+
+The last line asks whether mean growth increases by **more than 0.8 units** for a one-unit increase in moisture. How is that different from asking whether the slope is positive?
+
+# The same model in JAGS
+
+## Translate the likelihood
+
+```{r}
+library(rjags)
+model <- "model {
+  for (i in 1:n) {
+    mu[i] <- b0 + b1 * x[i]
+    y[i] ~ dnorm(mu[i], tau)
+  }
+  b0 ~ dnorm(0, 1 / pow(1.5, 2))
+  b1 ~ dnorm(0, 1 / pow(1.5, 2))
+  sigma ~ dexp(1)
+  tau <- 1 / pow(sigma, 2)
+}"
+```
+
+Remember that JAGS expects **precision** in `dnorm`. What would happen if we supplied the standard deviation instead?
+
+## Compile and sample
+
+```{r}
+init <- lapply(1:3, function(j) {
+  list(b0 = j-2, b1 = j-2, sigma = j/2,
+       .RNG.name = "base::Mersenne-Twister",
+       .RNG.seed = 666+j)
+})
+con <- textConnection(model)
+jm <- jags.model(con, data = list(n=n, x=x, y=y),
+                 inits = init, n.chains = 3, quiet = TRUE)
+close(con)
+update(jm, 1000, progress.bar = "none")
+out <- coda.samples(jm, c("b0","b1","sigma"), 1000,
+                    progress.bar = "none")
+```
+
+## Were the results reproducible across samplers?
+
+```{r}
+j <- as.matrix(out)
+j <- j[, c("b0","b1","sigma")]
+jcheck <- sapply(colnames(j), function(v) {
+  posterior::rhat(sapply(out, function(m) m[, v]))
+})
+round(jcheck, 3)
+round(t(apply(j, 2, summary3)), 3)
+```
+
+A coding mistake can survive excellent convergence diagnostics. Comparing two implementations can help catch it.
+
+## What would we get with maximum likelihood?
+
+```{r}
+ols <- lm(y ~ x, data = dat)
+sigma_ml <- sqrt(mean(resid(ols)^2))
+est <- rbind(Truth = c(.1, 1, .5),
+             ML = c(unname(coef(ols)), sigma_ml),
+             JAGS = unname(colMeans(j)),
+             brms = unname(colMeans(post[vars])))
+colnames(est) <- c("Intercept", "Slope", "Residual SD")
+round(est, 3)
+```
+
+For Gaussian regression, least squares gives the ML coefficients. The residual SD printed by `summary(ols)` uses $n-2$ in the denominator. The ML estimate uses $n$.
+
+## Compare intervals as well as estimates
+
+```{r}
+#| echo: false
+plot_style()
+par(mfrow=c(1,2), mar=c(3.6,4.4,3.5,1), cex=.9)
+for (k in 1:2) {
+  ci <- rbind(confint(ols)[k,], quantile(j[,k], c(.025,.975)),
+              quantile(post[[vars[k]]], c(.025,.975)))
+  plot(est[2:4,k], 3:1, xlim=range(ci,est[1,k]), ylim=c(.5,3.5),
+       yaxt="n", xlab="Estimate", ylab="", col=cols,pch=19,
+       main=colnames(est)[k])
+  axis(2,at=3:1,labels=c("ML","JAGS","brms"),tick=FALSE)
+  segments(ci[,1],3:1,ci[,2],3:1,col=cols,lwd=2)
+  abline(v=est[1,k],lty=3)
+}
+```
+
+Dotted lines show the true values. The frequentist confidence intervals and Bayesian credible intervals look similar. Would you describe them in the same words?
+
+# Predicting growth
+
+## Two questions at the same site
+
+For a moisture index of 1, estimate
+
+1. the mean growth of all plants growing under these conditions,
+2. the growth of **one new plant**.
+
+. . .
+
+Each posterior draw gives us one possible regression line. What else do we need to simulate the new plant?
+
+## One line per posterior draw
+
+```{r}
+#| echo: false
+scatter()
+set.seed(53)
+for (i in sample(nrow(post), 75)) {
+  abline(post$b_Intercept[i], post$b_x[i], col="#147C7525")
+}
+abline(.1, 1, col=red,lwd=2,lty=2)
+abline(v=1,lty=3)
+```
+
+The dashed line is the true mean. The green lines show uncertainty in the fitted relationship. Why do the lines fan out near the edges?
+
+## From a line to a plant
+
+```{r}
+set.seed(54)
+mu1 <- post$b_Intercept + post$b_x
+new1 <- rnorm(length(mu1), mu1, post$sigma)
+round(rbind(Mean = summary3(mu1),
+            New_plant = summary3(new1)), 3)
+```
+
+The new plant inherits uncertainty in the line **and** variability among individuals. Keep the intercept, slope and residual SD from the same posterior draw.
+
+## Let brms do the work
+
+```{r}
+newdat <- data.frame(x = seq(-2, 2, length.out = 81))
+mu <- posterior_epred(fit_x, newdata = newdat)
+pred <- posterior_predict(fit_x, newdata = newdat)
+dim(pred)
+```
+
+- `posterior_epred()` returns draws of the conditional mean.
+- `posterior_predict()` returns simulated outcomes.
+
+One row is a posterior draw. Each column represents one moisture level.
+
+## Which band would you show a field team?
+
+```{r}
+#| echo: false
+scatter()
+band <- function(z, colour) {
+  q <- apply(z, 2, quantile, c(.025, .975))
+  polygon(c(newdat$x,rev(newdat$x)),c(q[1,],rev(q[2,])),
+          border=NA,col=colour)
+}
+band(pred,"#33658A37")
+band(mu,"#147C75A0")
+lines(newdat$x,colMeans(mu),col=green,lwd=2)
+points(x,y,pch=16,cex=.65,col=blue)
+legend("topleft",c("New plant","Mean growth"),
+       fill=c("#CFDDE5","#58A79F"),bty="n",cex=.85)
+```
+
+Both bands are pointwise 95% intervals. Which will shrink towards zero width as we collect more data under the same conditions?
+
+# Model evaluation
+
+## Could our model have generated these data?
+
+For each retained draw $s$, generate a new response at **each observed** $x_i$.
+
+$$y_i^{\mathrm{rep},s}\sim\mathrm{Normal}
+(\beta_0^s+\beta_1^s x_i,(\sigma^s)^2).$$
+
+```{r}
+set.seed(55)
+rep_x <- posterior_predict(fit_x)
+dim(rep_x)
+```
+
+We now have 3,000 hypothetical studies with the same design as the original one.
+
+## Compare the distributions
+
+```{r}
+#| echo: false
+overlay <- function(reps) {
+  plot_style()
+  plot(density(y),type="n",xlim=c(-4,4),ylim=c(0,.52),
+       xlab="Growth index",ylab="Density")
+  for (i in 1:40) lines(density(reps[i,]),col="#33658A50")
+  lines(density(y),col=red,lwd=3)
+}
+overlay(rep_x)
+```
+
+Red is observed. Blue shows 40 replicated datasets. Try `pp_check(fit_x, ndraws = 40)` to make a similar plot.
+
+What did we lose by ignoring the horizontal position of each plant along the moisture gradient?
+
+## Choose a statistic to check
+
+```{r}
+mean_check <- function(reps) {
+  mean(rowMeans(reps) >= mean(y))
+}
+mean_check(rep_x)
+```
+
+This posterior predictive probability describes how often the simulated average reaches or exceeds the observed one.
+
+. . .
+
+A value near 0.5 can coexist with serious model failures. The mean is easy for a model with an intercept to reproduce.
+
+## A deliberate competitor
+
+Let's remove moisture from the regression but keep the same priors on the intercept and residual SD.
+
+```{r}
+fit_0 <- brm(
+  y ~ 0 + Intercept, data = dat,
+  family = gaussian(), prior = pri,
+  chains = 3, iter = 2000, warmup = 1000,
+  seed = 666, refresh = 0
+)
+```
+
+Predict what will happen to the estimated residual SD.
+
+## Can you spot the missing predictor?
+
+```{r}
+#| echo: false
+set.seed(56)
+rep_0 <- posterior_predict(fit_0)
+overlay(rep_0)
+```
+
+This model assigns every plant the same mean. Why can it still reproduce the overall distribution of growth reasonably well?
+
+## Ask a harder question
+
+Can the models reproduce the observed correlation between moisture and growth?
+
+```{r}
+checks <- function(z) {
+  c(mean_check = mean_check(z),
+    cor_check = mean(drop(cor(x, t(z))) >= cor(x,y)))
+}
+round(rbind(Moisture = checks(rep_x),
+            Intercept = checks(rep_0)), 3)
+```
+
+A simulated proportion of zero means none of our replicates reached the observed value. It doesn't establish that the probability is exactly zero.
+
+## Same average, very different pattern
+
+```{r}
+#| echo: false
+plot_style()
+par(mfrow=c(1,2),mar=c(3.5,3.6,3.5,.5),cex=.9)
+for (i in 1:2) {
+  z <- list(rep_x, rep_0)[[i]]
+  hist(drop(cor(x,t(z))), breaks=25, main=c("With moisture","Intercept only")[i],
+       xlim=if (i==1) c(.72,1) else c(-.45,1),col=blue,border="white",
+       xlab="Correlation",ylab="Replicates")
+  abline(v=cor(x,y),lwd=3,col=red)
+}
+```
+
+Red marks the observed correlation. Note the different horizontal scales. What statistic could detect changing residual variance?
+
+# Model comparison
+
+## What do we want to predict?
+
+The checks exposed a missing relationship. Now we want to know whether using moisture improves prediction for **a new plant drawn from the same population**.
+
+. . .
+
+We'll compare the predictive distributions of two models on identical observations. A model can win this comparison and still be inadequate for the scientific question.
+
+## A familiar starting point
+
+The Akaike information criterion trades off fit and complexity.
+
+$$\mathrm{AIC}=-2\log p(y\mid\hat\theta)+2K.$$
+
+```{r}
+ols0 <- lm(y ~ 1, data = dat)
+AIC(ols, ols0)
+```
+
+Here $K$ includes the residual variance. A smaller AIC is preferred. How might we define complexity when priors constrain the parameters?
+
+## DIC in older Bayesian analyses
+
+Let $D(\theta)=-2\log p(y\mid\theta)$ and let $\bar\theta$ be the posterior mean.
+
+One common definition of effective complexity is
+
+$$p_D=\mathrm E[D(\theta)\mid y]-D(\bar\theta).$$
+
+This gives the deviance information criterion
+
+$$\mathrm{DIC}=D(\bar\theta)+2p_D.$$
+
+Smaller is preferred. This version relies on the posterior mean being a sensible representative of the distribution.
+
+## Calculate DIC from the JAGS draws
+
+```{r}
+deviance_at <- function(v) {
+  mu <- v[1] + v[2]*x
+  -2 * sum(dnorm(y, mu, v[3], log = TRUE))
+}
+Dbar <- mean(apply(j, 1, deviance_at))
+Dhat <- deviance_at(colMeans(j))
+pD <- Dbar - Dhat
+round(c(pD = pD, DIC = Dhat + 2*pD), 2)
+```
+
+We used $\sigma$ as our parameter. Averaging the precision instead can change the result. With two separated posterior modes, where might the mean fall?
+
+## Keep one log likelihood per plant
+
+For prediction we need to know how each observation contributes.
+
+```{r}
+ll <- log_lik(fit_x)
+ll0 <- log_lik(fit_0)
+dim(ll)
+round(ll[1:3, 1:4], 2)
+```
+
+Row $s$, column $i$ contains $\ell_{si}=\log p(y_i\mid x_i,\theta^s)$. Summing across each row too early would lose the information needed for WAIC and LOO.
+
+## WAIC in two steps
+
+For each plant, average the predictive **densities** over posterior draws, then take the log.
+
+$$\mathrm{lppd}=\sum_i\log\left(\frac{1}{S}\sum_s
+\exp(\ell_{si})\right).$$
+
+Estimate the optimism from reusing the observations to fit the model.
+
+$$p_{\mathrm{WAIC}}=\sum_i\mathrm{Var}_s(\ell_{si}).$$
+
+The widely applicable information criterion is
+$\mathrm{WAIC}=-2(\mathrm{lppd}-p_{\mathrm{WAIC}})$.
+
+## Try it on the first plant
+
+```{r}
+z <- ll[, 1]
+c(log_mean_density = log(mean(exp(z))),
+  mean_log_density = mean(z),
+  penalty = var(z))
+```
+
+Why are the first two numbers different? Which one belongs in WAIC?
+
+. . .
+
+For the full calculation we'll use the `loo` package, which also reports pointwise diagnostics.
+
+## WAIC for both models
+
+```{r}
+wx <- loo::waic(ll)
+w0 <- loo::waic(ll0)
+waic_row <- function(w) {
+  c(WAIC = w$estimates["waic", "Estimate"],
+    flagged = sum(w$pointwise[, "p_waic"] > .4))
+}
+rbind(moisture = waic_row(wx), intercept = waic_row(w0))
+```
+
+The intercept-only model triggers a warning. One observation has a pointwise penalty above 0.4. This prompts us to check a different estimate of predictive performance.
+
+## What if we hid one plant?
+
+1. Set aside plant $i$, keeping its moisture measurement.
+2. Fit the model using the other 99 plants.
+3. Evaluate the predictive density at the growth we held out.
+4. Repeat for all 100 plants and add the log scores.
+
+$$\mathrm{elpd}_{\mathrm{loo}}=\sum_i \log p(y_i\mid x_i,y_{-i},X_{-i}).$$
+
+This estimates **expected log predictive density**. Higher is better.
+
+## Why score a whole distribution?
+
+Suppose the held-out plant has growth index 1. Both models predict a mean of 1.
+
+```{r}
+dnorm(1, mean = 1, sd = c(.5, 2), log = TRUE)
+dnorm(3, mean = 1, sd = c(.5, 2), log = TRUE)
+```
+
+The narrower prediction earns a better score at 1. What happens when the observed value is 3?
+
+## Can we avoid 100 refits?
+
+**Pareto-smoothed importance sampling** approximates leave-one-out predictions using draws from the full posterior.
+
+- To leave plant $i$ out, reweight draw $s$ in proportion to $1/p(y_i\mid x_i,\theta^s)$.
+- A few huge weights can dominate the estimate.
+- PSIS smooths the largest weights and gives us a diagnostic, Pareto $k$, for each plant.
+
+. . .
+
+A high $k$ warns that the full posterior may be a poor starting point for that particular omission.
+
+## Fit once, assess each omission
+
+```{r}
+lx <- loo(fit_x)
+l0 <- loo(fit_0)
+loo_row <- function(obj) {
+  c(elpd = obj$estimates["elpd_loo", "Estimate"],
+    LOOIC = obj$estimates["looic", "Estimate"],
+    max_k = max(loo::pareto_k_values(obj)))
+}
+round(rbind(moisture = loo_row(lx),
+            intercept = loo_row(l0)), 2)
+```
+
+LOOIC is $-2\,\mathrm{elpd}_{\mathrm{loo}}$. The sign changes the direction of preference.
+
+## Look at all the Pareto k values
+
+```{r}
+#| echo: false
+plot_style()
+ks <- cbind(loo::pareto_k_values(lx),loo::pareto_k_values(l0))
+threshold <- min(1 - 1/log10(nrow(ll)), .7)
+matplot(ks, pch=c(16,1),col=cols[1:2],cex=.8,ylim=range(ks,.8),
+        xlab="Plant",ylab="Pareto k")
+abline(h=threshold,lty=2,lwd=2)
+legend("topright", c("Moisture","Intercept only"),col=cols[1:2],
+       pch=c(16,1),bty="n",horiz=TRUE,cex=.8)
+```
+
+With 3,000 draws the recommended threshold is 0.7. Both models pass this check. Does that mean both models predict well?
+
+## What if a plant exceeds the threshold?
+
+Inspect the record and ask why leaving it out changes the fit. An unusual plant can be biologically important.
+
+```{r}
+#| eval: false
+loo::pareto_k_ids(lx)
+loo(fit_x, reloo = TRUE)
+kfold(fit_x, K = 10)
+```
+
+Refit the problematic omissions directly when there are few. Consider $K$-fold cross-validation if many observations are problematic. Choose folds to match your prediction task.
+
+## Read the comparison in pairs
+
+```{r}
+cmp <- loo::loo_compare(list(moisture = lx,
+                             intercept = l0))
+print(cmp)
+```
+
+The best estimated model is the reference. The intercept-only model scores about **81 log units lower**, with a paired standard error of about **9**.
+
+The uncertainty concerns the difference on the same plants. Subtracting the two separate standard errors would give the wrong answer.
+
+## Which plants benefit most?
+
+```{r}
+#| echo: false
+delta <- lx$pointwise[,"elpd_loo"] - l0$pointwise[,"elpd_loo"]
+plot_style()
+plot(x,delta,pch=16,col=ifelse(delta>0,blue,red),
+     xlab="Moisture index",ylab="Gain in log score")
+abline(h=0,lty=2)
+```
+
+Above zero, including moisture helped. Below zero, the intercept-only model predicted that plant better. Where does knowing moisture help most?
+
+## Reconstruct the paired standard error
+
+```{r}
+gain <- lx$pointwise[, "elpd_loo"] -
+        l0$pointwise[, "elpd_loo"]
+round(c(gain = sum(gain),
+        se = sqrt(length(gain) * var(gain))), 2)
+```
+
+Here we subtract the intercept-only model from the moisture model, so the sign flips relative to the second row of `loo_compare()`.
+
+Would you make the same recommendation for a gain of **1.2** with an SE of **3.5**?
+
+## What exactly are we leaving out?
+
+| Prediction question | Validation design |
+|:--------------------|:------------------|
+| Another independent plant | Leave out one plant |
+| A plant in a new plot | Hold out whole plots |
+| A previously unseen catchment | Hold out whole catchments |
+| Growth next year | Train on earlier years and predict later ones |
+
+If the same individual is measured repeatedly, leaving out one record and leaving out the individual answer different questions.
+
+## Which tools would I use?
+
+| Tool | What to look for |
+|:-----|:-----------------|
+| Posterior predictive checks | Features the model misses |
+| DIC | How an older study defined fit and complexity |
+| WAIC | Pointwise penalties and warnings |
+| PSIS-LOO | Pareto $k$, ELPD differences and paired SEs |
+
+For independent plants, I'd start with predictive checks and PSIS-LOO. A predictive ranking alone cannot establish that moisture caused the difference in growth.
+
+## Your turn. Make the comparison harder
+
+Keep the same plants and residuals. Replace the slope of 1 with 0.1.
+
+```{r}
+#| eval: false
+weak <- transform(dat, y = y - .9*x)
+weak_x <- update(fit_x, newdata = weak, seed = 666)
+weak_0 <- update(fit_0, newdata = weak, seed = 666)
+loo::loo_compare(loo(weak_x), loo(weak_0))
+```
+
+Check Pareto $k$ before interpreting the difference. What would you tell a colleague who wants to drop the moisture measurements to save money?
+
+## Before you leave
+
+1. Why did we use an exponential prior on the residual SD?
+2. Which interval describes a new plant rather than its expected growth?
+3. How did the intercept-only model pass a check on the mean?
+4. What do Pareto $k$ and the SE of an ELPD difference each tell us?
+5. What would change if we wanted to predict growth in a new plot?
+
+## Reading and software
+
+- [Chapter 5 — Regression](https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/) and the [original model selection lecture](https://github.com/oliviergimenez/bayesian-stats-with-R/blob/master/slides/modelselection.Rmd).
+- Spiegelhalter et al. (2002). [Bayesian measures of model complexity and fit](https://doi.org/10.1111/1467-9868.00353).
+- Vehtari, Gelman & Gabry (2017). [Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC](https://doi.org/10.1007/s11222-016-9696-4).
+- The `loo` package guide to [WAIC](https://mc-stan.org/loo/reference/waic.html), [Pareto k](https://mc-stan.org/loo/reference/pareto-k-diagnostic.html) and [paired comparisons](https://mc-stan.org/loo/reference/loo_compare.html).

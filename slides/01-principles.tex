@@ -1,0 +1,927 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+  ignorenonframetext,
+  aspectratio=32,
+  english,
+  t]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+\usepackage{caption}
+% Make caption package work with longtable
+\makeatletter
+\def\fnum@table{\tablename~\thetable}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+% mpe-beamer-theme.tex — thème Beamer reprenant mpe_pres_revealjs.css
+% À inclure via  include-in-header: mpe-beamer-theme.tex
+
+%% ---------- Couleurs (classes du CSS) ----------
+\definecolor{jaune}{HTML}{F1D763}
+\definecolor{jauneb}{HTML}{FDC455}
+\definecolor{orange}{HTML}{F7A913}
+\definecolor{rouge}{HTML}{C94326}
+\definecolor{vert}{HTML}{1F908E}
+\definecolor{bleu}{HTML}{33658A}
+\definecolor{bleuf}{HTML}{0C324E}
+\definecolor{clair}{HTML}{99B6B2}
+\definecolor{alea}{HTML}{398D55}
+\definecolor{fixe}{HTML}{33658A}
+\definecolor{lien}{HTML}{B40F20}
+\definecolor{care}{HTML}{B40F20}
+\definecolor{highlight}{HTML}{B40F20}
+\definecolor{calloutbg}{HTML}{F0F2F0}
+\definecolor{tabgris}{HTML}{E4E8E4}
+
+%% ---------- Polices : Latin Modern (fournie avec toute distribution TeX) ----------
+% Texte en Latin Modern Sans, maths en Latin Modern classique.
+% Polices chargées par nom de fichier : fonctionne aussi avec TinyTeX /
+% dans un conteneur Docker, sans dépendre de fontconfig.
+% Alternative sobre type Helvetica : décommenter le bloc TeX Gyre Heros.
+\usepackage{iftex}
+\ifPDFTeX\else
+  \usepackage{fontspec}
+  \setsansfont{lmsans10-regular.otf}[
+    BoldFont       = lmsans10-bold.otf,
+    ItalicFont     = lmsans10-oblique.otf,
+    BoldItalicFont = lmsans10-boldoblique.otf]
+  % \setsansfont{texgyreheros-regular.otf}[Scale=0.92,
+  %   BoldFont = texgyreheros-bold.otf, ItalicFont = texgyreheros-italic.otf,
+  %   BoldItalicFont = texgyreheros-bolditalic.otf]
+  \setmonofont{lmmono10-regular.otf}[
+    BoldFont = lmmonolt10-bold.otf, ItalicFont = lmmono10-italic.otf]
+\fi
+\usefonttheme[onlymath]{serif}
+
+%% ---------- Couleurs Beamer ----------
+\setbeamercolor{normal text}{fg=black!85}
+\setbeamercolor{structure}{fg=bleu}
+\setbeamercolor{frametitle}{fg=rouge,bg=}              % h2 du CSS
+\setbeamercolor{title}{fg=bleu}
+\setbeamercolor{subtitle}{fg=vert}
+\setbeamercolor{author}{fg=bleuf}
+\setbeamercolor{institute}{fg=vert}
+\setbeamercolor{date}{fg=gray}
+\setbeamercolor{section title}{fg=bleu}                % h1 du CSS
+\setbeamercolor{block title}{fg=bleuf,bg=}             % h3 du CSS
+\setbeamercolor{block body}{bg=}
+\setbeamercolor{item}{fg=rouge}
+\setbeamercolor{alerted text}{fg=lien}
+\setbeamercolor{caption name}{fg=bleu}
+\setbeamercolor{page number in head/foot}{fg=gray}
+
+\setbeamerfont{frametitle}{size=\large}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{caption}{size=\scriptsize,shape=\itshape}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{caption}[default]
+\setbeamertemplate{footline}{%
+  \hfill\usebeamercolor[fg]{page number in head/foot}%
+  \scriptsize\insertframenumber\,/\,\inserttotalframenumber\hspace*{1.2em}%
+  \vspace*{1.2ex}}
+
+% Page de section (équivalent des slides "# Titre" en revealjs)
+\setbeamertemplate{section page}{%
+  \vspace*{\fill}
+  \begin{center}
+    {\usebeamercolor[fg]{section title}\usebeamerfont{title}\insertsectionhead\par}
+    \vspace{1ex}{\color{orange}\rule{0.4\linewidth}{1.5pt}}
+  \end{center}
+  \vspace*{\fill}}
+
+\AtBeginDocument{\hypersetup{colorlinks=true,urlcolor=lien,linkcolor=.}}
+
+%% ---------- Callouts (callout-note & co) ----------
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\tcbset{mpecalloutstyle/.style={enhanced, frame hidden, colback=calloutbg,
+    arc=0pt, outer arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+    before skip=4pt, after skip=6pt}}
+\newenvironment{mpecallout}[2][rouge]{%
+  \tcolorbox[mpecalloutstyle, borderline west={4pt}{0pt}{#1}]%
+  \if\relax\detokenize{#2}\relax\else
+    {\color{#1}\usebeamerfont{block title}#2\par}\smallskip
+  \fi}{\endtcolorbox}
+
+%% ---------- Barre d'onglets (panel-tabset) ----------
+\newcommand{\qtab}[1]{{\setlength{\fboxsep}{2.5pt}%
+  \colorbox{tabgris}{\strut\scriptsize\color{bleuf}#1}}}
+\newcommand{\qtabactive}[1]{{\setlength{\fboxsep}{2.5pt}%
+  \colorbox{rouge}{\strut\scriptsize\color{white}\bfseries #1}}}
+\newcommand{\qtabsep}{\hspace{2pt}\allowbreak}
+\newenvironment{qtabbar}{\par\vspace*{-0.8ex}\noindent\raggedright}%
+  {\par\vspace{-0.9ex}\noindent{\color{rouge}\rule{\linewidth}{0.6pt}}\par\medskip}
+
+%% ---------- Macros mathématiques (bloc ::: hidden de la version revealjs) ----------
+\providecommand\R{{\mathbb{R}}}
+\providecommand\Xbf{{\boldsymbol{X}}}
+\providecommand\norm[1]{\lVert#1\rVert}
+\providecommand\xcol[1]{\boldsymbol{x}^{#1}}
+\providecommand\xrow[1]{\boldsymbol{x}_{#1}}
+\providecommand\xbf{\boldsymbol{x}}
+\providecommand\ybf{\boldsymbol{y}}
+% Macros du cours de statistique spatiale
+\providecommand\E{{\mathbb{E}}}
+\renewcommand\P{{\mathbb{P}}}   % \P existe déjà en LaTeX (pied-de-mouche)
+\providecommand\Cov{{\mathbb{C}\text{ov}}}
+\providecommand\Var{{\mathbb{V}\text{ar}}}
+\providecommand\Zchap{\widehat{Z}}
+\providecommand\un{\mathbf{1}}
+% \class{couleur}{...} (extension HTML de MathJax) -> texte coloré en LaTeX
+\providecommand\class[2]{\textcolor{#1}{#2}}
+% Macro de bordure de flextable : définie ici car sa définition (avec #1)
+% dans une frame beamer fait planter LaTeX ; le filtre la retire des tableaux.
+\providecommand{\ascline}[3]{\noalign{\global\arrayrulewidth #1}\arrayrulecolor[HTML]{#2}\cline{#3}}
+
+%% ---------- Taille maximale des figures ----------
+% Les figures sont réduites pour tenir dans \mpefigmaxh de la hauteur de texte
+% (et dans la largeur de la colonne). Modifier la fraction si besoin, ou
+% localement dans une slide :  `\renewcommand{\mpefigmaxh}{0.4}`{=latex}
+\newcommand{\mpefigmaxh}{0.6}
+\makeatletter
+\AtBeginDocument{%
+  \@ifundefined{pandocbounded}{}{%
+    \renewcommand*\pandocbounded[1]{%
+      \sbox\pandoc@box{#1}%
+      \Gscale@div\@tempa{\mpefigmaxh\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+      \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+      \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
+      \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+      \else\usebox{\pandoc@box}\fi}}%
+  \@ifundefined{maxheight}{}{%
+    \def\maxheight{\ifdim\Gin@nat@height>\mpefigmaxh\textheight
+      \mpefigmaxh\textheight\else\Gin@nat@height\fi}}%
+}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={1. The Bayesian approach},
+  pdfauthor={Olivier Gimenez},
+  pdflang={en},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{\texorpdfstring{1. The Bayesian
+approach}{1. The Bayesian approach}}
+\subtitle{\texorpdfstring{Bayesian statistics with
+R}{Bayesian statistics with R}}
+\author{Olivier Gimenez}
+\date{Last updated on 30 December 2026}
+\institute{https://oliviergimenez.github.io/bayes-course-revamped/}
+
+\begin{document}
+\frame{\titlepage}
+
+
+\begin{frame}{How tough is winter for a coypu?}
+\protect\phantomsection\label{how-tough-is-winter-for-a-coypu}
+\begin{columns}[T]
+\begin{column}{0.518\linewidth}
+\includegraphics[width=0.97\linewidth,height=\textheight,keepaspectratio]{img/ragondin2.jpg}
+
+\emph{Lez watershed, near Montpellier. Photo by Yann Raulet.}
+\end{column}
+
+\begin{column}{0.442\linewidth}
+We fit \textbf{57 coypus} with GPS tags at the start of winter.
+
+By spring, \textbf{19 are still alive}.
+
+What would you say is the probability of surviving the winter?
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{A quick vote}
+\protect\phantomsection\label{a-quick-vote}
+Would you bet that winter survival is \textbf{below 50\%}?
+
+\pause
+
+How confident are you? Would you give the same answer if we had seen
+\textbf{1 survivor out of 3}?
+
+\pause
+
+The observed proportion is the same. By the end of this lecture, we'll
+be able to put a number on the difference in uncertainty.
+\end{frame}
+
+\section{Bayes' theorem}\label{bayes-theorem}
+
+\begin{frame}{I've rolled a die}
+\protect\phantomsection\label{ive-rolled-a-die}
+It's a fair, six-sided die. What's the probability that I rolled a six?
+
+\pause
+
+\[\Pr(6)=1/6.\]
+
+I'll give you a hint. \textbf{The number is even.}
+
+\pause
+
+Only 2, 4 and 6 are still possible, so
+
+\[\Pr(6\mid\text{even})=1/3.\]
+\end{frame}
+
+\begin{frame}{Which way round?}
+\protect\phantomsection\label{which-way-round}
+What if I told you I rolled a six? What's the probability that the
+number is even?
+
+\pause
+
+\[\Pr(\text{even}\mid 6)=1
+\qquad\text{and}\qquad
+\Pr(6\mid\text{even})=1/3.\]
+
+Read the part \textbf{to the right of the bar} first. That's the
+information you're given.
+\end{frame}
+
+\begin{frame}{Two ways to get the same joint probability}
+\protect\phantomsection\label{two-ways-to-get-the-same-joint-probability}
+For events \(A\) and \(B\) with positive probabilities,
+
+\[
+\Pr(A\cap B)=\Pr(A\mid B)\Pr(B)
+            =\Pr(B\mid A)\Pr(A).
+\]
+
+Divide by \(\Pr(B)\) to get \textbf{Bayes' theorem}.
+
+\[
+\Pr(A\mid B)=\frac{\Pr(B\mid A)\Pr(A)}{\Pr(B)}.
+\]
+
+\pause
+
+For the die, \(1\times(1/6)/(1/2)=1/3\).
+\end{frame}
+
+\begin{frame}{You tested positive for vampirism}
+\protect\phantomsection\label{you-tested-positive-for-vampirism}
+The test developers tell you that
+
+\begin{itemize}
+\tightlist
+\item
+  90\% of vampires test positive (\emph{sensitivity}).
+\item
+  95\% of mortals test negative (\emph{specificity}).
+\end{itemize}
+
+\textbf{What is the probability that you're a vampire?}
+
+\pause
+
+We're missing one piece of information. How common are vampires in the
+population being tested?
+\end{frame}
+
+\begin{frame}{Your turn}
+\protect\phantomsection\label{your-turn}
+Suppose \textbf{1 in 1,000} people is a vampire.
+
+Start with 100,000 people. Fill in the expected counts with your
+neighbour.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+& Positive & Negative & Total \\
+\midrule\noalign{}
+\endhead
+Vampires & ? & ? & 100 \\
+Mortals & ? & ? & 99,900 \\
+\bottomrule\noalign{}
+\end{longtable}
+}
+
+Which column should you look at if you've just tested positive?
+\end{frame}
+
+\begin{frame}{Good news for garlic lovers}
+\protect\phantomsection\label{good-news-for-garlic-lovers}
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+& Positive & Negative & Total \\
+\midrule\noalign{}
+\endhead
+Vampires & \textbf{90} & 10 & 100 \\
+Mortals & 4,995 & 94,905 & 99,900 \\
+Total & \textbf{5,085} & 94,915 & 100,000 \\
+\bottomrule\noalign{}
+\end{longtable}
+}
+
+Among the 5,085 people who test positive, only 90 are vampires.
+
+\[\Pr(V\mid +)=\frac{90}{5{,}085}\approx 1.77\%.\]
+\end{frame}
+
+\begin{frame}{Where did the denominator come from?}
+\protect\phantomsection\label{where-did-the-denominator-come-from}
+A positive result can arise in two mutually exclusive ways.
+
+\[
+\begin{aligned}
+\Pr(+)&=\Pr(+\mid V)\Pr(V)+\Pr(+\mid M)\Pr(M)\\
+&=0.90\times0.001+0.05\times0.999.
+\end{aligned}
+\]
+
+Here \(V\) means vampire and \(M\) means mortal.
+
+\pause
+
+\[\Pr(V\mid +)=\frac{0.90\times0.001}{0.05085}.\]
+
+What would happen if we ran the same test in a vampire nightclub?
+\end{frame}
+
+\section{What is Bayesian
+statistics?}\label{what-is-bayesian-statistics}
+
+\begin{frame}{From a test result to a scientific question}
+\protect\phantomsection\label{from-a-test-result-to-a-scientific-question}
+\[
+\Pr(H\mid y)=\frac{\Pr(y\mid H)\Pr(H)}{\Pr(y)}.
+\]
+
+In the vampire example, \(H\) was a hypothesis and \(y\) a test result.
+
+In ecology we often want to estimate a \textbf{parameter}. Our winter
+survival probability \(\theta\) could take any value between 0 and 1.
+
+How do we update our uncertainty over all those possible values?
+\end{frame}
+
+\begin{frame}{The four ingredients}
+\protect\phantomsection\label{the-four-ingredients}
+\[
+p(\theta\mid y)=\frac{p(y\mid\theta)\,p(\theta)}{p(y)}.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Prior} \(p(\theta)\) --- what we know before observing \(y\).
+\item
+  \textbf{Likelihood} \(p(y\mid\theta)\) --- how well each value of
+  \(\theta\) explains the observed data.
+\item
+  \textbf{Posterior} \(p(\theta\mid y)\) --- what we know after
+  observing \(y\).
+\item
+  \textbf{Marginal likelihood} \(p(y)\) --- the probability of the data
+  averaged over the prior.
+\end{itemize}
+
+For continuous \(\theta\), the prior and posterior are
+\textbf{densities}.
+\end{frame}
+
+\begin{frame}{Why can we get away with a proportionality sign?}
+\protect\phantomsection\label{why-can-we-get-away-with-a-proportionality-sign}
+For winter survival,
+
+\[p(y)=\int_0^1 p(y\mid u)\,p(u)\,du.\]
+
+Once we've observed \(y\), this is a number. It scales the posterior
+density so that its area is one.
+
+\pause
+
+To find the \textbf{shape} of the posterior, we can write
+
+\[p(\theta\mid y)\propto p(y\mid\theta)\,p(\theta).\]
+\end{frame}
+
+\section{A running example}\label{a-running-example}
+
+\begin{frame}[fragile]{Back to the Lez}
+\protect\phantomsection\label{back-to-the-lez}
+Coypus (\emph{Myocastor coypus}) are semi-aquatic rodents native to
+South America. Cold winters can be hard on them.
+
+\begin{verbatim}
+#> [1] 0.3333333
+\end{verbatim}
+
+We're assuming we know the fate of every animal.
+
+\textbf{What could go wrong if a GPS tag stopped transmitting?}
+\end{frame}
+
+\begin{frame}{From one animal to 57}
+\protect\phantomsection\label{from-one-animal-to-57}
+Let \(X_i=1\) if animal \(i\) survives and \(0\) otherwise.
+
+\[X_i\sim\mathrm{Bernoulli}(\theta).\]
+
+Assume a common survival probability and independent outcomes. Then the
+number of survivors is
+
+\[Y=\sum_{i=1}^{n}X_i\sim\mathrm{Binomial}(n,\theta).\]
+
+\pause
+
+Would you expect juveniles and adults to have the same survival
+probability? What if several animals share a burrow?
+\end{frame}
+
+\begin{frame}{What does the model predict?}
+\protect\phantomsection\label{what-does-the-model-predict}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=\textheight,keepaspectratio]{01-principles_files/figure-beamer/unnamed-chunk-3-1.pdf}
+\end{center}
+
+Each bar gives the probability of a particular number of survivors. What
+changes as you move from left to right?
+\end{frame}
+
+\begin{frame}{Counting possible outcomes}
+\protect\phantomsection\label{counting-possible-outcomes}
+If nobody survives, the probability is \((1-\theta)^n\).
+
+If exactly one animal survives, any of the \(n\) animals could be the
+survivor. The probability is \(n\theta(1-\theta)^{n-1}\).
+
+\pause
+
+For exactly \(y\) survivors,
+
+\[
+\Pr(Y=y\mid\theta)=
+\underbrace{\binom{n}{y}}_{\text{ways to pick the survivors}}
+\theta^y(1-\theta)^{n-y}.
+\]
+\end{frame}
+
+\begin{frame}[fragile]{One function in R, two questions}
+\protect\phantomsection\label{one-function-in-r-two-questions}
+\textbf{Fix survival} at 0.5. How probable are different counts?
+
+\begin{verbatim}
+#> [1] 0.000153058 0.004419964 0.104316786
+\end{verbatim}
+
+\pause
+
+\textbf{Fix the observed count} at 19. How well do different survival
+probabilities explain it?
+
+\begin{verbatim}
+#> [1] 0.006936141 0.111521042 0.004419964
+\end{verbatim}
+
+The second calculation gives three values of the likelihood.
+\end{frame}
+
+\section{Maximum likelihood}\label{maximum-likelihood}
+
+\begin{frame}{Same expression, different horizontal axis}
+\protect\phantomsection\label{same-expression-different-horizontal-axis}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=\textheight,keepaspectratio]{01-principles_files/figure-beamer/unnamed-chunk-6-1.pdf}
+\end{center}
+
+Both red dots represent \(\Pr(Y=19\mid\theta=0.5)\).
+
+Which graph would you use to estimate \(\theta\)?
+\end{frame}
+
+\begin{frame}[fragile]{Find the peak in R}
+\protect\phantomsection\label{find-the-peak-in-r}
+\begin{verbatim}
+#> [1] 0.3333333
+\end{verbatim}
+
+\pause
+
+For a continuous search, we can use an optimiser.
+
+\begin{verbatim}
+#> [1] 0.3333231
+\end{verbatim}
+\end{frame}
+
+\begin{frame}{Can we find the peak by hand?}
+\protect\phantomsection\label{can-we-find-the-peak-by-hand}
+The log is increasing, so the likelihood and log-likelihood peak at the
+same value.
+
+\[
+\ell(\theta)=\log\binom{n}{y}+y\log\theta+(n-y)\log(1-\theta).
+\]
+
+The first term is constant with respect to \(\theta\). For \(0<y<n\) we
+set the derivative to zero.
+
+\[
+\frac{d\ell}{d\theta}=\frac{y}{\theta}-\frac{n-y}{1-\theta}=0.
+\]
+\end{frame}
+
+\begin{frame}{Your intuition was right}
+\protect\phantomsection\label{your-intuition-was-right}
+\[
+\begin{aligned}
+y(1-\hat\theta)&=(n-y)\hat\theta\\
+y&=n\hat\theta\\
+\hat\theta&=y/n=19/57\approx 0.333.
+\end{aligned}
+\]
+
+The log-likelihood is concave, so this is a maximum.
+
+\pause
+
+The proportion we guessed at the start is the \textbf{maximum likelihood
+estimate} under our binomial model.
+\end{frame}
+
+\begin{frame}[fragile]{You may have fitted this model before}
+\protect\phantomsection\label{you-may-have-fitted-this-model-before}
+An intercept-only logistic regression fits the same model.
+
+\begin{verbatim}
+#> (Intercept) 
+#>  -0.6931472
+#> (Intercept) 
+#>   0.3333333
+\end{verbatim}
+
+The intercept is on the log-odds scale. The inverse logit takes us back
+to a survival probability.
+\end{frame}
+
+\section{And in the Bayesian
+framework?}\label{and-in-the-bayesian-framework}
+
+\begin{frame}{What do we know before winter?}
+\protect\phantomsection\label{what-do-we-know-before-winter}
+A survival probability lies between zero and one. A flexible family of
+prior distributions on this interval is
+
+\[\theta\sim\mathrm{Beta}(a,b),\qquad a,b>0.\]
+
+Its density is proportional to
+
+\[\theta^{a-1}(1-\theta)^{b-1}.\]
+
+\pause
+
+What does this expression become when \(a=b=1\)?
+\end{frame}
+
+\begin{frame}{Six possible priors for survival}
+\protect\phantomsection\label{six-possible-priors-for-survival}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=\textheight,keepaspectratio]{01-principles_files/figure-beamer/unnamed-chunk-10-1.pdf}
+\end{center}
+
+Which priors have mean 0.5? Do they express the same uncertainty?
+\end{frame}
+
+\begin{frame}{Multiply the likelihood by the prior}
+\protect\phantomsection\label{multiply-the-likelihood-by-the-prior}
+Keeping only the terms that depend on \(\theta\),
+
+\[
+\begin{aligned}
+p(\theta\mid y)&\propto
+\underbrace{\theta^y(1-\theta)^{n-y}}_{\text{likelihood}}
+\underbrace{\theta^{a-1}(1-\theta)^{b-1}}_{\text{prior}}\\
+&\propto \theta^{a+y-1}(1-\theta)^{b+n-y-1}.
+\end{aligned}
+\]
+
+\pause
+
+Recognise that shape? It's another beta distribution.
+
+\[\theta\mid y\sim\mathrm{Beta}(a+y,b+n-y).\]
+
+This is called \textbf{conjugacy}.
+\end{frame}
+
+\begin{frame}{Update the two parameters}
+\protect\phantomsection\label{update-the-two-parameters}
+Let's start with a uniform prior, \(\mathrm{Beta}(1,1)\).
+
+\begin{itemize}
+\tightlist
+\item
+  Add the \textbf{19 survivors} to the first parameter.
+\item
+  Add the \textbf{38 deaths} to the second.
+\end{itemize}
+
+\[\theta\mid y\sim\mathrm{Beta}(20,39).\]
+
+\pause
+
+For a \(\mathrm{Beta}(a,b)\) distribution the mean is \(a/(a+b)\).
+
+\[\mathrm{E}(\theta\mid y)=20/59\approx 0.339.\]
+\end{frame}
+
+\begin{frame}{Where did the likelihood peak go?}
+\protect\phantomsection\label{where-did-the-likelihood-peak-go}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=\textheight,keepaspectratio]{01-principles_files/figure-beamer/unnamed-chunk-11-1.pdf}
+\end{center}
+
+With a \textbf{uniform prior on this scale}, the posterior mode
+coincides with the MLE. The posterior mean is slightly higher.
+\end{frame}
+
+\begin{frame}[fragile]{Back to our bet}
+\protect\phantomsection\label{back-to-our-bet}
+Under this model and prior, what's the probability that winter survival
+is below 50\%?
+
+\begin{verbatim}
+#> [1] 0.9940359
+#> [1] 0.2249009 0.4634062
+\end{verbatim}
+
+\pause
+
+The posterior probability is \textbf{99.4\%}. The central 95\% credible
+interval runs from \textbf{0.225 to 0.463}.
+\end{frame}
+
+\begin{frame}{Same proportion, different evidence}
+\protect\phantomsection\label{same-proportion-different-evidence}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=\textheight,keepaspectratio]{01-principles_files/figure-beamer/unnamed-chunk-13-1.pdf}
+\end{center}
+
+With the same uniform prior, \(\Pr(\theta<0.5\mid y)\) drops from
+\textbf{99.4\%} to \textbf{68.75\%} when we observe just one survivor
+out of three.
+\end{frame}
+
+\begin{frame}{Your turn in R}
+\protect\phantomsection\label{your-turn-in-r}
+A colleague proposes a \(\mathrm{Beta}(10,10)\) prior.
+
+Before running the code, predict which way the posterior mean will move.
+
+Now repeat with \(y=1\) and \(n=3\). In which study does the choice of
+prior matter more?
+\end{frame}
+
+\begin{frame}{What changed?}
+\protect\phantomsection\label{what-changed}
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llrr@{}}
+\toprule\noalign{}
+Data & Prior & Posterior mean & Probability below 0.5 \\
+\midrule\noalign{}
+\endhead
+19/57 & Beta(1, 1) & 0.339 & 99.4\% \\
+19/57 & Beta(10, 10) & 0.377 & 98.6\% \\
+1/3 & Beta(1, 1) & 0.400 & 68.8\% \\
+1/3 & Beta(10, 10) & 0.478 & 58.4\% \\
+\bottomrule\noalign{}
+\end{longtable}
+}
+
+The prior mean is 0.5 in both cases. Increasing its weight has a much
+larger effect on the smaller sample.
+\end{frame}
+
+\begin{frame}{Two ways of talking about uncertainty}
+\protect\phantomsection\label{two-ways-of-talking-about-uncertainty}
+\textbf{Frequentist.} Imagine repeating the study many times with the
+same \(\theta\). How would our estimates vary? How often would our
+interval procedure cover \(\theta\)?
+
+\pause
+
+\textbf{Bayesian.} Given the observed data, model and prior, how much
+posterior probability lies between two values of \(\theta\)?
+
+Both analyses use the same binomial likelihood.
+\end{frame}
+
+\begin{frame}{Before you leave}
+\protect\phantomsection\label{before-you-leave}
+\begin{enumerate}
+\tightlist
+\item
+  Why did only 1.77\% of positive tests come from vampires?
+\item
+  What stays fixed when we plot a likelihood?
+\item
+  Why did we add 38 to the second beta parameter?
+\item
+  When does a failed tag become a statistical problem?
+\end{enumerate}
+
+\pause
+
+\textbf{Next question.} What happens when we can no longer recognise the
+posterior distribution by eye? That's where simulation comes in.
+\end{frame}
+
+\begin{frame}{Reading and practice}
+\protect\phantomsection\label{reading-and-practice}
+\begin{itemize}
+\tightlist
+\item
+  \href{https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/}{Chapter
+  1 --- The Bayesian approach}
+\item
+  \href{https://oliviergimenez.github.io/bayesian-stats-with-R/practicals/practical1.html}{Practical
+  1 --- Bayes' theorem}
+\item
+  \href{https://oliviergimenez.github.io/bayesian-stats-with-R/practicals/practical2.html}{Practical
+  2 --- Likelihood}
+\item
+  \href{https://oliviergimenez.github.io/bayes-course-revamped/}{Course
+  website}
+\end{itemize}
+
+The vampire exercise and the likelihood demonstration build on the
+\href{https://oliviergimenez.github.io/bayesian-stats-with-R/}{original
+course}.
+\end{frame}
+
+
+
+
+\end{document}

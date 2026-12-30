@@ -1,0 +1,915 @@
+---
+title: "6. Generalized linear (mixed) models"
+subtitle: "Bayesian statistics with R"
+---
+
+```{r}
+#| include: false
+blue <- "#33658A"
+red <- "#C94326"
+green <- "#147C75"
+cols <- c(blue, red, green)
+knitr::opts_chunk$set(fig.width = 8, fig.height = 3.5,
+                      fig.align = "center", out.width = "82%",
+                      comment = "#>", collapse = TRUE)
+plot_style <- function() {
+  par(mar = c(3.6, 4, 1, 1), mgp = c(2.2, 0.6, 0),
+      las = 1, bty = "l", col.axis = blue, col.lab = blue)
+}
+```
+
+## Two questions about coypus
+
+:::: {.columns}
+::: {.column width="48%"}
+![](img/ragondin2.jpg){width="97%"}
+
+*Lez watershed. Photo by Yann Raulet.*
+:::
+::: {.column width="52%"}
+**Survival.** Do heavier coypus have a better chance of surviving the winter?
+
+**Counts.** Do we count more coypus on warmer days?
+
+. . .
+
+What does one row of data represent in each study?
+:::
+::::
+
+## What changes from Chapter 5?
+
+We'll keep the linear predictor and change three things as needed.
+
+1. Choose a distribution for the response.
+2. Connect its mean to the linear predictor through a **link function**.
+3. Allow observations from the same transect to share a **random effect**.
+
+We'll work with simulated masses and counts. We know how they were generated, so we can test our interpretations.
+
+# Generalized linear models
+
+## Would a straight line work for survival?
+
+On each tagged animal we record a single outcome.
+
+$$Y_i=1\text{ if alive in spring},\qquad Y_i=0\text{ otherwise}.$$
+
+If $p_i$ is the probability of surviving, then
+
+$$\mathrm E(Y_i)=p_i,\qquad\mathrm{Var}(Y_i)=p_i(1-p_i).$$
+
+What happens to the variance as survival approaches 1? Can a straight line guarantee a mean between 0 and 1?
+
+## Three models with the same linear predictor
+
+Let $\eta_i=\beta_0+\beta_1 x_i$ and $\mu_i=\mathrm E(Y_i\mid x_i)$.
+
+| Response | Distribution | Link | Mean |
+|:---------|:-------------|:-----|:-----|
+| Growth | Gaussian | Identity | $\eta_i$ |
+| Survival | Bernoulli | Logit | $1/(1+e^{-\eta_i})$ |
+| Count | Poisson | Log | $e^{\eta_i}$ |
+
+. . .
+
+The link acts on the **conditional mean**. What would happen if we tried taking the logit of the observed zeros and ones?
+
+## From probability to log odds and back
+
+```{r}
+#| echo: false
+plot_style()
+par(mfrow=c(1,2), mar=c(3.6,3.8,3.2,.7),cex=.9)
+curve(qlogis(x),.002,.998,xlab="Probability",ylab="Log odds",
+      col=blue,lwd=3,main="Link")
+abline(h=0,v=.5,lty=3)
+curve(plogis(x),-6,6,xlab="Log odds",ylab="Probability",
+      col=green,lwd=3,main="Inverse link")
+abline(h=.5,v=0,lty=3)
+```
+
+In R, use `qlogis(p)` to go from probability to log odds and `plogis(eta)` to come back.
+
+## What does a one-unit change mean?
+
+```{r}
+p <- c(.05, .25, .50, .75, .95)
+after <- plogis(qlogis(p) + 1)
+round(cbind(before = p, after, change = after - p), 3)
+```
+
+The same shift on the logit scale produces five different changes in probability. Where is the change largest?
+
+## Back to our 57 coypus
+
+```{r}
+set.seed(123)
+survival <- c(rep(1, 19), rep(0, 38))
+mass <- rnorm(57, 5, 1)
+animals <- data.frame(survival, mass, mass5 = mass - 5)
+range(mass)
+```
+
+We kept the 19 survivors from Chapter 1 and **simulated mass independently**. We centred mass at 5 kg.
+
+What slope should we expect over many such simulations? What about this particular sample?
+
+## Why keep the individual records?
+
+```{r}
+#| echo: false
+plot_style()
+set.seed(22)
+plot(mass, jitter(survival, amount=.035), pch=16, col=blue,
+     xlab="Mass (kg)", ylab="Winter survival", yaxt="n")
+axis(2, at=0:1, labels=c("0","1"))
+abline(v=5,lty=3)
+```
+
+The vertical jitter separates overlapping points. Once survival depends on mass, what information would we lose by keeping only the total number of survivors?
+
+## Fit the wrong model on purpose
+
+```{r}
+line <- lm(survival ~ mass5, data = animals)
+logit_fit <- glm(survival ~ mass5, data = animals,
+                 family = binomial())
+test <- data.frame(mass5 = c(0, 5, 20))
+cbind(kg = test$mass5 + 5,
+      line = predict(line, test),
+      logit = predict(logit_fit, test, type = "response"))
+```
+
+The last mass is deliberately far outside the study. Which model can give an impossible prediction?
+
+## A legal probability can still be a bad prediction
+
+```{r}
+#| echo: false
+plot_style()
+kg <- seq(0, 25, length.out=250)
+nd <- data.frame(mass5=kg-5)
+plot(kg,predict(line,nd),type="n",ylim=c(-.1,1.5),
+     xlab="Mass (kg)",ylab="Predicted survival")
+rect(min(mass),-.15,max(mass),1.6,col="#D8E9E8",border=NA)
+abline(h=c(0,1),lty=3)
+lines(kg,predict(line,nd),col=red,lwd=3)
+lines(kg,predict(logit_fit,nd,type="response"),col=blue,lwd=3)
+legend("topleft", c("Linear","Logistic"), col=c(red,blue),lwd=3,bty="n")
+```
+
+The shaded strip shows the observed mass range. A logistic link respects the boundaries, but what evidence do we have about a 25 kg animal?
+
+## A Bayesian logistic regression
+
+$$Y_i\sim\mathrm{Bernoulli}(p_i),\quad
+\mathrm{logit}(p_i)=\beta_0+\beta_1(\mathrm{mass}_i-5).$$
+
+```{r}
+library(brms)
+binary <- brm(survival ~ mass5, data = animals,
+              family = bernoulli(),
+              prior = c(prior(normal(0, 1.5), class = "b"),
+                        prior(normal(0, 1.5), class = "Intercept")),
+              chains = 3, iter = 2000, warmup = 1000,
+              seed = 666, refresh = 0)
+```
+
+The reported intercept refers to 5 kg. By default `brms` places the intercept prior at the sample mean of the predictor.
+
+## Is heavier better?
+
+```{r}
+round(fixef(binary), 3)
+b <- as.data.frame(binary)
+mean(b$b_mass5 > 0)
+```
+
+A positive posterior mean can arise even when mass was assigned at random. Look at the range of plausible slopes.
+
+. . .
+
+Could we use these data to claim that feeding coypus would increase their survival?
+
+## Odds or probabilities?
+
+For an extra kilogram, the odds of survival are multiplied by $\exp(\beta_1)$.
+
+```{r}
+summ <- function(z) {
+  c(mean = mean(z), quantile(z, c(.025,.975)))
+}
+round(summ(exp(b$b_mass5)), 3)
+```
+
+A field colleague asks, “How much difference does one kilogram make to survival?” Let's answer directly in percentage points.
+
+## Compare two animals
+
+```{r}
+p5 <- plogis(b$b_Intercept)
+p6 <- plogis(b$b_Intercept + b$b_mass5)
+round(rbind(kg5 = summ(p5), kg6 = summ(p6),
+            points = summ(100*(p6-p5))), 3)
+```
+
+Keep each slope paired with its intercept. Would the same change in mass have the same effect between 3 and 4 kg?
+
+## The divide-by-four rule
+
+For a logistic curve, the local slope on the probability scale is
+
+$$\frac{dp}{dx}=\beta_1 p(1-p).$$
+
+The steepest part is at $p=0.5$. There the slope is $\beta_1/4$.
+
+```{r}
+round(mean(b$b_mass5)/4, 3)
+```
+
+This is a local approximation near the inflection point. A finite one-kilogram contrast is better calculated with two inverse logits.
+
+## Where does the approximation work?
+
+```{r}
+#| echo: false
+plot_style()
+curve(plogis(x),-5,5,ylim=c(0,1),col=blue,lwd=3,
+      xlab="Centred predictor (illustrative slope of 1)",
+      ylab="Probability")
+abline(.5,.25,col=red,lwd=2,lty=2)
+points(0,.5,pch=19)
+legend("topleft",c("Logistic curve","Tangent at zero"),
+       col=c(blue,red),lty=1:2,lwd=2,bty="n")
+```
+
+Here the intercept is zero and the slope is one. How far would you trust the dashed line?
+
+## Put the uncertainty back
+
+```{r}
+#| echo: false
+xx <- seq(min(mass),max(mass),length.out=100)
+prob <- posterior_epred(binary,newdata=data.frame(mass5=xx-5))
+q <- apply(prob,2,quantile,c(.025,.975))
+plot_style()
+plot(xx,colMeans(prob),type="n",ylim=c(0,1),xlab="Mass (kg)",
+     ylab="Survival probability")
+polygon(c(xx,rev(xx)),c(q[1,],rev(q[2,])),col="#C9E4E2",border=NA)
+lines(xx,colMeans(prob),col=green,lwd=3)
+points(mass,survival,pch=16,col=blue,cex=.7)
+```
+
+The band is a pointwise 95% credible interval for a probability. What values can a single future observation take?
+
+# Counts along the Lez
+
+## A different sampling unit
+
+Imagine ten transects in the Lez watershed. At each point we record temperature and count the coypus we see.
+
+- Same observation effort at each point.
+- Up to ten points per transect.
+- Some transects have only two or three observations.
+
+. . .
+
+Are two points on one transect as informative as two points on different transects?
+
+## Recreate the field design
+
+```{r}
+set.seed(123)
+sizes <- c(10,10,10,3,2,10,10,3,10,10)
+simulate_line <- function(j) {
+  u <- rnorm(1, 0, .3)
+  t <- runif(1, 18, 22) + runif(1, -.2, .2)*seq_len(sizes[j])
+  y <- rpois(length(t), exp(u + .2*t))
+  data.frame(id = j, point = seq_along(t), temp = t, count = y)
+}
+d <- do.call(rbind, lapply(1:10, simulate_line))
+d$id <- factor(d$id)
+d$x <- as.numeric(scale(d$temp))
+```
+
+How many transect effects did we draw? How many counts did we generate?
+
+## Ten transects, 78 counts
+
+```{r}
+#| echo: false
+plot_style()
+pal <- hcl.colors(50,"YlOrRd",rev=TRUE)
+shade <- function(v) pal[cut(v,breaks=50,labels=FALSE)]
+plot(d$point,as.integer(d$id),type="n",ylim=c(10.5,.5),yaxt="n",
+     xlab="Point along transect",ylab="Transect")
+axis(2,at=1:10)
+segments(1,1:10,sizes,1:10,col="grey70",lwd=2)
+points(d$point,as.integer(d$id),pch=21,bg=shade(d$temp),
+       cex=sqrt(d$count/16),col="#304456")
+```
+
+Circle area represents count. Warmer points are darker. This is a schematic of the design. Which transect gives us the least information about its own temperature response?
+
+## From counts to expected counts
+
+For count $Y_i$ at a point,
+
+$$Y_i\mid\lambda_i\sim\mathrm{Poisson}(\lambda_i),
+\qquad\log(\lambda_i)=\beta_0+\beta_1 x_i.$$
+
+The inverse link is $\exp(\eta_i)$, so the expected count is always positive. An observed count can still be zero.
+
+. . .
+
+A one-unit increase in $x$ multiplies the expected count by $\exp(\beta_1)$. Where did we see a similar interpretation earlier?
+
+## What do we know because we simulated the data?
+
+$$\log(\lambda_{ij})=u_j+0.2\,T_{ij},\qquad
+u_j\sim\mathrm{Normal}(0,0.3^2).$$
+
+```{r}
+100 * (exp(.2)-1)
+```
+
+Within the same transect, one extra degree Celsius increases the expected count by about **22%** in our simulation.
+
+That's an effect on counts. Could temperature also affect how easily observers spot a coypu?
+
+## Why standardise temperature?
+
+```{r}
+centre <- mean(d$temp)
+spread <- sd(d$temp)
+round(c(centre = centre, spread = spread), 3)
+```
+
+$$x_{ij}=(T_{ij}-\bar T)/s_T.$$
+
+At $x=0$ we're at the average temperature. A unit increase in $x$ now means one **sample SD**. Save both constants for prediction.
+
+## Look at the observations first
+
+```{r}
+#| echo: false
+site_col <- hcl.colors(10,"Dark 3")
+plot_style()
+plot(d$temp,d$count,pch=19,col=site_col[d$id],xlab="Temperature (°C)",
+     ylab="Coypus counted")
+```
+
+Each colour represents a transect. Do we have the same temperature range within a transect as we have across the whole study?
+
+# How much should transects share?
+
+## Three answers to the same question
+
+| Model | Intercepts | Temperature slope |
+|:------|:-----------|:------------------|
+| Complete pooling | One for all transects | Shared |
+| No pooling of intercepts | Ten unrelated coefficients | Shared |
+| Partial pooling | Ten linked through a distribution | Shared |
+
+We'll keep the slope common so that we can see exactly what changes when we model the intercepts differently.
+
+## Complete pooling
+
+$$\log(\lambda_{ij})=\alpha+\beta x_{ij}.$$
+
+```{r}
+all_fit <- glm(count ~ x, data = d, family = poisson())
+round(coef(all_fit), 3)
+```
+
+Every point at the same temperature gets the same predicted mean. What if transects differ in food availability or bank cover?
+
+## No pooling of intercepts
+
+$$\log(\lambda_{ij})=\alpha_j+\beta x_{ij}.$$
+
+```{r}
+separate <- glm(count ~ 0 + id + x, data = d,
+                family = poisson())
+round(coef(separate), 3)
+```
+
+Removing the overall intercept gives one coefficient per transect. The slope still uses all 78 observations.
+
+What would we do with transect 11?
+
+## Two slopes from the same data
+
+```{r}
+slopes <- c(complete = unname(coef(all_fit)["x"]),
+            separate = unname(coef(separate)["x"]))
+round(100 * (exp(slopes/spread) - 1), 1)
+```
+
+These are percentage changes in expected count per degree Celsius.
+
+The pooled fit combines within- and between-transect variation. The fit with a separate intercept for each transect estimates the slope from within-transect contrasts.
+
+## Partial pooling
+
+$$
+\begin{aligned}
+Y_{ij}\mid u_j &\sim\mathrm{Poisson}(\lambda_{ij}),\\
+\log(\lambda_{ij})&=\alpha+u_j+\beta x_{ij},\\
+u_j&\sim\mathrm{Normal}(0,\sigma_u^2).
+\end{aligned}
+$$
+
+The ten intercepts are now linked through a common mean and SD.
+
+. . .
+
+What happens as $\sigma_u$ approaches zero? Which limiting model does that remind you of?
+
+## Where does dependence come from?
+
+Two counts on the same transect share $u_j$. Given the transect effect and the covariates, we simulate them independently.
+
+. . .
+
+If we learn that one point has an unexpectedly high count, we revise our estimate of $u_j$. That changes our prediction for the other points on that transect.
+
+**This is how the model learns from neighbours in the same group.**
+
+## How much shrinkage should we expect?
+
+- Little information within a transect gives the common distribution more influence.
+- Large differences among transects allow more individual variation.
+- Temperature range, counts and sampling effort all affect precision.
+
+. . .
+
+Transect 5 has two points. Will it necessarily show the largest shift? What if its estimated intercept is already close to the common mean?
+
+# Fitting the GLMM
+
+## The brms formula
+
+```{r}
+mix <- brm(count ~ x + (1 | id), data = d,
+           family = poisson(),
+           prior = c(prior(normal(0, 1.5), class = "Intercept"),
+                     prior(normal(0, 1.5), class = "b"),
+                     prior(exponential(1), class = "sd")),
+           chains = 3, iter = 3000, warmup = 1000,
+           control = list(adapt_delta = .97),
+           seed = 666, refresh = 0)
+```
+
+`(1 | id)` gives each transect a deviation from the common intercept. Which term controls the size of those deviations?
+
+## Read the output on the model scale
+
+```{r}
+post <- as.data.frame(mix)
+key <- c("b_Intercept", "b_x", "sd_id__Intercept")
+round(t(sapply(post[key], summ)), 3)
+```
+
+- The intercept describes a transect with $u_j=0$ at the mean temperature.
+- The slope refers to one SD of temperature.
+- The last row measures heterogeneity among transects on the log scale.
+
+## Check the chains
+
+```{r}
+diagnostics <- function(fit, pars) {
+  arr <- posterior::as_draws_array(fit)
+  t(sapply(pars, function(v) {
+    z <- arr[, , v, drop = TRUE]
+    c(Rhat = posterior::rhat(z),
+      bulk = posterior::ess_bulk(z),
+      tail = posterior::ess_tail(z))
+  }))
+}
+round(diagnostics(mix, key), 3)
+```
+
+Check the group effects too. Good diagnostics for the common slope alone cannot establish that the whole model ran well.
+
+## What about the transect SD?
+
+```{r}
+#| echo: false
+plot_style()
+par(mfrow=c(1,2), mar=c(3.6,4,1,.6),cex=.9)
+tr <- posterior::as_draws_array(mix)[,,"sd_id__Intercept",drop=TRUE]
+matplot(tr, type="l", lty=1, col=cols, xlab="Iteration",ylab="Transect SD")
+hist(post$sd_id__Intercept,breaks=35,col=blue,border="white",
+     xlab="Transect SD",main="",ylab="Draws")
+abline(v=.3,col=red,lty=2,lwd=3)
+```
+
+The dashed line is the SD used in the simulation. We observed 78 counts, but how many independent transect effects informed this SD?
+
+## Return to degrees Celsius
+
+We fitted $\alpha+\beta(T-\bar T)/s_T$. Collect the constant term and the coefficient of $T$.
+
+$$
+\beta_{\mathrm{raw}}=\frac{\beta}{s_T},
+\qquad \alpha_{\mathrm{raw}}=\alpha-\frac{\beta\bar T}{s_T}.
+$$
+
+```{r}
+per_degree <- post$b_x / spread
+at_zero <- post$b_Intercept - per_degree * centre
+round(rbind(slope = summ(per_degree),
+            intercept = summ(at_zero)), 3)
+```
+
+Why is the intercept at 0°C so uncertain?
+
+## Report a result a colleague can use
+
+```{r}
+pct <- 100 * (exp(per_degree) - 1)
+round(summ(pct), 1)
+mean(pct > 10)
+```
+
+Interpret the first line as a percentage change in the expected count per extra degree, **within a transect**.
+
+The last line answers a different question. How probable is an increase greater than 10% under this model?
+
+# Seeing partial pooling
+
+## Compare the three fitted relationships
+
+```{r}
+at_mean <- data.frame(id = levels(d$id), x = 0)
+comp <- predict(all_fit, at_mean, type = "response")
+sep <- predict(separate, at_mean, type = "response")
+part <- colMeans(posterior_epred(mix, newdata = at_mean))
+round(cbind(points = sizes, comp, sep, part)[c(1,5,8), ], 1)
+```
+
+We've fixed temperature at the study mean so we can compare transects. On which transects is this an extrapolation?
+
+## Ten fitted lines or just one?
+
+```{r}
+#| echo: false
+plot_style()
+par(mfrow=c(1,3), mar=c(3.7,3.8,3.3,.5), cex=.9)
+g <- expand.grid(temp=seq(18,22,length.out=30),id=levels(d$id))
+g$x <- (g$temp-centre)/spread
+curves <- cbind(predict(all_fit,g,type="response"),
+                predict(separate,g,type="response"),
+                colMeans(posterior_epred(mix,newdata=g)))
+for (k in 1:3) {
+  plot(d$temp,d$count,col=site_col[d$id],pch=16,cex=.65,
+       ylim=range(curves,d$count),xlab="Temperature (°C)",
+       ylab="Count",main=c("Complete","Separate","Partial")[k])
+  for (h in 1:10) {
+    ix <- g$id == h
+    lines(g$temp[ix],curves[ix,k],col=site_col[h],lwd=1.5)
+  }
+}
+```
+
+All lines span 18 to 22°C to make comparison easier. Most extend beyond the temperatures observed on their own transect.
+
+## Follow a transect across the models
+
+```{r}
+#| echo: false
+plot_style()
+plot(sep,1:10, xlim=range(comp,sep,part)+c(-3,3), yaxt="n", ylim=c(.5,11.8),
+     xlab="Expected count at mean temperature",ylab="Transect",type="n")
+axis(2,at=1:10)
+abline(v=comp[1],lty=2,col=red,lwd=2)
+segments(sep,1:10,part,1:10,col="grey50",lwd=2)
+points(sep,1:10,pch=1,cex=1.2,col=blue)
+points(part,1:10,pch=19,col=green)
+legend("top",legend=c("Complete","Separate","Partial"),lty=c(2,NA,NA),
+       pch=c(NA,1,19),col=c(red,blue,green),horiz=TRUE,bty="n",cex=.82)
+```
+
+The slopes were re-estimated in each fit. These shifts combine shrinkage, changes in slope and uncertainty on the response scale.
+
+## Isolate the shrinkage
+
+Hold the temperature slope fixed at the GLMM posterior mean. For each transect, fit its own intercept without pooling.
+
+```{r}
+offset_term <- mean(post$b_x) * d$x
+unpooled <- glm(count ~ 0 + id + offset(offset_term),
+                family = poisson(), data = d)
+partial_log <- colMeans(posterior_linpred(
+  mix, newdata = at_mean, transform = FALSE))
+```
+
+Now compare intercepts on the log scale. Why is it useful to hold the slope fixed in this demonstration?
+
+## How far does each estimate move?
+
+```{r}
+#| echo: false
+plot_style()
+u0 <- unname(coef(unpooled))
+plot(u0, partial_log, xlim=range(u0)+c(-.06,.06),
+     ylim=range(u0)+c(-.06,.06),pch=19,cex=1.1,
+     col=ifelse(sizes<10,red,blue),xlab="Separate log intercept, fixed slope",
+     ylab="Partial pooling")
+abline(0,1,lty=2)
+abline(h=mean(post$b_Intercept),col=green,lty=3,lwd=2)
+text(u0,partial_log,labels=1:10,pos=3,cex=.75)
+```
+
+Short transects are red. The diagonal marks no change. The horizontal line is the common log intercept. Find a short transect whose estimate barely moves.
+
+## What if transect 11 has no data?
+
+Three questions at the same temperature require three predictions.
+
+1. An existing transect with a known identity.
+2. A hypothetical transect with $u=0$.
+3. A randomly selected new transect whose effect we haven't observed.
+
+. . .
+
+Will questions 2 and 3 have the same expected count after exponentiation?
+
+## The typical transect and the population mean
+
+With $u\sim\mathrm{Normal}(0,\sigma_u^2)$ and $x=0$,
+
+$$
+\mathrm E_u[\exp(\alpha+u)]
+=\exp(\alpha+\sigma_u^2/2).
+$$
+
+```{r}
+typical <- exp(post$b_Intercept)
+average <- typical * exp(post$sd_id__Intercept^2 / 2)
+round(rbind(typical = summ(typical),
+            population = summ(average)), 1)
+```
+
+Setting `re_formula = NA` in a `brms` prediction sets the random effects to zero. Averaging over them is a separate calculation.
+
+## Predict a count on a new transect
+
+```{r}
+set.seed(602)
+new_u <- rnorm(nrow(post), 0, post$sd_id__Intercept)
+new_mean <- exp(post$b_Intercept + new_u)
+new_count <- rpois(length(new_mean), new_mean)
+round(rbind(new_mean = summ(new_mean),
+            new_count = summ(new_count)), 1)
+```
+
+For five points on the **same new transect**, would you generate five independent random intercepts for each posterior draw?
+
+# Inside the model with JAGS
+
+## Two loops, two levels
+
+```{r}
+library(rjags)
+code <- "model {
+  for (i in 1:N) {
+    count[i] ~ dpois(lambda[i])
+    log(lambda[i]) <- alpha[id[i]] + b*x[i]
+  }
+  for (k in 1:J) {
+    alpha[k] ~ dnorm(a, pow(s, -2))
+  }
+  a ~ dnorm(0, 1 / pow(1.5, 2))
+  b ~ dnorm(0, 1 / pow(1.5, 2))
+  s ~ dexp(1)
+}"
+```
+
+Point $i$ inherits the intercept of its transect through `alpha[id[i]]`. Where in the code do the transects share information?
+
+## Prepare the indices
+
+```{r}
+inputs <- list(N = nrow(d), J = nlevels(d$id),
+               count = d$count, x = d$x, id = as.integer(d$id))
+initial <- lapply(1:3, function(k) {
+  list(a = 3 + .5*k, b = .1*k, s = .1*k,
+       alpha = rep(3 + .5*k, inputs$J),
+       .RNG.name = "base::Mersenne-Twister",
+       .RNG.seed = 123+k)
+})
+```
+
+JAGS needs consecutive integer indices starting at one. Why would using site labels such as 101, 105 and 203 be risky here?
+
+## Fit the model
+
+```{r}
+con <- textConnection(code)
+jm <- jags.model(con, inputs, inits = initial,
+                 n.chains = 3, quiet = TRUE)
+close(con)
+update(jm, 3000, progress.bar = "none")
+out <- coda.samples(jm, c("a","b","s"), 15000,
+                    progress.bar = "none")
+```
+
+The shared slope and the transect intercepts can be strongly correlated. Compare the effective sample sizes before pooling draws.
+
+## Check the JAGS draws
+
+```{r}
+jdiag <- function(v) {
+  z <- sapply(out, function(m) as.numeric(m[,v]))
+  c(Rhat = posterior::rhat(z),
+    bulk = posterior::ess_bulk(z),
+    tail = posterior::ess_tail(z))
+}
+round(t(sapply(c("a","b","s"), jdiag)), 3)
+```
+
+Which parameter would you monitor most closely if you ran a shorter chain?
+
+## A frequentist comparison
+
+```{r}
+freq <- lme4::glmer(count ~ x + (1 | id), data = d,
+                    family = poisson())
+lme4::fixef(freq)
+lme4::VarCorr(freq)
+```
+
+The formula is familiar. Here we estimate the parameters by approximate maximum likelihood. What might make the estimate of the among-transect SD differ from its Bayesian posterior mean?
+
+## Compare on a common scale
+
+```{r}
+jdraw <- as.matrix(out)
+est <- rbind(
+  truth = c(.2*centre, .2*spread, .3),
+  brms = colMeans(post[key]),
+  JAGS = colMeans(jdraw[,c("a","b","s")]),
+  glmer = c(lme4::fixef(freq),
+            sqrt(lme4::VarCorr(freq)$id[1,1])))
+colnames(est) <- c("Intercept", "Slope_per_SD", "SD")
+round(est, 3)
+```
+
+The truth refers to the population that generated the ten transects. Even perfectly converged chains cannot undo sampling variation.
+
+# Does temperature improve prediction?
+
+## Can the GLMM reproduce our data?
+
+```{r}
+set.seed(601)
+rep_y <- posterior_predict(mix, ndraws = 1000)
+stat <- function(y) {
+  groups <- split(y, d$id)
+  c(between = sd(sapply(groups, mean)),
+    within = mean(sapply(groups, sd)))
+}
+rep_stats <- apply(rep_y, 1, stat)
+round(cbind(observed = stat(d$count),
+            t(apply(rep_stats, 1, quantile, c(.025,.975)))), 2)
+```
+
+These summaries check variation between transect means and average variation within transects. What feature of the data would both miss?
+
+## Remove temperature but keep the grouping
+
+```{r}
+nullfit <- brm(count ~ 1 + (1 | id), data = d,
+           family = poisson(),
+           prior = c(prior(normal(0, 1.5), class = "Intercept"),
+                     prior(exponential(1), class = "sd")),
+           chains = 3, iter = 3000, warmup = 1000,
+           control = list(adapt_delta = .97),
+           seed = 666, refresh = 0)
+```
+
+The two models use the same observations and both include a transect effect. What information about the held-out point will the other points on its transect provide?
+
+## Check both samplers before comparing
+
+```{r}
+divergences <- function(fit) {
+  z <- nuts_params(fit)
+  sum(z$Value[z$Parameter == "divergent__"])
+}
+sapply(list(binary = binary, temp = mix, null = nullfit),
+       divergences)
+round(diagnostics(nullfit, key[c(1,3)]), 3)
+```
+
+Divergences concern sampling. Pareto $k$ concerns the reliability of the leave-one-out approximation. We need to check both.
+
+## Leave out one point at a time
+
+```{r}
+lt <- loo(mix)
+l0 <- loo(nullfit)
+max_k <- function(z) max(loo::pareto_k_values(z))
+round(c(temp = max_k(lt), null = max_k(l0)), 2)
+cmp <- loo::loo_compare(list(temp = lt, null = l0))
+print(cmp)
+```
+
+The temperature model has the better estimated predictive score. The gain of about **4.7** has a paired SE of **3.2**. How confident would you be about its practical value?
+
+## Now leave out an entire transect
+
+If the target is a **new transect**, no counts from it should enter the training data.
+
+```{r}
+#| eval: false
+folds <- as.integer(d$id)
+cv_temp <- kfold(mix, K = 10, folds = folds,
+                 save_fits = TRUE)
+cv_null <- kfold(nullfit, K = 10, folds = folds,
+                 save_fits = TRUE)
+```
+
+This exercise needs 20 refits. Check how predictions integrate over unseen group effects. For a joint score, all points in one held-out transect must share its simulated intercept.
+
+## Which conclusion can we defend?
+
+- **Estimation.** The fitted relationship is positive in these simulated data.
+- **Prediction.** Moisture was a strong predictor in Chapter 5. Here the gain from temperature is less clear relative to its uncertainty.
+- **Ecology.** A change in the expected count can reflect abundance, availability or detection.
+
+. . .
+
+What additional observations would help separate abundance from detection?
+
+# Your turn at the CEFE
+
+## Seeds and biomass
+
+In the original course we studied the relationship between vegetative biomass and estimated seed production across plant species.
+
+```{r}
+#| eval: false
+plants <- read.csv("dat/VMG.csv", sep = ";")
+head(plants, 3)
+any(plants$NGrTotest %% 1 != 0)
+```
+
+The first plant has an estimated seed production of 52.2. Why should that make you pause before reaching for a Poisson model?
+
+## From transects to species
+
+Assuming positive values and approximately Gaussian residuals on the log scale, try these models.
+
+```{r}
+#| eval: false
+plants$Sp <- factor(plants$Sp)
+plants$z <- as.numeric(scale(log(plants$Vm)))
+m1 <- lm(log(NGrTotest) ~ z, data = plants)
+m2 <- lm(log(NGrTotest) ~ 0 + Sp + z, data = plants)
+m3 <- lme4::lmer(log(NGrTotest) ~ z + (1 | Sp),
+                 data = plants)
+```
+
+Which model estimates a common distribution for species intercepts? Plot the fitted relationships for three species with different sample sizes.
+
+## One step further. Let the slopes vary
+
+```{r}
+#| eval: false
+m4 <- brm(log(NGrTotest) ~ z + (1 + z | Sp),
+          data = plants, family = gaussian(),
+          chains = 3, seed = 666)
+```
+
+What biological hypothesis does the new term express? Before fitting, check the biomass range within each species and choose priors for the group SDs and correlation.
+
+For a new species, which observations should be held out together?
+
+## Before you leave
+
+1. Why use a logit link for individual survival and a log link for counts?
+2. Which parts of our no-pooling model still shared information?
+3. Why is the expected count at $u=0$ different from the mean across new transects?
+4. Which unit would you leave out to predict another watershed?
+
+## Back to the start of the course
+
+We started with **19 survivors out of 57**.
+
+We can now ask how survival varies with a covariate, model variation among sites, propagate uncertainty to predictions, and check how well the answers generalise.
+
+. . .
+
+Think about your own study. What is one observation? Which observations share something? What would you like to predict next?
+
+## Reading and practice
+
+- [Chapter 6 — Generalized linear (mixed) models](https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/)
+- [Original mixed models lecture](https://github.com/oliviergimenez/bayesian-stats-with-R/blob/master/slides/mixedmodels.Rmd) and [CEFE plant data](https://github.com/oliviergimenez/bayesian-stats-with-R/blob/master/slides/dat/VMG.csv).
+- [Practical 8](https://oliviergimenez.github.io/bayesian-stats-with-R/practicals/practical8.html) and [Practical 9](https://oliviergimenez.github.io/bayesian-stats-with-R/practicals/practical9.html).
+
+The book uses NIMBLE for the explicit hierarchical model. We used JAGS in class, alongside `brms` and `lme4`.

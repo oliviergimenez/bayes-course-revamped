@@ -1,5 +1,6 @@
 ---
-title: "Introduction to Bayesian statistics with R"
+title: "Bayesian statistics with R"
+subtitle: "Using JAGS and brms"
 author: "Olivier Gimenez"
 format: html
 toc: true
@@ -9,26 +10,102 @@ execute:
   freeze: auto
 ---
 
-# Description du cours
+## Welcome!
 
-Blabla.
+::::: columns
+::: {.column width="70%"}
+How do we learn from experience? We start with what we already know, collect new information, and update our knowledge accordingly. Well, that's pretty much what Bayesian statistics is all about!
 
-# Contenu
+In this course, I'll introduce you to Bayesian statistics, with a particular emphasis on applications in ecology. We'll explore the ideas behind the Bayesian approach, see how it differs from frequentist statistics, and get our hands dirty analysing real data with `R`.
 
-- [An introduction to Bayesian inference](slides/motivations.qmd)
-- [The likelihood](slides/likelihood.qmd)
-- [Analyses by hand](slides/example.qmd)
-- [A detour with priors](slides/priors.qmd)
-- [Markov chains Monte Carlo (MCMC)](slides/mcmc.qmd)
-- [Bayesian analyses in R with JAGS](slides/jagsbrms.qmd)
-- [Contrast scientific hypotheses with model selection](slides/modelselection.qmd)
-- [Heterogeneity and multilevel models (aka mixed models)](slides/mixedmodels.qmd)
-- [Conclusions](slides/conclusions.qmd)
+We'll do a bit of maths, quite a bit of coding, and hopefully have some fun along the way.
 
-# Organisation du cours
+This course is based on my book [*Introduction to Bayesian Statistics with R*](https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/), which is freely available online. A [French edition](https://oliviergimenez.github.io/statistique-bayes-quae/) is also available.
+:::
 
-Blabla.
+::: {.column width="30%"}
+[![](slides/img/cover.png){width="90%"}](https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/)
+:::
+:::::
 
-<!-- ## Additional versions -->
+<div style="clear: both;"></div>
 
-<!-- [Practicals, scripts and recordings](https://oliviergimenez.github.io/bayesian-stats-with-R/) -->
+## Why learn Bayesian statistics?
+
+There are several reasons why you might want to add Bayesian statistics to your statistical toolbox.
+
+- **An intuitive interpretation of probability.** You can directly address questions such as *What is the probability that a population is declining?*
+- **Making use of existing knowledge.** You can incorporate information from previous studies or expert knowledge into your analyses.
+- **Flexibility.** You can tackle complex ecological problems involving missing data, imperfect detection, individual heterogeneity or multiple sources of information.
+- **Quantifying uncertainty.** You can readily propagate uncertainty from model parameters to predictions and ultimately to decisions.
+
+## What will you learn?
+
+By the end of this course, you should be able to:
+
+- Understand the basic principles of Bayesian inference.
+- Explain the differences between Bayesian and frequentist approaches.
+- Understand how Markov chain Monte Carlo (MCMC) methods work and assess convergence.
+- Critically read the Methods and Results sections of scientific papers using Bayesian statistics.
+- Build, fit and interpret your own Bayesian models in `R` using `JAGS` and `brms`.
+
+## Course content
+
+The course follows the structure of the book, with seven chapters.
+
+1. [The Bayesian approach](slides/01-principles.qmd)
+2. [Markov chain Monte Carlo (MCMC) methods](slides/02-mcmc.qmd)
+3. [Practical implementation with JAGS and brms](slides/03-implementation.qmd)
+4. [Prior distributions](slides/04-priors.qmd)
+5. [Regression and model comparison](slides/05-regression.qmd)
+6. [Generalized linear (mixed) models](slides/06-glms.qmd)
+7. [Conclusions](slides/07-conclusions.qmd)
+
+## How is the course organised?
+
+This course is part of the second year of the Master's programme in Biodiversity, Ecology and Evolution at the University of Montpellier, France. I've also taught various versions of this course at workshops and to PhD students through the University of Montpellier's Doctoral College.
+
+Because we learn best by doing, we'll alternate between short lectures and hands-on practicals in `R`. Throughout the course, we'll work with examples drawn from ecological research.
+
+Feel free to interrupt me at any time. Chances are that if you're wondering about something, someone else in the room is wondering about it too!
+
+## Prerequisites
+
+You'll need some basic knowledge of probability and statistics, including probability distributions and linear regression, as well as some familiarity with `R`.
+
+No prior experience with Bayesian statistics or MCMC methods is required.
+
+## Software
+
+We'll use `R` throughout the course, together with two complementary tools for Bayesian analyses:
+
+- `JAGS`, which allows us to explicitly write down our statistical models and understand what goes on under the hood.
+- `brms`, which provides a familiar and convenient formula-based syntax for fitting a wide range of regression models (using Stan).
+
+::: callout-note
+## A small difference from the book
+
+In the book, I use `NIMBLE` and `brms`. For this course, I've opted for `JAGS` instead of `NIMBLE`, mainly because it's easier to install. The underlying statistical principles are the same, and the model syntax is very similar.
+:::
+
+Before the course, please:
+
+1.  Install [R](https://cloud.r-project.org/) and [RStudio](https://posit.co/download/rstudio-desktop/).
+2.  Download and install [JAGS](https://sourceforge.net/projects/mcmc-jags/files/).
+3.  Install the following R packages by running this code in your R console.
+
+``` r
+install.packages(c(
+  "tidyverse", "R2jags", "brms", "posterior",
+  "here", "lme4", "visreg", "lattice", "coda",
+  "bayesplot", "patchwork"
+))
+```
+
+Note that `brms` also requires a working C++ compiler.
+
+## Previous versions of the course
+
+I've been teaching Bayesian statistics for quite a few years now, and the course has evolved considerably over time.
+
+For those interested, the [previous version of the course](https://oliviergimenez.github.io/bayesian-stats-with-R/) is still available, including lecture slides, practicals, R scripts and video recordings.

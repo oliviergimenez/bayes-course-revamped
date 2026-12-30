@@ -1,0 +1,598 @@
+---
+title: "2. MCMC methods"
+subtitle: "Bayesian statistics with R"
+---
+
+```{r}
+#| include: false
+blue <- "#33658A"
+red <- "#C94326"
+green <- "#147C75"
+cols <- c(blue, red, green, "#804988")
+knitr::opts_chunk$set(fig.width = 8, fig.height = 3.5,
+                      fig.align = "center", out.width = "82%",
+                      comment = "#>", collapse = TRUE)
+plot_style <- function() {
+  par(mar = c(3.6, 4, 1, 1), mgp = c(2.2, 0.6, 0),
+      las = 1, bty = "l", col.axis = blue, col.lab = blue)
+}
+```
+
+## We already know the answer. Why simulate?
+
+:::: {.columns}
+::: {.column width="48%"}
+![](img/ragondin2.jpg){width="97%"}
+
+*Lez watershed. Photo by Yann Raulet.*
+:::
+::: {.column width="52%"}
+Of 57 tagged coypus, 19 survived the winter.
+
+With a uniform prior on survival, we obtained
+
+$$\theta\mid y\sim\mathrm{Beta}(20,39).$$
+
+Today we'll use that answer to **test our own sampler**.
+:::
+::::
+
+## What would convince you?
+
+Imagine I send you 10,000 numbers and claim they're draws from the posterior distribution of winter survival.
+
+. . .
+
+- How could you check my claim when you know the answer?
+- What could you still check if you didn't?
+- Would 10,000 draws be enough to estimate a rare event?
+
+# Applying Bayes' theorem
+
+## Where did 20 and 39 come from?
+
+Assume independent outcomes and a common survival probability.
+
+$$Y\mid\theta\sim\mathrm{Binomial}(57,\theta),\quad
+\theta\sim\mathrm{Beta}(1,1).$$
+
+. . .
+
+Add the **19 survivors** to the first shape parameter and the **38 deaths** to the second.
+
+```{r}
+y <- 19
+n <- 57
+a <- 1 + y
+b <- 1 + n - y
+c(mean = a / (a + b), qbeta(c(.025, .975), a, b))
+```
+
+## Let's put the denominator back
+
+$$
+p(\theta\mid y)=
+\frac{p(y\mid\theta)p(\theta)}
+{\int_0^1 p(y\mid u)p(u)\,du}.
+$$
+
+Last time we recognised the shape of the posterior. Suppose we hadn't.
+
+```{r}
+num <- function(theta) {
+  dbinom(y, n, theta) * dbeta(theta, 1, 1)
+}
+den <- integrate(num, 0, 1)$value
+den
+```
+
+## Does numerical integration work?
+
+```{r}
+#| echo: false
+grid <- seq(0, 1, length.out = 501)
+plot_style()
+plot(grid, dbeta(grid, a, b), type = "l", lwd = 3,
+     col = blue, xlab = "Winter survival probability", ylab = "Density")
+j <- seq(1, length(grid), by = 10)
+points(grid[j], num(grid[j]) / den, col = red, pch = 1, lwd = 2)
+legend("topright", c("Exact beta density", "Numerical solution"),
+       col = c(blue, red), lty = c(1, NA), pch = c(NA, 1),
+       lwd = 2, bty = "n")
+```
+
+Each circle is the likelihood times the prior, divided by the area we just computed. The solid line is our answer from Chapter 1.
+
+## Now add a few predictors
+
+Suppose survival depends on age, body mass and winter temperature.
+
+$$\mathrm{logit}(\theta_i)=\alpha+\beta_1 x_{1i}
++\beta_2 x_{2i}+\beta_3 x_{3i}.$$
+
+How many points would a regular grid need with 100 values per coefficient?
+
+. . .
+
+- One parameter gives 100 points.
+- Four parameters give **100 million** points.
+- Ten parameters give $10^{20}$ points.
+
+We need a way to spend more time where the posterior puts most of its mass.
+
+# Monte Carlo
+
+## Could we get away with a sample?
+
+When we know the posterior is beta, R can draw from it directly.
+
+```{r}
+set.seed(666)
+direct <- rbeta(1000, a, b)
+mean(direct)
+quantile(direct, c(.025, .975))
+```
+
+. . .
+
+Replace an expectation with an average and posterior quantiles with sample quantiles. That's the Monte Carlo idea.
+
+## Turn a question into a count
+
+What is the probability that more than half of the population survives?
+
+```{r}
+sum(direct > .5)
+mean(direct > .5)
+pbeta(.5, a, b, lower.tail = FALSE)
+```
+
+A thousand draws sounds like a lot. How many actually tell us about the upper tail beyond 0.5?
+
+## Watch a Monte Carlo estimate settle down
+
+```{r}
+#| echo: false
+plot_style()
+m <- seq_along(direct)
+plot(m, cumsum(direct) / m, type = "l", col = blue,
+     xlab = "Independent draws", ylab = "Running mean", lwd = 2)
+abline(h = a/(a+b), col = red, lty = 2, lwd = 2)
+```
+
+The dashed line is $20/59$. Drawing more values improves our numerical estimate. It doesn't give us any new coypus.
+
+# Markov chains
+
+## What's the weather like in Montpellier?
+
+Let's make up a weather model. Tomorrow's weather depends only on today's weather.
+
+| Today | Sunny tomorrow | Rainy tomorrow |
+|:------|---------------:|---------------:|
+| Sunny | 0.8 | 0.2 |
+| Rainy | 0.9 | 0.1 |
+
+. . .
+
+If it's raining today, what's the probability of sunshine tomorrow? What about the day after tomorrow?
+
+## Two paths to sunshine
+
+Starting from rain, we could see
+
+- rain, then sun, then sun, with probability $0.9\times0.8$,
+- rain, then rain, then sun, with probability $0.1\times0.9$.
+
+```{r}
+P <- matrix(c(.8, .2, .9, .1), 2, byrow = TRUE)
+P %*% P
+```
+
+Read the second row. The probability of sunshine in two days is 0.81.
+
+## How long does today's weather matter?
+
+```{r}
+#| echo: false
+plot_style()
+sun <- matrix(NA_real_, 7, 2)
+M <- diag(2)
+for (i in 1:7) {
+  sun[i, ] <- M[, 1]
+  M <- M %*% P
+}
+matplot(0:6, sun, type = "b", pch = c(16, 1), col = cols[1:2],
+        lwd = 2, xlab = "Days ahead", ylab = "Probability of sunshine")
+abline(h = 9/11, col = green, lty = 3)
+legend("bottomright", c("Sunny today", "Rainy today"),
+       col = cols[1:2], pch = c(16, 1), lty = 1:2, bty = "n")
+```
+
+Both forecasts approach the same distribution. If $s$ is the long-run probability of sunshine, $s=0.8s+0.9(1-s)$, so $s=9/11$.
+
+## Now run the reasoning backwards
+
+**Weather.** We specified the transition probabilities and found the stationary distribution.
+
+. . .
+
+**Bayesian inference.** We know the target distribution up to a constant. Can we design transitions that leave it unchanged?
+
+. . .
+
+If the chain can explore the target and settles into that distribution, averages along the chain estimate posterior expectations.
+
+# The Metropolis algorithm
+
+## A walk through the posterior
+
+Suppose we're at a survival probability of 0.2.
+
+```{r}
+#| echo: false
+plot_style()
+plot(grid, dbeta(grid, a, b), type = "l", lwd = 3, col = blue,
+     xlim = c(.05, .65), xlab = "Winter survival probability",
+     ylab = "Posterior density")
+x <- c(.20, .30, .58)
+points(x, dbeta(x, a, b), pch = 19, col = c(blue, green, red), cex = 1.4)
+text(x, dbeta(x, a, b), c("Current", "A", "B"), pos = 3)
+```
+
+Which move looks more attractive? What would happen if we **only** accepted moves uphill?
+
+## A sampler needs to go downhill too
+
+For a symmetric proposal on the scale we're sampling, let $f$ be the target density on that scale, up to a constant.
+
+$$R=\frac{f(\text{candidate})}{f(\text{current})}.$$
+
+- If $R\geq1$, accept the candidate.
+- If $R<1$, accept with probability $R$.
+- If you reject, **record the current value again**.
+
+. . .
+
+Always going uphill would turn our sampler into a search for a peak.
+
+## Your turn. Where does the chain go?
+
+Start at A. The target heights are $f(A)=4$, $f(B)=8$ and $f(C)=2$. Proposals are symmetric.
+
+| Step | Candidate | Uniform draw |
+|:-----|:----------|-------------:|
+| 1 | B | 0.70 |
+| 2 | C | 0.60 |
+| 3 | C | 0.10 |
+
+. . .
+
+The recorded path is **A, B, B, C**. Both proposals from B to C have acceptance probability $2/8$. The second one gets through.
+
+## Why the denominator disappears
+
+On the probability scale, the ratio of posterior densities is
+
+$$
+\frac{p(\theta^*\mid y)}{p(\theta\mid y)}
+=\frac{p(y\mid\theta^*)p(\theta^*)/p(y)}
+{p(y\mid\theta)p(\theta)/p(y)}.
+$$
+
+The same $p(y)$ appears twice. It cancels.
+
+. . .
+
+We can evaluate the target at two points without integrating over the whole parameter space. We still need to choose **how to propose a move**.
+
+## Keep survival between zero and one
+
+A normal step from 0.02 could take us below zero. Let's walk on the logit scale instead.
+
+$$z=\log\frac{\theta}{1-\theta},\quad
+\theta=\frac{1}{1+\exp(-z)}.$$
+
+```{r}
+qlogis(.2)
+plogis(qlogis(.2))
+```
+
+Propose $z^*=z+\varepsilon$ with $\varepsilon\sim N(0,s^2)$. This proposal is symmetric in $z$.
+
+## Propose a move in R
+
+```{r}
+move <- function(x, away = 1) {
+  logitx <- qlogis(x)
+  plogis(logitx + rnorm(1, 0, away))
+}
+```
+
+The argument `away` controls the size of the steps on the logit scale. What happens when we make it very small?
+
+## Write the target in R
+
+```{r}
+posterior <- function(x, p) {
+  dbinom(x, n, p, log = TRUE) +
+    dbeta(p, 1, 1, log = TRUE)
+}
+```
+
+Using log densities turns a ratio into a difference and helps us work with very small numbers.
+
+## One step of the algorithm
+
+```{r}
+step_once <- function(current, away) {
+  candidate <- move(current, away)
+  log_R <- posterior(y, candidate) - posterior(y, current)
+  if (runif(1) < exp(log_R)) candidate else current
+}
+```
+
+. . .
+
+Why don't we need a separate test for an uphill move?
+
+If $\log R\geq0$, the acceptance ratio is at least one.
+
+## Repeat and store
+
+```{r}
+metropolis <- function(steps, inits = .5, away = 1) {
+  stopifnot(steps >= 2, inits > 0, inits < 1, away > 0)
+  theta <- numeric(steps)
+  theta[1] <- inits
+  for (i in 2:steps) {
+    theta[i] <- step_once(theta[i - 1], away)
+  }
+  theta
+}
+```
+
+The inputs and outputs are on the survival scale. Only the walk itself takes place on the logit scale.
+
+## Our first chain
+
+```{r}
+set.seed(666)
+first <- metropolis(100, inits = .2)
+round(first[1:8], 3)
+```
+
+```{r}
+#| echo: false
+plot_style()
+plot(first, type = "o", pch = 16, cex = .5, col = blue,
+     xlab = "Iteration", ylab = "Winter survival")
+```
+
+Find a rejected move. Why would deleting repeated values change the answer?
+
+# Assessing convergence
+
+## How much of the start should we discard?
+
+```{r}
+#| echo: false
+set.seed(42)
+cold <- metropolis(300, .99, .35)
+plot_style()
+plot(cold, type = "l", col = blue, lwd = 1.6, ylim = c(0, 1),
+     xlab = "Iteration", ylab = "Winter survival")
+abline(h = a/(a+b), col = red, lty = 2)
+```
+
+We deliberately started at 0.99. Which part still looks influenced by that choice? Compare with your neighbour.
+
+## Four chains, four starting values
+
+```{r}
+set.seed(1234)
+starts <- c(.01, .2, .8, .99)
+chains <- sapply(starts, function(p) {
+  metropolis(6000, inits = p, away = .6)
+})
+dim(chains)
+```
+
+One column per chain, one row per iteration. We set the seed **once**, so each chain uses a different sequence of random numbers.
+
+## Do they explore the same region?
+
+```{r}
+#| echo: false
+plot_style()
+par(mfrow = c(1, 2))
+for (idx in list(1:100, 5501:5600)) {
+  matplot(idx, chains[idx, ], type = "l", col = cols, lty = 1,
+          ylim = c(0, 1), xlab = "Iteration", ylab = "Survival")
+}
+```
+
+The first 100 iterations and a later window, on the same vertical scale. Overlap is encouraging. Could all four chains have missed the same region?
+
+## Burn-in and sampling
+
+For this illustration we'll discard the first 1,000 iterations of each chain.
+
+```{r}
+keep <- chains[1001:6000, ]
+round(colMeans(keep), 3)
+```
+
+**Burn-in** reduces the effect of the starting values. There is no universal fraction to discard.
+
+**Sampling** provides the draws we use for inference. Keep the chain labels until you've checked the diagnostics.
+
+## What does R-hat compare?
+
+Imagine two very stable traces, one near 0.2 and another near 0.8. Each chain looks settled on its own.
+
+. . .
+
+The Gelman–Rubin idea is to compare variation **between chains** with variation **within chains**.
+
+Modern $\hat R$ also splits chains to detect drift and uses ranks and folded values to detect differences in location or spread.
+
+## Check the chains in R
+
+```{r}
+#| eval: false
+# Rows are iterations, columns are chains
+posterior::rhat(keep)
+posterior::ess_bulk(keep)
+posterior::ess_tail(keep)
+```
+
+Aim for $\hat R<1.01$ and inspect the traces. A value close to one cannot rule out a mode that all chains missed.
+
+Bulk and tail effective sample sizes tell us how well the centre and tails were explored.
+
+# How long should we run?
+
+## Try three proposal scales
+
+What could go wrong if our steps were **tiny**? What if they were **huge**?
+
+```{r}
+set.seed(666)
+scales <- c(.1, 1, 10)
+walks <- sapply(scales, function(s) {
+  metropolis(3500, inits = .1, away = s)[501:3500]
+})
+round(colMeans(diff(walks) != 0), 2)
+```
+
+These are the fractions of proposed moves accepted. Which chain would you choose?
+
+## Which chain mixes best?
+
+```{r}
+#| echo: false
+panel <- function() {
+  plot_style()
+  par(mfrow = c(1, 3), mar = c(3.7, 3.4, 3.8, .6), cex = .9)
+}
+panel()
+for (i in 1:3) {
+  plot(walks[1:300, i], type = "l", col = cols[i],
+       ylim = c(.1, .6), xlab = "Iteration", ylab = "Survival",
+       main = paste("Proposal SD", scales[i]))
+}
+```
+
+Small steps are easy to accept but slow to travel. Very large steps often leave the chain in the same place. Both can waste iterations.
+
+## How long does a chain remember?
+
+```{r}
+#| echo: false
+panel()
+for (i in 1:3) {
+  acf(walks[, i], lag.max = 40, ylim = c(-.15, 1), ci = 0,
+      col = cols[i], lwd = 2, main = paste("Proposal SD", scales[i]))
+}
+```
+
+At lag $k$ we compare draws $k$ iterations apart. Slow decay means neighbouring draws carry much of the same information.
+
+## Effective sample size
+
+For a stationary chain, a useful approximation for the mean is
+
+$$N_{\mathrm{eff}}\approx
+\frac{N}{1+2\sum_{k=1}^{\infty}\rho_k}.$$
+
+Here $\rho_k$ is the autocorrelation at lag $k$.
+
+. . .
+
+If the denominator is 10, then 3,000 draws give about as much precision for the mean as **300 independent draws**.
+
+## Estimate precision with batches
+
+Split each run into 30 consecutive batches of 100 draws. If the batch means are approximately independent, their variability gives us a rough Monte Carlo standard error.
+
+```{r}
+batch_se <- function(x) {
+  means <- colMeans(matrix(x, nrow = 100))
+  sd(means) / sqrt(length(means))
+}
+se <- apply(walks, 2, batch_se)
+round(rbind(scale = scales, MCSE = se,
+            ESS = apply(walks, 2, var) / se^2), 4)
+```
+
+Batch length matters. Treat these numbers as a comparison of runs, especially when autocorrelation persists.
+
+## Did we recover the right distribution?
+
+```{r}
+#| echo: false
+plot_style()
+hist(as.vector(keep), breaks = 45, probability = TRUE,
+     col = "#B7DADB", border = "white", main = "", xlim = c(0, .7),
+     xlab = "Winter survival probability", ylab = "Density")
+lines(grid, dbeta(grid, a, b), col = red, lwd = 3)
+legend("topright", "Exact posterior", col = red, lty = 1, lwd = 3, bty = "n")
+```
+
+The histogram combines the four retained chains. The red curve is the exact beta density. Which part of the curve is hardest to check visually?
+
+## Check more than the mean
+
+```{r}
+summ <- function(x) {
+  c(mean(x), quantile(x, c(.025, .975)), mean(x > .5))
+}
+exact <- c(a/(a+b), qbeta(c(.025, .975), a, b),
+           pbeta(.5, a, b, lower.tail = FALSE))
+tab <- rbind(Exact = exact, Direct = summ(direct),
+             MCMC = summ(keep))
+colnames(tab) <- c("Mean", "2.5%", "97.5%", "Pr(>0.5)")
+round(tab, 4)
+```
+
+The direct sample contains 1,000 draws. MCMC uses 20,000 correlated draws. Compare each estimate with the exact answer. Does the difference persist if you run longer?
+
+## Two kinds of uncertainty
+
+**Posterior uncertainty.** How uncertain are we about survival given the data and model?
+
+**Monte Carlo error.** How precisely have we estimated a posterior summary using a finite simulation?
+
+```{r}
+c(posterior_sd = sd(keep),
+  mcse_mean = sd(colMeans(keep)) / sqrt(ncol(keep)))
+```
+
+The second number is a rough estimate from only four independent chain means. Which uncertainty could we reduce by tagging more animals?
+
+## When things go wrong
+
+- **Chains drift or disagree.** Check the data, model code, priors and starting values. Look for weakly identified parameters.
+- **Chains agree but mix slowly.** Try a different proposal scale or parameterisation. Run longer if the chain explores the right distribution.
+- **Diagnostics look fine but the answer looks odd.** Simulate data from the model and try to recover known values. Check the target density and transformations.
+
+## Before you leave
+
+- Why can Metropolis work without computing $p(y)$?
+- Why does a rejected move still contribute to an estimate?
+- Can a chain have a high acceptance rate and a low effective sample size?
+- What would you check before reporting a posterior probability of 0.006?
+
+. . .
+
+We'll let **JAGS** and **brms** do most of the sampling in practice. Checking what comes out is still our job.
+
+## Reading and experiments
+
+- [Chapter 2 of Introduction to Bayesian Statistics with R](https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/)
+- [Interactive MCMC gallery](https://chi-feng.github.io/mcmc-demo/) — try a target with two separated modes.
+- [Original course and recordings](https://oliviergimenez.github.io/bayesian-stats-with-R/)
+- [Vehtari et al. (2021) on rank-normalisation, folding and improved R-hat](https://doi.org/10.1214/20-BA1221)
+
+Try the two-mode example with all chains starting in the same mode. Then spread the starting points across both modes.

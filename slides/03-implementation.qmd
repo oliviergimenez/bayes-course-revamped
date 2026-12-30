@@ -1,0 +1,654 @@
+---
+title: "3. Practical implementation"
+subtitle: "Bayesian statistics with R"
+---
+
+```{r}
+#| include: false
+blue <- "#33658A"
+red <- "#C94326"
+green <- "#147C75"
+cols <- c(blue, red, green)
+knitr::opts_chunk$set(fig.width = 8, fig.height = 3.5,
+                      fig.align = "center", out.width = "82%",
+                      comment = "#>", collapse = TRUE)
+plot_style <- function() {
+  par(mar = c(3.6, 4, 1, 1), mgp = c(2.2, 0.6, 0),
+      las = 1, bty = "l", col.axis = blue, col.lab = blue)
+}
+```
+
+## Two programs, one answer?
+
+:::: {.columns}
+::: {.column width="48%"}
+![](img/ragondin2.jpg){width="97%"}
+
+*Lez watershed. Photo by Yann Raulet.*
+:::
+::: {.column width="52%"}
+Of **57** tagged coypus, **19** survived the winter.
+
+Last time we wrote our own sampler. Today we'll fit the model twice, with JAGS and with `brms`.
+
+How close should the answers be?
+:::
+::::
+
+## What you'll be able to do
+
+- Translate a probability model into JAGS code and an R formula.
+- Inspect the chains before combining draws.
+- Turn a sample of survival probabilities into a sample of life expectancies.
+- Work out whether two analyses use the same prior.
+
+. . .
+
+Then we'll try a new question. Does rainfall help us explain variation in white stork breeding success?
+
+## Before we start
+
+Install [JAGS](https://sourceforge.net/projects/mcmc-jags/files/) separately. For `brms`, you'll also need a C++ toolchain for Stan.
+
+```{r}
+#| eval: false
+install.packages(c("rjags", "coda", "posterior", "brms"))
+```
+
+```{r}
+library(rjags)
+library(brms)
+```
+
+The book uses NIMBLE for the first implementation. In class we'll use JAGS to simplify installation. Both let us write the model in BUGS syntax.
+
+## Write down the model first
+
+$$
+\begin{aligned}
+Y\mid\theta &\sim \mathrm{Binomial}(n,\theta)\\
+\theta &\sim \mathrm{Beta}(1,1).
+\end{aligned}
+$$
+
+We assume independent fates, a common survival probability and no uncertainty about which animals survived.
+
+```{r}
+dat <- data.frame(y = 19L, n = 57L)
+dat
+```
+
+What is observed? Which quantity do we want to estimate?
+
+## Our benchmark
+
+The posterior is $\mathrm{Beta}(20,39)$. Before using either program, let's write down what we expect to see.
+
+```{r}
+exact <- c(mean = 20/59,
+           qbeta(c(.025, .975), 20, 39),
+           below = pbeta(.5, 20, 39))
+round(exact, 4)
+```
+
+If a program reports an estimate near **−0.7**, should we worry?
+
+# JAGS
+
+## Just Another Gibbs Sampler
+
+JAGS was developed by Martyn Plummer. We describe how the observations arise and assign distributions to unknown quantities. JAGS chooses samplers for the model.
+
+We'll use `rjags` to see the individual steps.
+
+1. Write and compile the model.
+2. Let the samplers adapt and discard an initial run.
+3. Monitor the quantities we care about.
+
+## Translate one line at a time
+
+```{r}
+model <- "model {
+  y ~ dbin(theta, n)
+  theta ~ dbeta(1, 1)
+}"
+```
+
+. . .
+
+- In R, `dbinom(y, n, theta)` **evaluates** a probability.
+- In JAGS, `y ~ dbin(theta, n)` **specifies** a distribution.
+- The data tell JAGS that `y` is observed. We leave `theta` unknown.
+
+## Where should the chains start?
+
+```{r}
+initial <- function(p, seed) {
+  list(theta = p, .RNG.name = "base::Mersenne-Twister",
+       .RNG.seed = seed)
+}
+inits <- list(initial(.1, 101), initial(.5, 202),
+              initial(.9, 303))
+```
+
+Why choose three different values if we want the chains to agree?
+
+. . .
+
+We want to check whether the starting point still matters. Each chain also gets its own random number seed.
+
+## Compile and adapt
+
+```{r}
+con <- textConnection(model)
+jm <- jags.model(con, data = as.list(dat),
+                 inits = inits, n.chains = 3,
+                 n.adapt = 1000, quiet = TRUE)
+close(con)
+```
+
+We passed the model as text. A separate model file works too.
+
+Adaptation lets samplers tune their behaviour if needed. These iterations are excluded from our posterior sample.
+
+## Burn in, then monitor
+
+```{r}
+update(jm, n.iter = 300, progress.bar = "none")
+out <- coda.samples(jm, variable.names = "theta",
+                    n.iter = 1700, thin = 1,
+                    progress.bar = "none")
+```
+
+How many values of $\theta$ should we have?
+
+. . .
+
+Three chains, each with 1,700 retained draws. That's **5,100 values**. The effective sample size is another question.
+
+## What's inside the output?
+
+```{r}
+class(out)
+length(out)
+dim(out[[1]])
+head(as.numeric(out[[1]][, "theta"]), 4)
+```
+
+`out[[1]]` selects a chain. The column name selects the parameter.
+
+## Keep the chains separate
+
+```{r}
+theta_j <- sapply(out, function(chain) {
+  as.numeric(chain[, "theta"])
+})
+dim(theta_j)
+round(colMeans(theta_j), 3)
+```
+
+Each column holds a chain, in iteration order. What information would we lose by shuffling all the draws?
+
+## Where would you look for trouble?
+
+```{r}
+#| echo: false
+plot_style()
+par(mfrow = c(1, 2))
+matplot(theta_j[1:150, ], type = "l", lty = 1, col = cols,
+        xlab = "Retained iteration", ylab = "Survival")
+dens <- lapply(1:3, function(i) density(theta_j[,i], from = .1, to = .6))
+matplot(dens[[1]]$x, sapply(dens, function(d) d$y),
+        type = "l", col = cols, lty = 1:3, lwd = 2,
+        xlab = "Survival", ylab = "Density")
+```
+
+Each colour represents one chain. The traces show the first 150 retained draws. The densities use all retained draws.
+
+## Check the diagnostics
+
+```{r}
+diagnose <- function(x) {
+  c(Rhat = posterior::rhat(x),
+    bulk = posterior::ess_bulk(x),
+    tail = posterior::ess_tail(x))
+}
+round(diagnose(theta_j), 3)
+```
+
+Look for agreement between chains and enough precision for your question. Which diagnostic would you focus on for a 97.5th percentile?
+
+## Now combine the draws
+
+```{r}
+describe_theta <- function(x) {
+  c(mean = mean(x), quantile(x, c(.025, .975)),
+    below = mean(x < .5))
+}
+draws_j <- as.vector(theta_j)
+round(rbind(Exact = exact,
+            JAGS = describe_theta(draws_j)), 4)
+```
+
+How would you explain the last column to a field ecologist?
+
+## A visual check against the exact answer
+
+```{r}
+#| echo: false
+plot_style()
+hist(draws_j, probability = TRUE, breaks = 35, main = "",
+     border = "white", col = "#B7DADB", xlim = c(.05, .65),
+     xlab = "Winter survival probability", ylab = "Density")
+curve(dbeta(x, 20, 39), add = TRUE, lwd = 3, col = red)
+legend("topright", "Exact posterior", col = red, lwd = 3, bty = "n")
+```
+
+The histogram comes from JAGS. The line comes from the algebra in Chapter 1. We rarely have this luxury.
+
+# Beyond the fitted parameter
+
+## How long would a coypu live?
+
+Suppose the mortality hazard $h$ is constant over time. Take one winter's duration as our time unit.
+
+$$S(t)=\exp(-ht),\quad \theta=S(1)=\exp(-h).$$
+
+. . .
+
+Under this exponential model, expected remaining lifetime is
+
+$$\lambda=1/h=-1/\log(\theta).$$
+
+Extending a winter hazard to the rest of the year is a strong ecological assumption. We cannot infer annual survival from these data alone.
+
+## Transform each draw
+
+```{r}
+lambda <- -1 / log(draws_j)
+head(cbind(theta = draws_j, lambda), 3)
+mean(lambda)
+quantile(lambda, c(.025, .975))
+```
+
+Each draw of $\lambda$ is a possible **mean lifetime** under our model. To simulate an individual lifetime we'd also need a draw from the exponential distribution.
+
+## Does the order matter?
+
+```{r}
+c(transform_the_mean = -1 / log(mean(draws_j)),
+  mean_of_transforms = mean(-1 / log(draws_j)))
+```
+
+. . .
+
+For a nonlinear transformation $g$, in general
+
+$$g\{\mathrm{E}(\theta\mid y)\}\ne
+\mathrm{E}\{g(\theta)\mid y\}.$$
+
+Which calculation answers our question about posterior mean lifetime?
+
+## What happens to the uncertainty?
+
+```{r}
+#| echo: false
+plot_style()
+par(mfrow = c(1,2))
+hist(draws_j, col = blue, border = "white", main = "",
+     breaks = 30, xlab = "Survival", ylab = "Draws")
+hist(lambda, col = green, border = "white", main = "",
+     breaks = 30, xlab = "Mean lifetime (winter units)", ylab = "Draws")
+```
+
+Both histograms come from the same 5,100 draws. Why does the right-hand tail stretch out?
+
+## Your turn. Ask JAGS to do it
+
+```{r}
+#| eval: false
+model2 <- "model {
+  y ~ dbin(theta, n)
+  theta ~ dbeta(1, 1)
+  lambda <- -1 / log(theta)
+}"
+```
+
+Replace the model, recompile it and monitor `c("theta", "lambda")`.
+
+What's the difference between `~` and `<-` here? Do we need an initial value or a prior for `lambda`?
+
+# A second route with brms
+
+## Start with a familiar formula
+
+```{r}
+fit_glm <- glm(cbind(y, n - y) ~ 1, data = dat,
+               family = binomial())
+coef(fit_glm)
+plogis(coef(fit_glm))
+```
+
+There's our **−0.7**. The intercept is on the log-odds scale. The inverse logit takes us back to a survival probability.
+
+## One observation, two ways to write it
+
+For `glm`, supply the successes and failures.
+
+```r
+cbind(y, n - y) ~ 1
+```
+
+For `brms`, supply the successes and total number of trials.
+
+```r
+y | trials(n) ~ 1
+```
+
+In both cases $\mathrm{logit}(\theta)=\beta_0$. What would happen if we accidentally passed the number of deaths to `trials()`?
+
+## What's the prior on?
+
+JAGS put a uniform prior on $\theta$. In our `brms` model we set a prior on $\beta_0$.
+
+$$\theta=\mathrm{logit}^{-1}(\beta_0).$$
+
+. . .
+
+If $U$ is uniform on $(0,1)$, then $\mathrm{logit}(U)$ has a standard **logistic distribution**.
+
+We can therefore fit the same model by assigning $\beta_0\sim\mathrm{Logistic}(0,1)$.
+
+## Try it with simulated prior draws
+
+```{r}
+set.seed(666)
+p1 <- plogis(rlogis(10000, 0, 1))
+p2 <- plogis(rnorm(10000, 0, 1.5))
+```
+
+```{r}
+#| echo: false
+plot_style()
+par(mfrow = c(1,2), mar = c(3.6, 3.8, 3.5, 1))
+for (i in 1:2) {
+  hist(list(p1,p2)[[i]], breaks = seq(0,1,.05), probability = TRUE,
+       border = "white", col = cols[i], ylim = c(0, 1.5),
+       main = c("Logistic(0, 1)", "Normal(0, 1.5 SD)")[i],
+       xlab = "Survival", ylab = "Density")
+  abline(h = 1, lty = 2)
+}
+```
+
+Both are centred on 0.5. Which puts more mass near zero and one?
+
+## Fit the model with Stan
+
+```{r}
+fit_b <- brm(
+  y | trials(n) ~ 1, data = dat,
+  family = binomial("logit"),
+  prior = prior(logistic(0, 1), class = "Intercept"),
+  chains = 3, iter = 2000, warmup = 300,
+  seed = 666, refresh = 0
+)
+```
+
+`brms` translates the formula into Stan code. Compilation may take a little while.
+
+Here `iter` includes warm-up. How many draws will we keep per chain?
+
+## What did we actually fit?
+
+```{r}
+#| eval: false
+prior_summary(fit_b)
+summary(fit_b)
+```
+
+Read the output in this order.
+
+1. Check the family, link and number of trials in the data.
+2. Check the prior on the intercept.
+3. Look at sampler warnings, $\hat R$ and effective sample sizes.
+4. Interpret the estimates on the right scale.
+
+## Recover the chains
+
+```{r}
+arr <- posterior::as_draws_array(fit_b)
+beta <- arr[, , "b_Intercept", drop = TRUE]
+theta_b <- plogis(as.matrix(beta))
+dim(theta_b)
+round(diagnose(theta_b), 3)
+```
+
+Each row is a retained iteration and each column is a chain. We transformed every draw before summarising survival.
+
+## Look beyond R-hat
+
+```{r}
+nuts <- nuts_params(fit_b)
+sum(nuts$Value[nuts$Parameter == "divergent__"])
+```
+
+Stan uses a different sampling algorithm from JAGS. Divergent transitions are a warning that parts of the posterior may have been explored poorly.
+
+If there are divergences, investigate the model and its parameterisation before trusting the estimates.
+
+## Do both programs agree?
+
+```{r}
+draws_b <- as.vector(theta_b)
+comparison <- rbind(Exact = exact,
+                    JAGS = describe_theta(draws_j),
+                    brms = describe_theta(draws_b))
+colnames(comparison) <- c("Mean", "2.5%", "97.5%", "P(<0.5)")
+round(comparison, 4)
+```
+
+The two samplers target the same posterior. Why would it be surprising to get exactly the same estimates?
+
+## Compare the whole distribution
+
+```{r}
+#| echo: false
+plot_style()
+curve(dbeta(x, 20, 39), from = .1, to = .6, lwd = 3,
+      xlab = "Winter survival probability", ylab = "Density",
+      ylim = c(0, 7.5))
+lines(density(draws_j), col = blue, lty = 2, lwd = 3)
+lines(density(draws_b), col = red, lty = 3, lwd = 3)
+legend("topright", c("Exact", "JAGS", "brms"),
+       col = c("black", blue, red), lty = 1:3, lwd = 3, bty = "n")
+```
+
+The two estimates are smoothed. Small differences can arise from both Monte Carlo variability and the choice of smoothing bandwidth.
+
+## Your turn. Change the prior
+
+Try the normal prior from the book.
+
+```{r}
+#| eval: false
+fit_normal <- update(
+  fit_b, prior = prior(normal(0, 1.5), class = "Intercept"),
+  seed = 666, refresh = 0
+)
+prior_summary(fit_normal)
+```
+
+Predict the direction of the change in mean survival. Would you expect a bigger difference with **one survivor out of three**?
+
+# White storks
+
+## Does rainfall matter?
+
+Our original course dataset contains 23 observations of breeding success, temperature and rainfall.
+
+For this exercise, we interpret `nbchicks` as a count of successful pairs out of `nbpairs` pairs.
+
+**Check the field definition first.** If the response were the total number of chicks and a pair could raise several, what would break in our binomial model?
+
+## Look at the data first
+
+```{r}
+#| echo: false
+nbchicks <- c(151,105,73,107,113,87,77,108,118,122,112,120,122,89,69,71,
+              53,41,53,31,35,14,18)
+
+nbpairs <- c(173,164,103,113,122,112,98,121,132,136,133,137,145,117,
+             90,80,67,54,58,39,42,23,23)
+
+temp <- c(15.1,13.3,15.3,13.3,14.6,15.6,13.1,13.1,15.0,11.7,15.3,14.4,
+          14.4,12.7,11.7,11.9,15.9,13.4,14.0,13.9,12.9,15.1,13.0)
+
+rain <- c(67,52,88,61,32,36,72,43,92,32,86,28,57,55,66,26,28,96,48,90,86,
+           78,87)
+
+plot_style()
+par(mfrow = c(1,2))
+for (i in 1:2) {
+  plot(list(temp,rain)[[i]], nbchicks/nbpairs,
+       xlab = c("Temperature", "Rainfall")[i],
+       ylab = "Proportion successful", pch = 21,
+       cex = sqrt(nbpairs/40), bg = "#A6D7CF", col = blue)
+}
+```
+
+Larger circles represent more breeding pairs. Should observations with 23 and 173 pairs carry the same weight?
+
+## Prepare the covariates
+
+```{r}
+storks <- list(N = length(nbpairs), y = nbchicks,
+               n = nbpairs, Tz = as.numeric(scale(temp)),
+               Rz = as.numeric(scale(rain)))
+stopifnot(all(storks$y <= storks$n))
+```
+
+$$\mathrm{logit}(p_i)=\alpha+\beta_T T_i^*+\beta_R R_i^*.$$
+
+What does the intercept mean now? How would you interpret a one-unit change in standardised rainfall?
+
+## Extend the JAGS model
+
+```{r}
+reg <- "model {
+  for (i in 1:N) {
+    y[i] ~ dbin(p[i], n[i])
+    logit(p[i]) <- a + bT * Tz[i] + bR * Rz[i]
+  }
+  a  ~ dnorm(0, tau)
+  bT ~ dnorm(0, tau)
+  bR ~ dnorm(0, tau)
+  tau <- 1 / (1.5 * 1.5)
+}"
+```
+
+In JAGS the second argument of `dnorm` is the **precision**. What standard deviation does this give each coefficient?
+
+## Sample the regression coefficients
+
+```{r}
+seeds <- lapply(inits, function(x) x[c(".RNG.name",
+                                       ".RNG.seed")])
+con <- textConnection(reg)
+js <- jags.model(con, storks, inits = seeds,
+                 n.chains = 3, quiet = TRUE)
+close(con)
+update(js, 1000, progress.bar = "none")
+coefs <- coda.samples(js, c("a", "bT", "bR"),
+                      4000, progress.bar = "none")
+```
+
+We monitor all three coefficients together. Why will we need to keep them paired?
+
+## Check each coefficient
+
+```{r}
+by_chain <- function(name) {
+  sapply(coefs, function(x) as.numeric(x[, name]))
+}
+round(sapply(c("a", "bT", "bR"), function(name) {
+  diagnose(by_chain(name))
+}), 2)
+```
+
+```{r}
+#| eval: false
+coda::traceplot(coefs)
+```
+
+Look at all three traces before moving on.
+
+## What's the probability of a negative slope?
+
+```{r}
+d <- as.matrix(coefs)
+round(colMeans(d[, c("bT", "bR")] < 0), 3)
+round(apply(d, 2, quantile, c(.025, .5, .975)), 3)
+```
+
+A negative rainfall slope means that at the same temperature, wetter conditions are associated with lower breeding success under this model.
+
+## Translate log odds into breeding success
+
+Compare average rainfall with rainfall one standard deviation above average. Hold temperature at its mean.
+
+```{r}
+p_avg <- plogis(d[, "a"])
+p_wet <- plogis(d[, "a"] + d[, "bR"])
+change <- 100 * (p_wet - p_avg)
+round(quantile(change, c(.025, .5, .975)), 1)
+```
+
+These are **percentage points**. Pairing coefficients from the same draw preserves their posterior dependence.
+
+## What would you tell a colleague?
+
+```{r}
+#| echo: false
+plot_style()
+hist(change, breaks = 45, col = blue, border = "white",
+     xlab = "Change in breeding success (percentage points)",
+     xlim = range(change, 0), main = "", ylab = "Draws")
+abline(v = 0, lwd = 2, col = red, lty = 2)
+```
+
+Give a one-sentence interpretation with a typical change, an interval and the comparison being made. What would you need to claim a causal effect?
+
+## Your turn. Fit the stork model in brms
+
+```{r}
+#| eval: false
+birds <- as.data.frame(storks[c("y", "n", "Tz", "Rz")])
+fit_storks <- brm(
+  y | trials(n) ~ Tz + Rz, data = birds,
+  family = binomial(),
+  prior = c(prior(normal(0, 1.5), class = "Intercept"),
+            prior(normal(0, 1.5), class = "b")),
+  chains = 3, seed = 666, refresh = 0
+)
+```
+
+Recreate the comparison between wet and average conditions. Which columns of the draws do you need?
+
+## Before you leave
+
+1. Why did we use a logistic prior to reproduce a uniform prior?
+2. When is it safe to combine chains?
+3. Why might the mean of a transformation differ from the transformation of a mean?
+4. Which assumptions would you revisit before using the stork model to make predictions?
+
+. . .
+
+Next we'll look more closely at how to choose priors and check what they imply.
+
+## Reading and practice
+
+- [Chapter 3 of Introduction to Bayesian Statistics with R](https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/) — the book uses NIMBLE and brms.
+- [JAGS](https://mcmc-jags.sourceforge.io/) and [brms](https://paulbuerkner.com/brms/).
+- [Practical 5](https://oliviergimenez.github.io/bayesian-stats-with-R/practicals/practical5.html) and [Practical 6](https://oliviergimenez.github.io/bayesian-stats-with-R/practicals/practical6.html) from the original course.
+
+The white stork data come from the [original JAGS and brms lecture](https://github.com/oliviergimenez/bayesian-stats-with-R/blob/master/slides/jagsbrms.Rmd).
