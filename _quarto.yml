@@ -6,7 +6,7 @@ project:
     - slides/*.qmd
 
 website:
-  title: "Introduction to Bayesian statistics with R"
+  title: "Bayesian statistics with R"
   navbar:
     right:
       - href: index.qmd
@@ -18,24 +18,32 @@ website:
       # - text: "References "
       #   menu: 
       #     - text: Lecture        
-      #       href: references_statspat.qmd
+      #       href: slides/references_bayestats.qmd
       - text: "Lectures"
         menu: 
-          - href: slides/motivations.qmd
-          - href: slides/likelihood.qmd
-          - href: slides/example.qmd
-          - href: slides/mcmc.qmd
-          - href: slides/modelselection.qmd
-          - href: slides/mixedmodels.qmd
-          - href: slides/conclusions.qmd
-      #     - text: "---"
-      #     - text: "PDF"
-      #     - text: "Introduction (PDF)"
-      #       href: 01_intro.pdf
-      #     - text: "Krigeage (PDF)"
-      #       href: 02_krigeage.pdf
-      #     - text: "Modèles sur grille (PDF)"
-      #       href: 03_lattice.pdf
+          - href: slides/01-principles.qmd
+          - href: slides/02-mcmc.qmd
+          - href: slides/03-implementation.qmd
+          - href: slides/04-priors.qmd
+          - href: slides/05-regression.qmd
+          - href: slides/06-glms.qmd
+          - href: slides/07-conclusions.qmd
+          - text: "---"
+          - text: "PDF"
+          - text: "The Bayesian approach (PDF)"
+            href: slides/01-principles.pdf
+          - text: "Markov chain Monte Carlo (MCMC) methods (PDF)"
+          - href: slides/02-mcmc.pdf
+          - text: "Practical implementation with JAGS and brms (PDF)"
+          - href: slides/03-implementation.pdf
+          - text: "Prior distributions (PDF)"
+          - href: slides/04-priors.pdf
+          - text: "Regression and model comparison (PDF)"
+          - href: slides/05-regression.pdf
+          - text: "Generalized linear (mixed) models (PDF)"
+          - href: slides/06-glms.pdf
+          - text: "Conclusions (PDF)"
+          - href: slides/07-conclusions.pdf
       # 
       # - text: "Practicals"
       #   menu: 
