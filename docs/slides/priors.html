@@ -7,8 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Olivier Gimenez">
+<meta name="dcterms.date" content="2026-12-30">
 
-<title>4. A detour with priors – Introduction to Bayesian statistics with R</title>
+<title>A detour with priors – Introduction to Bayesian statistics with R</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -141,7 +142,6 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="styles.css">
 </head>
 
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -182,8 +182,32 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-lectures">    
         <li>
-    <a class="dropdown-item" href="../motivations.qmd">
- <span class="dropdown-text"></span></a>
+    <a class="dropdown-item" href="../slides/motivations.html">
+ <span class="dropdown-text">An introduction to Bayesian inference</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/likelihood.html">
+ <span class="dropdown-text">The likelihood</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/example.html">
+ <span class="dropdown-text">Analyses by hand</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/mcmc.html">
+ <span class="dropdown-text">Markov chains Monte Carlo (MCMC)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/modelselection.html">
+ <span class="dropdown-text">Contrast scientific hypotheses with model selection</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/mixedmodels.html">
+ <span class="dropdown-text">Heterogeneity and multilevel models (aka mixed models)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/conclusions.html">
+ <span class="dropdown-text">Conclusions</span></a>
   </li>  
     </ul>
   </li>
@@ -244,28 +268,43 @@ window.Quarto = {
   </ul></li>
   <li><a href="#your-turn-practical-4" id="toc-your-turn-practical-4" class="nav-link" data-scroll-target="#your-turn-practical-4">Your turn: Practical 4</a></li>
   </ul>
-</nav>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="priors.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="priors.pdf"><i class="bi bi-file-pdf"></i>Beamer (mpe)</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">4. A detour with priors</h1>
-<p class="subtitle lead">Bayesian statistics with R</p>
+<h1 class="title">A detour with priors</h1>
 </div>
 
 
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Author</div>
+  <div class="quarto-title-meta-heading">Affiliations</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Olivier Gimenez <a href="mailto:olivier.gimenez@cefe.cnrs.fr" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            CNRS - UMR CEFE
+          </p>
+        <p class="affiliation">
+            https://oliviergimenez.github.io/bayes-course-revamped/
+          </p>
+      </div>
+  </div>
 
 <div class="quarto-title-meta">
 
+      
     <div>
-    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-             <p>Olivier Gimenez </p>
-          </div>
+      <p class="date">December 30, 2026</p>
+    </div>
   </div>
-    
   
     
   </div>
@@ -283,7 +322,7 @@ window.Quarto = {
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="priors_files/figure-revealjs/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="1023"></p>
+<p><img src="priors_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="1023"></p>
 </figure>
 </div>
 </div>
@@ -295,7 +334,7 @@ window.Quarto = {
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="priors_files/figure-revealjs/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="1023"></p>
+<p><img src="priors_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="1023"></p>
 </figure>
 </div>
 </div>
@@ -307,7 +346,7 @@ window.Quarto = {
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="priors_files/figure-revealjs/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="1023"></p>
+<p><img src="priors_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="1023"></p>
 </figure>
 </div>
 </div>
@@ -467,7 +506,7 @@ window.Quarto = {
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
-<p><img src="priors_files/figure-revealjs/unnamed-chunk-7-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" width="288"></p>
+<p><img src="priors_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" width="288"></p>
 </figure>
 </div>
 </div>
@@ -478,7 +517,7 @@ window.Quarto = {
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
-<p><img src="priors_files/figure-revealjs/unnamed-chunk-8-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" width="288"></p>
+<p><img src="priors_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" width="288"></p>
 </figure>
 </div>
 </div>
@@ -513,7 +552,7 @@ window.Quarto = {
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="priors_files/figure-revealjs/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="1023"></p>
+<p><img src="priors_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="1023"></p>
 </figure>
 </div>
 </div>
@@ -533,7 +572,7 @@ window.Quarto = {
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="priors_files/figure-revealjs/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="1023"></p>
+<p><img src="priors_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="1023"></p>
 </figure>
 </div>
 </div>
@@ -557,44 +596,6 @@ window.Quarto = {
 </section>
 
 </main> <!-- /main -->
-
-<script>
-  // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-  // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-  // slide changes (different for each slide format).
-  (function () {
-    // dispatch for htmlwidgets
-    function fireSlideEnter() {
-      const event = window.document.createEvent("Event");
-      event.initEvent("slideenter", true, true);
-      window.document.dispatchEvent(event);
-    }
-
-    function fireSlideChanged(previousSlide, currentSlide) {
-      fireSlideEnter();
-
-      // dispatch for shiny
-      if (window.jQuery) {
-        if (previousSlide) {
-          window.jQuery(previousSlide).trigger("hidden");
-        }
-        if (currentSlide) {
-          window.jQuery(currentSlide).trigger("shown");
-        }
-      }
-    }
-
-    // hookup for slidy
-    if (window.w3c_slidy) {
-      window.w3c_slidy.add_observer(function (slide_num) {
-        // slide_num starts at position 1
-        fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-      });
-    }
-
-  })();
-</script>
-
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

@@ -6,7 +6,7 @@ author:
       - CNRS - UMR CEFE
     email: olivier.gimenez@cefe.cnrs.fr
 date: "Last updated on `r format(Sys.time(), '%d %B, %Y')`"
-institute: https://marieetienne.github.io/statspat
+institute: https://oliviergimenez.github.io/bayes-course-revamped/
 execute:
   freeze: true
 editor:

@@ -1,7 +1,33 @@
 ---
-title: "1. An introduction to Bayesian inference"
-subtitle: "Bayesian statistics with R"
-author: Olivier Gimenez
+title: "An introduction to Bayesian inference"
+author:
+  - name: Olivier Gimenez
+    affiliation:
+      - CNRS - UMR CEFE
+    email: olivier.gimenez@cefe.cnrs.fr
+date: "Last updated on `r format(Sys.time(), '%d %B, %Y')`"
+institute: https://oliviergimenez.github.io/bayes-course-revamped/
+execute:
+  freeze: true
+editor:
+  markdown:
+    wrap: 72
+    canonical: true
+format:
+  revealjs:
+    css: mpe_pres_revealjs.css
+    theme: [default]
+    width: 1050
+    margin: 0.05
+    slide-number: true
+    slide-level: 2
+    show-slide-number: print
+    menu:
+      useTextContentForMissingTitles: false
+    mathjax: true
+    embed-resources: true
+  mpe-beamer:
+    keep-tex: true
 ---
 
 ```{r setup, include = FALSE}
@@ -26,38 +52,49 @@ theme_set(theme_light(base_size = 16))
 
 ## Credit where credit's due
 
-* Ruth King, Byron Morgan, Steve Brooks (our workshops and [**Bayesian analysis for population ecology** book](https://www.maths.ed.ac.uk/~rking33/Book-website/index.html)).
+- Ruth King, Byron Morgan, Steve Brooks (our workshops and [**Bayesian
+  analysis for population ecology**
+  book](https://www.maths.ed.ac.uk/~rking33/Book-website/index.html)).
 
-* Richard McElreath ([**Statistical rethinking** book and lecture videos](https://github.com/rmcelreath/statrethinking_winter2019)).
+- Richard McElreath ([**Statistical rethinking** book and lecture
+  videos](https://github.com/rmcelreath/statrethinking_winter2019)).
 
-* Jim Albert and Jingchen Hu ([**Probability and Bayesian modelling** book](https://bayesball.github.io/BOOK/probability-a-measurement-of-uncertainty.html)).
+- Jim Albert and Jingchen Hu ([**Probability and Bayesian modelling**
+  book](https://bayesball.github.io/BOOK/probability-a-measurement-of-uncertainty.html)).
 
-* Materials shared by [**Tristan Marh**](https://www.tjmahr.com/), [**Jason Matthiopoulos**](https://www.gla.ac.uk/researchinstitutes/bahcm/staff/jasonmatthiopoulos/), [**Francisco Rodriguez Sanchez**](https://frodriguezsanchez.net/), [**Kerrie Mengersen**](https://staff.qut.edu.au/staff/k.mengersen) and [**Mark Lai**](https://quantscience.rbind.io/).
+- Materials shared by [**Tristan Marh**](https://www.tjmahr.com/),
+  [**Jason
+  Matthiopoulos**](https://www.gla.ac.uk/researchinstitutes/bahcm/staff/jasonmatthiopoulos/),
+  [**Francisco Rodriguez Sanchez**](https://frodriguezsanchez.net/),
+  [**Kerrie Mengersen**](https://staff.qut.edu.au/staff/k.mengersen) and
+  [**Mark Lai**](https://quantscience.rbind.io/).
 
 ## Slides, code and data
 
-* All material prepared with `R`.
-* Quarto used to write reproducible material.
-* Dedicated website [**https://oliviergimenez.github.io/bayesian-stats-with-R/**](https://oliviergimenez.github.io/bayesian-stats-with-R/).
+- All material prepared with `R`.
+- Quarto used to write reproducible material.
+- Dedicated website
+  [**https://oliviergimenez.github.io/bayesian-stats-with-R/**](https://oliviergimenez.github.io/bayesian-stats-with-R/).
 
 ## Objectives
 
-* Try and demystify Bayesian statistics, and what we call MCMC.
-* Make the difference between Bayesian and Frequentist analyses.
-* Understand the Methods section of ecological papers doing Bayesian stuff.
-* Run Bayesian analyses, safely hopefully.
+- Try and demystify Bayesian statistics, and what we call MCMC.
+- Make the difference between Bayesian and Frequentist analyses.
+- Understand the Methods section of ecological papers doing Bayesian
+  stuff.
+- Run Bayesian analyses, safely hopefully.
 
 ## What is on our plate?
 
-1. An introduction to Bayesian inference
-2. The likelihood
-3. Bayesian analyses by hand
-4. A detour to explore priors
-5. Markov chains Monte Carlo methods (MCMC)
-6. Bayesian analyses in `R` with `Jags` and `brms`
-7. Contrast scientific hypotheses with model selection
-8. Heterogeneity and multilevel models (aka mixed models)
-9. Conclusions
+1.  An introduction to Bayesian inference
+2.  The likelihood
+3.  Bayesian analyses by hand
+4.  A detour to explore priors
+5.  Markov chains Monte Carlo methods (MCMC)
+6.  Bayesian analyses in `R` with `Jags` and `brms`
+7.  Contrast scientific hypotheses with model selection
+8.  Heterogeneity and multilevel models (aka mixed models)
+9.  Conclusions
 
 # Further reading
 
@@ -65,7 +102,7 @@ theme_set(theme_light(base_size = 16))
 knitr::include_graphics('img/ten-tips.png')
 ```
 
----
+------------------------------------------------------------------------
 
 ```{r, fig.align = 'center', echo = FALSE, out.width = '30%'}
 knitr::include_graphics('img/kerykellner.jpg')
@@ -73,7 +110,7 @@ knitr::include_graphics('img/kerykellner.jpg')
 
 <https://www.elsevier.com/books-and-journals/book-companion/9780443137150>
 
----
+------------------------------------------------------------------------
 
 ```{r, fig.align = 'center', echo = FALSE, out.width = '30%'}
 knitr::include_graphics('img/kruschke.jpg')
@@ -81,7 +118,7 @@ knitr::include_graphics('img/kruschke.jpg')
 
 <https://sites.google.com/site/doingbayesiandataanalysis/>
 
----
+------------------------------------------------------------------------
 
 ```{r, fig.align = 'center', echo = FALSE, out.width = '30%'}
 knitr::include_graphics('img/bayesrules.jpeg')
@@ -89,7 +126,7 @@ knitr::include_graphics('img/bayesrules.jpeg')
 
 <https://www.bayesrulesbook.com/>
 
----
+------------------------------------------------------------------------
 
 ```{r, fig.align = 'center', echo = FALSE, out.width = '30%'}
 knitr::include_graphics('img/gelmanhill.png')
@@ -97,7 +134,7 @@ knitr::include_graphics('img/gelmanhill.png')
 
 <https://sites.stat.columbia.edu/gelman/arm/>
 
----
+------------------------------------------------------------------------
 
 ```{r, fig.align = 'center', echo = FALSE, out.width = '30%'}
 knitr::include_graphics('img/mcelreath.png')
@@ -105,7 +142,7 @@ knitr::include_graphics('img/mcelreath.png')
 
 <https://xcelab.net/rm/>
 
----
+------------------------------------------------------------------------
 
 ```{r, fig.align = 'center', echo = FALSE, out.width = '30%'}
 knitr::include_graphics('img/couverture.png')
@@ -113,7 +150,7 @@ knitr::include_graphics('img/couverture.png')
 
 <https://oliviergimenez.github.io/statistique-bayes-quae/>
 
----
+------------------------------------------------------------------------
 
 ```{r, fig.align = 'center', echo = FALSE, out.width = '30%'}
 knitr::include_graphics('img/cover.png')
@@ -123,54 +160,58 @@ knitr::include_graphics('img/cover.png')
 
 # What is Bayesian inference?
 
----
+------------------------------------------------------------------------
 
 ![](img/amazing-thomas-bayes-illustration.jpg)
 
 ## A reminder on conditional probabilities
 
-::: {.incremental}
+::: incremental
 - $\Pr(A \mid B)$: Probability of A given B
 
-- The ordering matters: $\Pr(A \mid B)$ is not the same as $\Pr(B \mid A)$.
+- The ordering matters: $\Pr(A \mid B)$ is not the same as
+  $\Pr(B \mid A)$.
 
 - $\Pr(A \mid B) = \displaystyle{\frac{\Pr(A \text{ and } B)}{\Pr(B)}}$
 :::
 
----
+------------------------------------------------------------------------
 
 ![](img/how_to_cure_vampires.jpg)
 
 ## Screening for vampirism
 
-::: {.incremental}
-- The chance of the  test being positive given you are a vampire is $\Pr(+|\text{vampire}) = 0.90$ (**sensitivity**).
+::: incremental
+- The chance of the test being positive given you are a vampire is
+  $\Pr(+|\text{vampire}) = 0.90$ (**sensitivity**).
 
-- The chance of a negative test given you are mortal is $\Pr(-|\text{mortal}) = 0.95$ (**specificity**).
+- The chance of a negative test given you are mortal is
+  $\Pr(-|\text{mortal}) = 0.95$ (**specificity**).
 :::
 
 ## What is the question?
 
-::: {.incremental}
-- From the perspective of the test: Given a person is a vampire, what is the probability that the test is positive? $\Pr(+|\text{vampire}) = 0.90$.
+::: incremental
+- From the perspective of the test: Given a person is a vampire, what is
+  the probability that the test is positive?
+  $\Pr(+|\text{vampire}) = 0.90$.
 
-- From the perspective of a person: Given that the test is positive, what is the probability that this person is a vampire? $\Pr(\text{vampire}|+) = \; ?$
+- From the perspective of a person: Given that the test is positive,
+  what is the probability that this person is a vampire?
+  $\Pr(\text{vampire}|+) = \; ?$
 
-- Assume that vampires are rare, and represent only $0.1\%$ of the population. This means that $\Pr(\text{vampire}) = 0.001$.
+- Assume that vampires are rare, and represent only $0.1\%$ of the
+  population. This means that $\Pr(\text{vampire}) = 0.001$.
 :::
 
 ## What is the answer? Bayes' theorem to the rescue!
 
-:::: {.columns}
-
+::::: columns
 ::: {.column width="50%"}
-
 ![](img/binary_covid.png)
-
 :::
 
 ::: {.column width="50%"}
-
 - $\Pr(\text{vampire}|+) = \displaystyle{\frac{\Pr(\text{vampire and } +)}{\Pr(+)}}$
 
 . . .
@@ -184,10 +225,8 @@ knitr::include_graphics('img/cover.png')
 . . .
 
 - $\Pr(\text{vampire}|+) = 0.0009/0.05085 = 0.02$
-
 :::
-
-::::
+:::::
 
 . . .
 
@@ -197,38 +236,36 @@ $$\Pr(\text{vampire}|+)= \displaystyle{\frac{ \Pr(+|\text{vampire}) \; \Pr(\text
 
 ## Bayes' theorem
 
-:::: {.columns}
-
+::::: columns
 ::: {.column width="50%"}
+- A theorem about conditional probabilities.
 
-* A theorem about conditional probabilities.
-
-* $\Pr(B \mid A) = \displaystyle{\frac{ \Pr(A \mid B) \; \Pr(B)}{\Pr(A)}}$
-
+- $\Pr(B \mid A) = \displaystyle{\frac{ \Pr(A \mid B) \; \Pr(B)}{\Pr(A)}}$
 :::
 
 ::: {.column width="50%"}
-
 ![](img/bayes_neon.jpeg)
-
 :::
-
-::::
+:::::
 
 ## Bayes' theorem
 
-::: {.incremental}
-- Easy to mess up with letters. Might be easier to remember when written like this:
+::: incremental
+- Easy to mess up with letters. Might be easier to remember when written
+  like this:
 :::
 
 $$ \Pr(\text{hypothesis} \mid \text{data}) = \frac{ \Pr(\text{data} \mid \text{hypothesis}) \; \Pr(\text{hypothesis})}{\Pr(\text{data})} $$
 
-::: {.incremental}
-- The "hypothesis" is typically something unobserved or unknown. It's what you want to learn about using the data. 
+::: incremental
+- The "hypothesis" is typically something unobserved or unknown. It's
+  what you want to learn about using the data.
 
-- For regression models, the "hypothesis" is a parameter (intercept, slopes or error terms).
+- For regression models, the "hypothesis" is a parameter (intercept,
+  slopes or error terms).
 
-- Bayes theorem tells you the probability of the hypothesis given the data.
+- Bayes theorem tells you the probability of the hypothesis given the
+  data.
 :::
 
 ## What is doing science after all?
@@ -239,70 +276,88 @@ $$ \Pr(\text{hypothesis} \mid \text{data}) = \frac{ \Pr(\text{data} \mid \text{h
 
 ## Why is Bayesian statistics not the default?
 
-::: {.incremental}
-- Due to practical problems of implementing the Bayesian approach, and some wars of male statisticians's egos, little advance was made for over two centuries.
+::: incremental
+- Due to practical problems of implementing the Bayesian approach, and
+  some wars of male statisticians's egos, little advance was made for
+  over two centuries.
 
-- Recent advances in computational power coupled with the development of new methodology have led to a great increase in the application of Bayesian methods within the last two decades.
+- Recent advances in computational power coupled with the development of
+  new methodology have led to a great increase in the application of
+  Bayesian methods within the last two decades.
 :::
 
-## Frequentist versus Bayesian	
+## Frequentist versus Bayesian
 
-::: {.incremental}
-- Typical stats problems involve estimating parameter $\theta$ with available data.
+::: incremental
+- Typical stats problems involve estimating parameter $\theta$ with
+  available data.
 
-- The frequentist approach (**maximum likelihood estimation** – MLE) assumes that the parameters are fixed, but have unknown values to be estimated.
+- The frequentist approach (**maximum likelihood estimation** – MLE)
+  assumes that the parameters are fixed, but have unknown values to be
+  estimated.
 
-- Classical estimates generally provide a point estimate of the parameter of interest.
+- Classical estimates generally provide a point estimate of the
+  parameter of interest.
 
-- The Bayesian approach assumes that the parameters are not fixed but have some fixed  unknown distribution - a distribution for the parameter.
+- The Bayesian approach assumes that the parameters are not fixed but
+  have some fixed unknown distribution - a distribution for the
+  parameter.
 :::
 
-## What is the Bayesian approach?	
+## What is the Bayesian approach?
 
-* The approach is based upon the idea that the experimenter begins with some prior beliefs about the system.
+- The approach is based upon the idea that the experimenter begins with
+  some prior beliefs about the system.
 
 . . .
 
-* And then updates these beliefs on the basis of observed data.
+- And then updates these beliefs on the basis of observed data.
 
 . . .
 
-* This updating procedure is based upon the Bayes’ Theorem:
+- This updating procedure is based upon the Bayes’ Theorem:
 
 $$\Pr(A \mid B) = \frac{\Pr(B \mid A) \; \Pr(A)}{\Pr(B)}$$
 
-## What is the Bayesian approach?	
+## What is the Bayesian approach?
 
-* Schematically if $A = \theta$ and $B = \text{data}$, then
+- Schematically if $A = \theta$ and $B = \text{data}$, then
 
 . . .
 
-* The Bayes' theorem
+- The Bayes' theorem
 
 $$\Pr(A \mid B) = \frac{\Pr(B \mid A) \; \Pr(A)}{\Pr(B)}$$
 
 . . .
 
-* Translates into:
+- Translates into:
 
 $$\Pr(\theta \mid \text{data}) = \frac{\Pr(\text{data} \mid \theta) \; \Pr(\theta)}{\Pr(\text{data})}$$
 
-## Bayes' theorem	
+## Bayes' theorem
 
 $${\color{red}{\Pr(\theta \mid \text{data})}} = \frac{\color{blue}{\Pr(\text{data} \mid \theta)} \; \color{green}{\Pr(\theta)}}{\color{orange}{\Pr(\text{data})}}$$
 
 . . .
 
-* [Posterior distribution]{.rouge}: Represents what you know after having seen the data. The basis for inference, a distribution, possibly multivariate if more than one parameter ($\theta$). 
+- [Posterior distribution]{.rouge}: Represents what you know after
+  having seen the data. The basis for inference, a distribution,
+  possibly multivariate if more than one parameter ($\theta$).
 
 . . .
 
-* [Likelihood]{.bleu}: We know that quantity, same as in the MLE approach.
+- [Likelihood]{.bleu}: We know that quantity, same as in the MLE
+  approach.
 
 . . .
 
-* [Prior distribution]{.vert}: Represents what you know before seeing the data. The source of much discussion about the Bayesian approach.
+- [Prior distribution]{.vert}: Represents what you know before seeing
+  the data. The source of much discussion about the Bayesian approach.
 
 . . .
 
-* $\color{orange}{\Pr(\text{data}) = \int \Pr(\text{data} \mid \theta) \;\Pr(\theta) d\theta }$: Possibly high-dimensional integral, difficult if not impossible to calculate. This is one of the reasons why we need simulation (MCMC) methods - more soon.
+- $\color{orange}{\Pr(\text{data}) = \int \Pr(\text{data} \mid \theta) \;\Pr(\theta) d\theta }$:
+  Possibly high-dimensional integral, difficult if not impossible to
+  calculate. This is one of the reasons why we need simulation (MCMC)
+  methods - more soon.

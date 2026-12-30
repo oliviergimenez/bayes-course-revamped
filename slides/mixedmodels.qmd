@@ -1,7 +1,33 @@
 ---
-title: "8. Heterogeneity and multilevel models (aka mixed models)"
-subtitle: "Bayesian statistics with R"
-author: Olivier Gimenez
+title: "Heterogeneity and multilevel models (aka mixed models)"
+author:
+  - name: Olivier Gimenez
+    affiliation:
+      - CNRS - UMR CEFE
+    email: olivier.gimenez@cefe.cnrs.fr
+date: "Last updated on `r format(Sys.time(), '%d %B, %Y')`"
+institute: https://oliviergimenez.github.io/bayes-course-revamped/
+execute:
+  freeze: true
+editor:
+  markdown:
+    wrap: 72
+    canonical: true
+format:
+  revealjs:
+    css: mpe_pres_revealjs.css
+    theme: [default]
+    width: 1050
+    margin: 0.05
+    slide-number: true
+    slide-level: 2
+    show-slide-number: print
+    menu:
+      useTextContentForMissingTitles: false
+    mathjax: true
+    embed-resources: true
+  mpe-beamer:
+    keep-tex: true
 ---
 
 ```{r setup, include = FALSE}
@@ -27,7 +53,7 @@ theme_set(theme_light(base_size = 16))
 
 # What is a Generalized Linear Model (or GLM)?
 
-## Survival of passengers on the Titanic ~ Class
+## Survival of passengers on the Titanic \~ Class
 
 Read `Titanic_long.csv` dataset.
 
@@ -54,37 +80,40 @@ hist(resid(titanic.lm), xlab = 'residuals', main = '')
 
 ## Generalized linear models (GLMs)
 
-* GLMs extend the linear model to scenarios that involve **non-normal error distributions**, hence the term **generalized**
+- GLMs extend the linear model to scenarios that involve **non-normal
+  error distributions**, hence the term **generalized**
 
-* The **mean response** is expressed as a **linear function of the predictors** using a **link function**, hence the term **linear**
+- The **mean response** is expressed as a **linear function of the
+  predictors** using a **link function**, hence the term **linear**
 
 ## Generalized Linear Models
 
-1. **Response variable**
-    + Bernoulli/Binomial: Binary variables 0/1
-    + Poisson: Counts 0, 1, 2, ...
-    + Normal: Real values
-    + etc
-  
-2. **Predictors** (continuous or categorical)
+1.  **Response variable**
 
-3. **Link function**
-    + Gaussian: identity
-    + Binomial: logit
-    + Poisson: log
-    + Type in `?family`
+    - Bernoulli/Binomial: Binary variables 0/1
+    - Poisson: Counts 0, 1, 2, ...
+    - Normal: Real values
+    - etc
 
-## Bernoulli/Binomial distribution (logistic regression) 
+2.  **Predictors** (continuous or categorical)
 
-- Response variable: Yes/No (e.g. dead/alive, male/female, presence/absence)
+3.  **Link function**
 
-- Link function: `logit` 
+    - Gaussian: identity
+    - Binomial: logit
+    - Poisson: log
+    - Type in `?family`
 
-$$
-  \begin{aligned} 
+## Bernoulli/Binomial distribution (logistic regression)
+
+- Response variable: Yes/No (e.g. dead/alive, male/female,
+  presence/absence)
+
+- Link function: `logit`
+
+$$  \begin{aligned} 
   \text{logit}(p) = \ln \left( \dfrac {p} {1-p}\right) \\ 
-  \end{aligned} 
-$$
+  \end{aligned} $$
 
 - Then, if predictor is $x$
 
@@ -94,8 +123,7 @@ $$
   Y_i \sim \text{Bernoulli}(p_i) \\
   \text{logit}(p_i) = a + b \; x_i\\
 p_i = \text{logit}^{-1}(a + b \; x_i) = \dfrac {e^{a+b \; x_i}} {1+e^{a+b \; x_i}} \\
-  \end{aligned}
-$$
+  \end{aligned}$$
 
 ## Poisson distributoin (Poisson regression)
 
@@ -103,32 +131,33 @@ $$
 
 - Link function: `log`
 
-$$
-  \begin{aligned} 
+$$  \begin{aligned} 
   \text{Response} \sim \text{Distribution(Mean Response)} \\
   Y_i \sim \text{Poisson}(\lambda_i) \\
   \log(\lambda_i) = a + b \; x_i \\  
   \lambda_i = e^{a+b \; x_i} \\ 
-  \end{aligned} 
-$$
+  \end{aligned} $$
 
-## Back to survival of Titanic passengers 
+## Back to survival of Titanic passengers
 
 How many passengers traveled in each class?
+
 ```{r,collapse=T}
 tapply(titanic$survived, titanic$class, length)
 ```
 
-## Back to survival of Titanic passengers 
+## Back to survival of Titanic passengers
 
 How many survived?
+
 ```{r,collapse=TRUE}
 tapply(titanic$survived, titanic$class, sum)
 ```
 
-## Back to survival of Titanic passengers 
+## Back to survival of Titanic passengers
 
 What proportion survived in each class?
+
 ```{r,collapse=TRUE}
 as.numeric(tapply(titanic$survived, titanic$class, mean))
 ```
@@ -155,6 +184,7 @@ titanic %>%
 ## Back to survival of Titanic passengers (package `dplyr`)
 
 Arrange passenger survival according to class
+
 ```{r, message=FALSE, collapse=TRUE, size='tinysize',echo=FALSE}
 library(dplyr)
 titanic %>%
@@ -181,32 +211,37 @@ tidy(titanic.glm)
 
 **These estimates are on the logit scale!**
 
-## Interpreting logistic regression outputs 
+## Interpreting logistic regression outputs
 
 Parameter estimates on the logit scale:
+
 ```{r tit_glm_coef, echo=FALSE,collapse=TRUE}
 coef(titanic.glm)
 ```
 
-**We need to back-transform** using the inverse logit function:  
+**We need to back-transform** using the inverse logit function:
+
 ```{r tit_glm_invlogit, collapse=TRUE}
 plogis(coef(titanic.glm)[1]) # crew survival probability
 ```
 
 Looking at the data, the proportion of crew who survived is:
+
 ```{r crew_surv,collapse=TRUE}
 sum(titanic$survived[titanic$class == "crew"]) / 
   nrow(titanic[titanic$class == "crew", ])
 ```
 
-## Probability of survival for 1st class passengers? 
+## Probability of survival for 1st class passengers?
 
 Needs to add intercept (baseline) to the parameter estimate:
+
 ```{r first_surv, collapse=TRUE}
 plogis(coef(titanic.glm)[1] + coef(titanic.glm)[2])
 ```
 
-Again this value matches the data: 
+Again this value matches the data:
+
 ```{r first_surv_data, collapse=TRUE}
 sum(titanic$survived[titanic$class == "first"]) /   
   nrow(titanic[titanic$class == "first", ])
@@ -216,12 +251,15 @@ sum(titanic$survived[titanic$class == "first"]) /
 
 ## What are multilevel models?
 
-::: {.incremental}
+::: incremental
 - Multilevel models include both fixed and random effects.
 
-- Random effects are statistical parameters that attempt to **explain noise caused by clusters** of the population you are trying to model.
+- Random effects are statistical parameters that attempt to **explain
+  noise caused by clusters** of the population you are trying to model.
 
-- A multilevel model assumes that the dataset being analysed consists of **a hierarchy of different populations** whose differences relate to that hierarchy.
+- A multilevel model assumes that the dataset being analysed consists of
+  **a hierarchy of different populations** whose differences relate to
+  that hierarchy.
 
 - Measurement that come **in clusters** or groups.
 
@@ -230,31 +268,33 @@ sum(titanic$survived[titanic$class == "first"]) /
 
 ## Clusters might be:
 
-* Classrooms within schools
-* Students within classrooms
-* Chapters within books
-* Individuals within populations
-* Populations within species
-* Trajectories within individuals
-* Fishes within tanks
-* Frogs within ponds
-* PhD applicants in doctoral schools
-* Nations in continents
-* Sex or age are not clusters per se (if we were to sample again, we would take the same levels, e.g. male/female and young/old)
+- Classrooms within schools
+- Students within classrooms
+- Chapters within books
+- Individuals within populations
+- Populations within species
+- Trajectories within individuals
+- Fishes within tanks
+- Frogs within ponds
+- PhD applicants in doctoral schools
+- Nations in continents
+- Sex or age are not clusters per se (if we were to sample again, we
+  would take the same levels, e.g. male/female and young/old)
 
 ## Why do we need multilevel models?
 
-::: {.incremental}
+::: incremental
 - Model the clustering itself.
 
-- Interested in variance components (environmental vs. genetic variance).
+- Interested in variance components (environmental vs. genetic
+  variance).
 
 - Control for bias due to pseudoreplication (time, space, individual).
 :::
 
 ## McElreath's explanation of multilevel models
 
-::: {.incremental}
+::: incremental
 - Fixed-effect models have amnesia.
 
 - Every new cluster (individual, species, classroom) is a new world.
@@ -265,10 +305,11 @@ sum(titanic$survived[titanic$class == "first"]) /
 
 - Properties of clusters come from a population.
 
-- If previous clusters improve your guess about a new cluster, you want to use pooling.
+- If previous clusters improve your guess about a new cluster, you want
+  to use pooling.
 :::
 
-## Plant experiment in the field at CEFE 
+## Plant experiment in the field at CEFE
 
 ```{r, out.width = '8cm',out.height='6cm',fig.align='center',echo=FALSE}
 knitr::include_graphics("img/pdm.png")
@@ -277,6 +318,7 @@ knitr::include_graphics("img/pdm.png")
 Courtesy of Pr Eleni Kazakou
 
 ## Number of grains per species (cluster) as a function of biomass
+
 ```{r, include=FALSE}
 # On lit le jeu de données à analyser et on le nettoie
 VMG <- read_csv2("dat/VMG.csv") %>%
@@ -301,6 +343,7 @@ nbspecies <- length(levels(Sp)) # ou bien length(unique(species))
 # nombre de mesures
 n <- length(y)
 ```
+
 ```{r, echo=FALSE, fig.align = 'center', out.width = '12cm', out.height='7cm'}
 # graphical representation
 library(lattice)
@@ -311,63 +354,55 @@ xyplot(log(nb_grain) ~ Biomass | Species,data=dat,
 
 ## GLM with complete pooling
 
-$$
-\begin{aligned}
+$$\begin{aligned}
    \text{Y}_i &\sim \text{Distribution(mean}_i\text{)} &\text{[likelihood]} \\
   \text{link(mean)}_i & = \alpha + \beta \; x_{i} &\text{[linear model]} \\
   \alpha &\sim \text{to be determined} &\text{[prior for intercept}] \\ 
   \beta &\sim \text{to be determined} &\text{[prior for slope}] \\ 
-\end{aligned}
-$$
+\end{aligned}$$
 
 **Model with complete pooling. All clusters the same.**
 
 ## GLM with no pooling
 
-$$
-\begin{aligned}
+$$\begin{aligned}
    \text{Y}_i &\sim \text{Distribution(mean}_i\text{)} &\text{[likelihood]} \\
   \text{link(mean)}_i & = \alpha_{\text{CLUSTER}[i]} + \beta \; x_{i} &\text{[linear model]} \\
   \alpha_j &\sim \text{to be determined} &\text{[prior for intercept}] \\ 
   \beta &\sim \text{to be determined} &\text{[prior for slope}] \\ 
-\end{aligned}
-$$
+\end{aligned}$$
 
 **Model with no pooling. All clusters unrelated (fixed effect).**
 
 ## GL**M**M or GLM with partial pooling
 
-$$
-\begin{aligned}
+$$\begin{aligned}
    \text{Y}_i &\sim \text{Distribution(mean}_i\text{)} &\text{[likelihood]} \\
   \text{link(mean)}_i & = \alpha_{\text{CLUSTER}[i]} + \beta \; x_{i} &\text{[linear model]} \\
   \alpha_j &\sim \text{Normal}(\bar{\alpha}, \sigma) &\text{[prior for varying intercepts}] \\ 
   \bar{\alpha} &\sim \text{to be determined} &\text{[prior for population mean}] \\
   \sigma &\sim \text{to be determined} &\text{[prior for standard deviation}] \\ 
   \beta &\sim \text{to be determined} &\text{[prior for slope}] \\ 
-\end{aligned}
-$$
+\end{aligned}$$
 
-**Model with partial pooling. Clusters are somehow related (random effect).**
+**Model with partial pooling. Clusters are somehow related (random
+effect).**
 
 # Back to the plant example
 
 ## Model with complete pooling (all species are the same)
 
-$$
-\begin{aligned}
+$$\begin{aligned}
    \text{nseeds}_i &\sim \text{Normal}(\mu_i,\sigma^2) &\text{[likelihood]} \\
   \mu_i & = \alpha + \beta \; \text{biomass}_{i} &\text{[linear model]} \\
   \alpha &\sim \text{Normal}(0,1000) &\text{[prior for intercept}] \\ 
   \beta &\sim \text{Normal}(0,1000) &\text{[prior for slope}] \\
   \sigma &\sim \text{Uniform}(0,100) &\text{[prior for standard deviation}] \\
-\end{aligned}
-$$
+\end{aligned}$$
 
 ## Read in and manipulate data
 
-::: {.smaller}
-
+::: smaller
 ```{r}
 # read in data
 VMG <- read_csv2("dat/VMG.csv") %>%
@@ -386,13 +421,11 @@ nbspecies <- length(levels(Sp))
 # total nb of measurements 
 n <- length(y)
 ```
-
 :::
 
 ## Specify the model in Jags
 
-::: {.smaller}
-
+::: smaller
 ```{r}
 model <- 
 paste("
@@ -409,7 +442,6 @@ b ~ dnorm(0,0.001)
 ")
 writeLines(model,"code/completepooling.bug")
 ```
-
 :::
 
 ## Prepare ingredients for running Jags
@@ -429,8 +461,7 @@ allom.parameters <- c("a", "b", "sigma.y")
 
 ## Run Jags
 
-::: {.smaller}
-
+::: smaller
 ```{r}
 allom.1 <- jags(allom.data,
                 inits,
@@ -440,17 +471,14 @@ allom.1 <- jags(allom.data,
                 n.chains = 2, 
                 n.burn = 1000)
 ```
-
 :::
 
 ## Display results
 
-::: {.smaller}
-
+::: smaller
 ```{r}
 allom.1
 ```
-
 :::
 
 ## Compare with Frequentist approach
@@ -480,8 +508,7 @@ knitr::include_graphics("img/varyingint.png")
 
 ## Model with partial pooling (all species related in some way)
 
-$$
-\begin{aligned}
+$$\begin{aligned}
    \text{nseeds}_i &\sim \text{Normal}(\mu_i,\sigma^2) &\text{[likelihood]} \\
   \mu_i & = \alpha_{\text{species}[i]} + \beta \; \text{biomass}_{i} &\text{[linear model]} \\
   \alpha_j &\sim \text{Normal}(\bar{\alpha},\sigma_{\alpha}) &\text{[prior for varying intercepts}] \\ 
@@ -489,13 +516,11 @@ $$
   \sigma_{\alpha} &\sim \text{Uniform}(0,100) &\text{[prior for }\sigma_{\alpha}] \\
   \beta &\sim \text{Normal}(0,1000) &\text{[prior for slope}] \\ 
   \sigma &\sim \text{Uniform}(0,100) &\text{[prior for }\sigma] \\
-\end{aligned}
-$$
+\end{aligned}$$
 
 ## Implementation in Jags
 
-::: {.smaller}
-
+::: smaller
 ```{r}
 model <- paste("
 model {
@@ -515,7 +540,6 @@ model {
 }")
 writeLines(model,"code/varint.bug")
 ```
-
 :::
 
 ## Prepare ingredients for running Jags
@@ -536,8 +560,7 @@ allom.parameters <- c("b", "mu.a","sigma.y", "sigma.a")
 
 ## Run Jags
 
-::: {.smaller}
-
+::: smaller
 ```{r}
 allom.2 <- jags(allom.data,
                 inits,
@@ -547,29 +570,24 @@ allom.2 <- jags(allom.data,
                 n.chains = 2, 
                 n.burn = 1000)
 ```
-
 :::
 
 ## Display results
 
-::: {.smaller}
-
+::: smaller
 ```{r}
 allom.2
 ```
-
 :::
 
 ## Compare with Frequentist approach
 
-::: {.smaller}
-
+::: smaller
 ```{r}
 library(lme4)
 freq_lmm <- lmer(y ~ x + (1 | species), allom.data, REML = FALSE)	
 freq_lmm
 ```
-
 :::
 
 ```{r include = FALSE}
@@ -621,20 +639,17 @@ xyplot(y ~ x | Sp, panel=panelfun2,
 
 ## Model with no pooling (all species unrelated)
 
-$$
-\begin{aligned}
+$$\begin{aligned}
    \text{nseeds}_i &\sim \text{Normal}(\mu_i,\sigma^2) &\text{[likelihood]} \\
   \mu_i & = \alpha_{\text{species}[i]} + \beta \; \text{biomass}_{i} &\text{[linear model]} \\
   \alpha_j &\sim \text{Normal}(0,1000) &\text{[prior for intercepts}] \\ 
   \beta &\sim \text{Normal}(0,1000) &\text{[prior for slope}] \\ 
   \sigma &\sim \text{Uniform}(0,100) &\text{[prior for}\sigma] \\
-\end{aligned}
-$$
+\end{aligned}$$
 
 ## Implementation in Jags
 
-::: {.smaller}
-
+::: smaller
 ```{r}
 model <- paste("
 model {
@@ -651,7 +666,6 @@ model {
 }")
 writeLines(model,"code/nopooling.bug")
 ```
-
 :::
 
 ## Prepare ingredients
@@ -694,8 +708,7 @@ writeLines(model,"code/nopooling.bug")
 
 ## Run JAGS
 
-::: {.smaller}
-
+::: smaller
 ```{r include = TRUE}
 allom.3 <- jags(data = allom.data,
                 inits = inits,
@@ -705,17 +718,14 @@ allom.3 <- jags(data = allom.data,
                 n.chains = 2, 
                 n.burn = 1000)
 ```
-
 :::
 
 ## Display results
 
-::: {.smaller}
-
+::: smaller
 ```{r}
 allom.3$BUGSoutput$summary[c(1:4, 32:33, 34), -c(4,6)]
 ```
-
 :::
 
 ## Compare with Frequentist approach
@@ -801,41 +811,41 @@ model {
 writeLines(model,"code/varintvarslope.bug")
 ```
 
-```r
-model <- 	
-paste("	
-# varying-intercept, varying-slope allometry model 	
-# with Vm as a species predictor 	
-	
-model {	
-  for (i in 1:n){	
-    y[i] ~ dnorm (mu[i], tau.y)	
-    mu[i] <- a[species[i]] + b[species[i]] * x[i]	
-  }	
-	
-  tau.y <- pow(sigma.y, -2)	
-  sigma.y ~ dunif (0, 100)	
-	
+``` r
+model <-    
+paste(" 
+# varying-intercept, varying-slope allometry model  
+# with Vm as a species predictor    
+    
+model { 
+  for (i in 1:n){   
+    y[i] ~ dnorm (mu[i], tau.y) 
+    mu[i] <- a[species[i]] + b[species[i]] * x[i]   
+  } 
+    
+  tau.y <- pow(sigma.y, -2) 
+  sigma.y ~ dunif (0, 100)  
+    
 ...
 ```
 
 ## Code: part 2
 
-```r
-  for (j in 1:nbspecies){	
-    a[j] ~ dnorm (mu.a, tau.a)	
-    b[j] ~ dnorm (mu.b, tau.b)	
-  }	
-  	
-  mu.a ~ dnorm (0, .001)	
-  tau.a <- pow(sigma.a, -2)	
-  sigma.a ~ dunif (0, 100)	
-  mu.b ~ dnorm (0, .001)	
-  tau.b <- pow(sigma.b, -2)	
-  sigma.b ~ dunif (0, 100)	
-	
-}	
-")	
+``` r
+  for (j in 1:nbspecies){   
+    a[j] ~ dnorm (mu.a, tau.a)  
+    b[j] ~ dnorm (mu.b, tau.b)  
+  } 
+    
+  mu.a ~ dnorm (0, .001)    
+  tau.a <- pow(sigma.a, -2) 
+  sigma.a ~ dunif (0, 100)  
+  mu.b ~ dnorm (0, .001)    
+  tau.b <- pow(sigma.b, -2) 
+  sigma.b ~ dunif (0, 100)  
+    
+}   
+")  
 writeLines(model,"code/varintvarslope.bug")
 ```
 
@@ -854,8 +864,7 @@ allom.parameters <- c ("a","b","mu.a","mu.b","sigma.y","sigma.a","sigma.b")
 
 ## Run Jags
 
-::: {.smaller}
-
+::: smaller
 ```{r}
 allom.4 <- jags(data = allom.data,
                 inits = inits,
@@ -865,50 +874,45 @@ allom.4 <- jags(data = allom.data,
                 n.chains = 2, 
                 n.burn = 1000)	
 ```
-
 :::
 
 ## Display results
 
-::: {.smaller}
-
+::: smaller
 ```{r}
 round(allom.4$BUGSoutput$summary[c(1:2, 32:33, 34:35, 65:66, 68:72), -c(4,6)],2)
 ```
-
 :::
 
 ## Compare with Frequentist approach
 
-::: {.smaller}
-
+::: smaller
 ```{r}
 freq_lmm2 <- lmer (y ~ x + (1 + x | species), allom.data, REML = FALSE)	
 freq_lmm2
 ```
-
 :::
 
 ## Compare with Frequentist approach - with no correlation
 
-::: {.smaller}
-
+::: smaller
 ```{r}
 freq_lmm_wocorr <- lmer(y ~ x + (1 | species) + 	
                                    (0 + x | species), allom.data, REML = FALSE)	
 freq_lmm_wocorr
 ```
-
 :::
 
 ## Shrinkage results from pooling of information
 
-::: {.incremental}
+::: incremental
 - Varying effect estimates shrink towards mean ($\bar{\alpha}$).
 
-- Avoids underfitting as in complete pooling model (null variance) or overfitting as in no pooling model (infinite variance).
+- Avoids underfitting as in complete pooling model (null variance) or
+  overfitting as in no pooling model (infinite variance).
 
-- Varying effects: adaptive regularization through cluster variance estimation.
+- Varying effects: adaptive regularization through cluster variance
+  estimation.
 
 - Further from mean, more shrinkage.
 
@@ -919,15 +923,24 @@ freq_lmm_wocorr
 
 ## Multilevel models in a nutshell
 
-::: {.incremental}
-- **Shrinkage via pooling is desirable**. The no-pooling model overstates variation among clusters and makes the
-individual clusters look more different than they are (overfitting). The complete-pooling model simply ignores the variation among clusters (underfitting).
+::: incremental
+- **Shrinkage via pooling is desirable**. The no-pooling model
+  overstates variation among clusters and makes the individual clusters
+  look more different than they are (overfitting). The complete-pooling
+  model simply ignores the variation among clusters (underfitting).
 
-- We can **generalize to a wider population**. Is there an allometry relationship between number of seeds and biomass?
+- We can **generalize to a wider population**. Is there an allometry
+  relationship between number of seeds and biomass?
 
-- We may consider **varying slopes**. We'd need to deal with correlations between intercept and slope random effects. Open a whole new world with spatial (or time) autocorrelation, phylogenetic regressions, quantitative genetics, network models.
+- We may consider **varying slopes**. We'd need to deal with
+  correlations between intercept and slope random effects. Open a whole
+  new world with spatial (or time) autocorrelation, phylogenetic
+  regressions, quantitative genetics, network models.
 
-- We may **include predictors at the cluster level**. Imagine we know something about functional traits, and wish to determine whether some species-to-species variation in the allometry relationship is explained by these traits.
+- We may **include predictors at the cluster level**. Imagine we know
+  something about functional traits, and wish to determine whether some
+  species-to-species variation in the allometry relationship is
+  explained by these traits.
 :::
 
 # Your turn: Practicals 8 and 9

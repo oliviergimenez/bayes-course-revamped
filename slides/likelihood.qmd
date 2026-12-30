@@ -1,7 +1,33 @@
 ---
-title: "2. The likelihood"
-subtitle: "Bayesian statistics with R"
-author: Olivier Gimenez
+title: "The likelihood"
+author:
+  - name: Olivier Gimenez
+    affiliation:
+      - CNRS - UMR CEFE
+    email: olivier.gimenez@cefe.cnrs.fr
+date: "Last updated on `r format(Sys.time(), '%d %B, %Y')`"
+institute: https://oliviergimenez.github.io/bayes-course-revamped/
+execute:
+  freeze: true
+editor:
+  markdown:
+    wrap: 72
+    canonical: true
+format:
+  revealjs:
+    css: mpe_pres_revealjs.css
+    theme: [default]
+    width: 1050
+    margin: 0.05
+    slide-number: true
+    slide-level: 2
+    show-slide-number: print
+    menu:
+      useTextContentForMissingTitles: false
+    mathjax: true
+    embed-resources: true
+  mpe-beamer:
+    keep-tex: true
 ---
 
 ```{r setup, include = FALSE}
@@ -28,49 +54,53 @@ theme_set(theme_light(base_size = 16))
 
 ## Context
 
-::: {.incremental}
-- Usually, when talking about probability distributions, we assume that we know the parameter values.
+::: incremental
+- Usually, when talking about probability distributions, we assume that
+  we know the parameter values.
 
 - In the real world, it is usually the other way around.
 :::
 
-## A question of interest might be for example: 
+## A question of interest might be for example:
 
-> We have observed 3 births by a female during her 10 breeding
-attempts. What does this tell us about the true probability of
-getting a successful breeding attempt for this female? For the population?
+> We have observed 3 births by a female during her 10 breeding attempts.
+> What does this tell us about the true probability of getting a
+> successful breeding attempt for this female? For the population?
 
----
+------------------------------------------------------------------------
 
-* We don't know what the probability of a birth is.
+- We don't know what the probability of a birth is.
 
-* But we can see what the probability of getting our data would be for different values:
+- But we can see what the probability of getting our data would be for
+  different values:
 
 ```{r,collapse=TRUE}
 dbinom(x=3,size=10,prob=0.1)
 ```
 
----
+------------------------------------------------------------------------
 
-* We don't know what the probability of a birth is. 
+- We don't know what the probability of a birth is.
 
-* But we can see what the probability of getting our data would be for different values:
+- But we can see what the probability of getting our data would be for
+  different values:
 
 ```{r,collapse=TRUE}
 dbinom(x=3,size=10,prob=0.9)
 ```
 
----
+------------------------------------------------------------------------
 
-* We don't know what the probability of a birth is. 
+- We don't know what the probability of a birth is.
 
-* But we can see what the probability of getting our data would be for different values:
+- But we can see what the probability of getting our data would be for
+  different values:
 
 ```{r,collapse=TRUE}
 dbinom(x=3,size=10,prob=0.25)
 ```
 
----
+------------------------------------------------------------------------
 
 ```{r,collapse=TRUE}
 dbinom(x=3,size=10,prob=0.1)
@@ -78,19 +108,22 @@ dbinom(x=3,size=10,prob=0.9)
 dbinom(x=3,size=10,prob=0.25)
 ```
 
-So we would be more likely to observe 3 births if the probability is 0.25 than 0.1 or 0.9.
+So we would be more likely to observe 3 births if the probability is
+0.25 than 0.1 or 0.9.
 
 ## The likelihood
 
-* This reasoning is so common in statistics that it has a special name.
+- This reasoning is so common in statistics that it has a special name.
 
 . . .
 
-* **The likelihood** is the probability of observing the data under a certain model.
+- **The likelihood** is the probability of observing the data under a
+  certain model.
 
 . . .
 
-* The data are known, we usually consider the likelihood as a function of the model parameters $\theta_1,\theta_2, \ldots, \theta_p$
+- The data are known, we usually consider the likelihood as a function
+  of the model parameters $\theta_1,\theta_2, \ldots, \theta_p$
 
 $$L = P(\theta_1,\theta_2, \ldots, \theta_p \mid \text{data})$$
 
@@ -129,28 +162,33 @@ The *maximum* of the likelihood is at value $0.3$
 
 ## Maximum likelihood estimation
 
-* There is always a set of parameters that gives you the highest likelihood of observing the data, and this is the MLE.
+- There is always a set of parameters that gives you the highest
+  likelihood of observing the data, and this is the MLE.
 
 . . .
 
-* These can be calculated using:
+- These can be calculated using:
 
-     + Trial and error (not efficient!).
-     + Compute the maximum of a function by hand (rarely doable in practice).
-     + An iterative optimization algorithm: `?optim` in `R`.
-     
+  - Trial and error (not efficient!).
+  - Compute the maximum of a function by hand (rarely doable in
+    practice).
+  - An iterative optimization algorithm: `?optim` in `R`.
+
 ## By hand: compute MLE of $p$ from $Y \sim \text{Bin}(N=10,p)$ with $k=3$ successes
 
-::: {.incremental}
+::: incremental
 - $P(Y=k) = {{k}\choose{N}} p^k (1-p)^{N-k} = L(p)$.
 
 - $\log(L(p)) = \text{cte} + k \log(p) + (N-k) \log(1-p)$.
 
-- We are searching for the maximum of $L$, or equivalently that of $\log(L)$.
+- We are searching for the maximum of $L$, or equivalently that of
+  $\log(L)$.
 
-- Compute derivate w.r.t. $p$: $\displaystyle{{{d\log(L)}\over{dp}} = {{k}\over{p}} - {{(N-k)}\over{(1-p)}}}$.
+- Compute derivate w.r.t. $p$:
+  $\displaystyle{{{d\log(L)}\over{dp}} = {{k}\over{p}} - {{(N-k)}\over{(1-p)}}}$.
 
-- Then solve $\displaystyle{{{d\log(L)}\over{dp}}=0}$; the MLE is $\displaystyle{\hat{p} = {{k}\over{N}}={{3}\over{10}}=0.3}$.
+- Then solve $\displaystyle{{{d\log(L)}\over{dp}}=0}$; the MLE is
+  $\displaystyle{\hat{p} = {{k}\over{N}}={{3}\over{10}}=0.3}$.
 
 - Here, the MLE is the proportion of observed successes.
 :::

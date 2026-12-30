@@ -9,182 +9,182 @@
   {
     "objectID": "slides/priors.html",
     "href": "slides/priors.html",
-    "title": "4. A detour with priors",
+    "title": "A detour with priors",
     "section": "",
     "text": "In biological applications, the prior is a convenient means of incorporating expert opinion or information from previous or related studies that would otherwise need to be ignored. We’ll get back to that.\nWith sparse data, the role of the prior can be to enable inference on key parameters that would otherwise be impossible.\nWith sufficiently large and informative datasets the prior typically has little effect on the results.\nThis can be assessed with a sensitivity analysis.\n\n\n\n\n\n\n\nInformative priors aim to reflect information available to the analyst that is gained independently of the data being studied.\nIn the absence of any prior information on one or more model parameters we wish to ensure that this lack of knowledge is properly reflected in the prior."
   },
   {
     "objectID": "slides/priors.html#the-role-of-the-prior",
     "href": "slides/priors.html#the-role-of-the-prior",
-    "title": "4. A detour with priors",
+    "title": "A detour with priors",
     "section": "",
     "text": "In biological applications, the prior is a convenient means of incorporating expert opinion or information from previous or related studies that would otherwise need to be ignored. We’ll get back to that.\nWith sparse data, the role of the prior can be to enable inference on key parameters that would otherwise be impossible.\nWith sufficiently large and informative datasets the prior typically has little effect on the results.\nThis can be assessed with a sensitivity analysis."
   },
   {
     "objectID": "slides/priors.html#informative-priors-vs.-no-information",
     "href": "slides/priors.html#informative-priors-vs.-no-information",
-    "title": "4. A detour with priors",
+    "title": "A detour with priors",
     "section": "",
     "text": "Informative priors aim to reflect information available to the analyst that is gained independently of the data being studied.\nIn the absence of any prior information on one or more model parameters we wish to ensure that this lack of knowledge is properly reflected in the prior."
   },
   {
     "objectID": "slides/priors.html#estimating-survival-using-capture-recapture-data",
     "href": "slides/priors.html#estimating-survival-using-capture-recapture-data",
-    "title": "4. A detour with priors",
+    "title": "A detour with priors",
     "section": "Estimating survival using capture-recapture data",
     "text": "Estimating survival using capture-recapture data\n\nA bird might captured, missed and recaptured; this is coded \\(101\\).\n\n. . .\n\nSimplest model relies on constant survival \\(\\phi\\) and detection \\(p\\) probabilities.\n\n. . .\n\nLikelihood for that particular bird:\n\n\\[\\Pr(101) = \\phi (1-p) \\phi p \\]\n. . .\n\nWe assume a vague prior:\n\n\\[\\phi_{prior} \\sim \\text{Beta}(1,1) = \\text{Uniform}(0,1)\\]"
   },
   {
     "objectID": "slides/priors.html#european-dippers-in-eastern-france-1981-1987",
     "href": "slides/priors.html#european-dippers-in-eastern-france-1981-1987",
-    "title": "4. A detour with priors",
+    "title": "A detour with priors",
     "section": "European dippers in Eastern France (1981-1987)",
     "text": "European dippers in Eastern France (1981-1987)"
   },
   {
     "objectID": "slides/priors.html#how-to-incorporate-prior-information-1",
     "href": "slides/priors.html#how-to-incorporate-prior-information-1",
-    "title": "4. A detour with priors",
+    "title": "A detour with priors",
     "section": "How to incorporate prior information?",
     "text": "How to incorporate prior information?\n\n\nIf no information, mean posterior survival is \\(\\phi_{posterior} = 0.56\\) with credible interval \\([0.51,0.61]\\).\nUsing information on body mass and annual survival of 27 European passerines, we can predict survival of European dippers using only body mass.\nFor dippers, body mass is 59.8g, therefore \\(\\phi = 0.57\\) with \\(\\text{sd} = 0.073\\).\nAssuming an informative prior \\(\\phi_{prior} \\sim \\text{Normal}(0.57,0.073^2)\\).\nMean posterior \\(\\phi_{posterior} = 0.56\\) with credible interval \\([0.52, 0.60]\\).\nNo increase of precision in posterior inference."
   },
   {
     "objectID": "slides/priors.html#how-to-incorporate-prior-information-2",
     "href": "slides/priors.html#how-to-incorporate-prior-information-2",
-    "title": "4. A detour with priors",
+    "title": "A detour with priors",
     "section": "How to incorporate prior information?",
     "text": "How to incorporate prior information?\n\n\nNow if you had only the three first years of data, what would have happened?\nWidth of credible interval is 0.47 (vague prior) vs. 0.30 (informative prior).\nHuge increase of precision in posterior inference (\\(40\\%\\) gain)!"
   },
   {
     "objectID": "slides/priors.html#compare-vague-vs.-informative-prior",
     "href": "slides/priors.html#compare-vague-vs.-informative-prior",
-    "title": "4. A detour with priors",
+    "title": "A detour with priors",
     "section": "Compare vague vs. informative prior",
     "text": "Compare vague vs. informative prior"
   },
   {
     "objectID": "slides/priors.html#remember-the-beta-distribution",
     "href": "slides/priors.html#remember-the-beta-distribution",
-    "title": "4. A detour with priors",
+    "title": "A detour with priors",
     "section": "Remember the Beta distribution",
     "text": "Remember the Beta distribution\n\nRecall that the Beta distribution is a continuous distribution with values between 0 and 1. Useful for modelling survival or detection probabilities.\n\n. . .\n\nIf \\(X \\sim Beta(a,b)\\), then the first and second moments of \\(X\\) are:\n\n\\[\\mu = \\text{E}(X) = \\frac{a}{a + b}\\]\n\\[\\sigma^2 = \\text{Var}(X) = \\frac{ab}{(a + b)^2 (a + b + 1)}\\]"
   },
   {
     "objectID": "slides/priors.html#moment-matching",
     "href": "slides/priors.html#moment-matching",
-    "title": "4. A detour with priors",
+    "title": "A detour with priors",
     "section": "Moment matching",
     "text": "Moment matching\n\nIn the capture-recapture example, we know a priori that the mean of the probability we’re interested in is \\(\\mu = 0.57\\) and its variance is \\(\\sigma^2 = 0.073^2\\).\n\n. . .\n\nParameters \\(\\mu\\) and \\(\\sigma^2\\) are seen as the moments of a \\(Beta(a,b)\\) distribution.\n\n. . .\n\nNow we look for values of \\(a\\) and \\(b\\) that match the observed moments of the Beta distribution (\\(\\mu\\) and \\(\\sigma^2\\)).\n\n. . .\n\nWe need another set of equations:\n\n\\[a = \\bigg(\\frac{1-\\mu}{\\sigma^2}- \\frac{1}{\\mu} \\bigg)\\mu^2\\]\n\\[b = a \\bigg(\\frac{1}{\\mu}-1\\bigg)\\]\n\n\nFor our model, that means:\n\n\n(a &lt;- ( (1 - 0.57)/(0.073*0.073) - (1/0.57) )*0.57^2)\n#&gt; [1] 25.64636\n(b &lt;- a * ( (1/0.57) - 1))\n#&gt; [1] 19.34726\n\n. . .\n\nNow use \\(\\phi_{prior} \\sim \\text{Beta}(a = 25.6,b = 19.3)\\) instead of \\(\\phi_{prior} \\sim \\text{Normal}(0.57,0.073^2)\\)"
   },
   {
     "objectID": "slides/priors.html#logistic-regression",
     "href": "slides/priors.html#logistic-regression",
-    "title": "4. A detour with priors",
+    "title": "A detour with priors",
     "section": "Logistic regression",
     "text": "Logistic regression\n\n\nUnreasonable \\(\\text{logit}(\\phi) = \\beta \\sim N(0, 10^2)\\)\n\n\n\n\n\n\n\n\n\n\nReasonable \\(\\text{logit}(\\phi) = \\beta \\sim N(0, 1.5^2)\\)"
   },
   {
     "objectID": "slides/priors.html#further-illustration-of-the-issue",
     "href": "slides/priors.html#further-illustration-of-the-issue",
-    "title": "4. A detour with priors",
+    "title": "A detour with priors",
     "section": "Further illustration of the issue",
     "text": "Further illustration of the issue\n\n\n\n\n\n\n\n\n\nBanner KM, Irvine KM, Rodhouse TJ (2020). The use of Bayesian priors in Ecology: The good, the bad and the not great. Methods Ecol Evol 11: 882–889."
   },
   {
     "objectID": "slides/priors.html#prior-predictive-checks-use-simulations-to-check-your-priors.",
     "href": "slides/priors.html#prior-predictive-checks-use-simulations-to-check-your-priors.",
-    "title": "4. A detour with priors",
+    "title": "A detour with priors",
     "section": "Prior predictive checks: Use simulations to check your priors.",
     "text": "Prior predictive checks: Use simulations to check your priors.\n\nnaive_prior_logit &lt;- rnorm(1000,0,10) # on logit scale\nnaive_prior &lt;- plogis(naive_prior_logit) # on natural scale bw 0 and 1\nhist(naive_prior)"
   },
   {
     "objectID": "slides/priors.html#prior-predictive-checks-use-simulations-to-check-your-priors.-1",
     "href": "slides/priors.html#prior-predictive-checks-use-simulations-to-check-your-priors.-1",
-    "title": "4. A detour with priors",
+    "title": "A detour with priors",
     "section": "Prior predictive checks: Use simulations to check your priors.",
     "text": "Prior predictive checks: Use simulations to check your priors."
   },
   {
     "objectID": "slides/priors.html#prior-predictive-checks-use-simulations-to-check-your-priors.-2",
     "href": "slides/priors.html#prior-predictive-checks-use-simulations-to-check-your-priors.-2",
-    "title": "4. A detour with priors",
+    "title": "A detour with priors",
     "section": "Prior predictive checks: Use simulations to check your priors.",
     "text": "Prior predictive checks: Use simulations to check your priors.\n\nprior_logit &lt;- rnorm(1000,0,1.5) # on logit scale\nprior &lt;- plogis(prior_logit) # on natural scale bw 0 and 1\nhist(prior)"
   },
   {
     "objectID": "slides/priors.html#prior-predictive-checks-use-simulations-to-check-your-priors.-3",
     "href": "slides/priors.html#prior-predictive-checks-use-simulations-to-check-your-priors.-3",
-    "title": "4. A detour with priors",
+    "title": "A detour with priors",
     "section": "Prior predictive checks: Use simulations to check your priors.",
     "text": "Prior predictive checks: Use simulations to check your priors."
   },
   {
     "objectID": "slides/priors.html#further-reading",
     "href": "slides/priors.html#further-reading",
-    "title": "4. A detour with priors",
+    "title": "A detour with priors",
     "section": "Further reading",
     "text": "Further reading\n\nBanner KM, Irvine KM, Rodhouse TJ (2020). The use of Bayesian priors in Ecology: The good, the bad and the not great. Methods Ecol Evol 11: 882–889.\nLemoine NP (2019). Moving beyond noninformative priors: why and how to choose weakly informative priors in Bayesian analyses. Oikos 128: 912–928.\nMcCarthy MA, Masters P (2005). Profiting from prior information in Bayesian analyses of ecological data. Journal of Applied Ecology 42: 1012–1019.\nMikkola P et al. (2024). Prior Knowledge Elicitation: The Past, Present, and Future. Bayesian Analysis 19: 1129-1161.\nNorthrup JM, Gerber BD (2018). A comment on priors for Bayesian occupancy models. PLoS ONE 13(2): e0192819"
   },
   {
     "objectID": "slides/modelselection.html",
     "href": "slides/modelselection.html",
-    "title": "7. Contrast scientific hypotheses with model selection",
+    "title": "Contrast scientific hypotheses with model selection",
     "section": "",
-    "text": "Is there any effect of rain or temperature or both on breeding success?\nThe proportion of explained variance \\(R^2\\) is problematic, because the more variables you have, the bigger \\(R^2\\) is.\nIdea: penalize models with too many parameters.\n\n\n\n\n\n\\[AIC = - 2 \\log(L(\\hat{\\theta}_1,\\ldots,\\hat{\\theta}_K)) + 2 K\\]\nwith \\(L\\) the likelihood and \\(K\\) the number of parameters \\(\\theta_i\\).\n\n\n\n\\[\\text{AIC} = {\\color{red}{- 2 \\log(L(\\hat{\\theta}_1,\\ldots,\\hat{\\theta}_K))}} + 2 K\\]\nA measure of goodness-of-fit of the model to the data: the more parameters you have, the smaller the deviance is (or the bigger the likelihood is).\n\n\n\n\\[\\text{AIC} = - 2 \\log(L(\\hat{\\theta}_1,\\ldots,\\hat{\\theta}_K)) + {\\color{red}{2 K}}\\]\nA penalty: twice the number of parameters \\(K\\)\n\n\n\n\n\nAIC makes the balance between quality of fit and complexity of a model.\nBest model is the one with lowest AIC value.\nTwo models are difficult to distinguish if \\(\\Delta \\text{AIC} &lt; 2\\).\n\n\n\n\n\n\n\nDeviance Information Criteria or DIC, a Bayesian method for model comparison that JAGS can calculate for (m)any models.\n\n\n\\[\\textrm{DIC} = -2 \\log L(\\mbox{data} \\mid \\theta) +\n                  2 p_\\text{D}\\]\n\n\nwhere \\(-2 \\log L(\\mbox{data} \\mid \\theta)\\) is the deviance evaluated at the posterior mean of the parameters (measures fit),\nand \\(p_\\text{D}\\) is the ‘effective number of parameters (measures complexity); it is the posterior mean of the deviance minus the deviance of the posterior means.\nDIC is intended as a generalisation of AIC, and with little prior information, \\(p_\\text{D}\\) should be approximately the true number of parameters.\nThe model with the smallest DIC is estimated to be the model that would best predict a replicate dataset with same structure as that observed.\n\n\n\n\n\n\n\nstorks\n#&gt; Inference for Bugs model at \"code/logistic.txt\", fit using jags,\n#&gt;  2 chains, each with 2000 iterations (first 1000 discarded)\n#&gt;  n.sims = 2000 iterations saved. Running time = 0.048 secs\n#&gt;          mu.vect sd.vect    2.5%     25%     50%     75%   97.5%  Rhat n.eff\n#&gt; a          1.557   0.056   1.448   1.520   1.555   1.592   1.673 1.009   190\n#&gt; b.rain    -0.158   0.060  -0.269  -0.198  -0.159  -0.117  -0.040 1.026  2000\n#&gt; b.temp     0.027   0.057  -0.085  -0.013   0.027   0.065   0.134 1.007   270\n#&gt; deviance 204.484   2.340 201.772 202.759 203.898 205.611 210.558 1.030    64\n#&gt; \n#&gt; For each parameter, n.eff is a crude measure of effective sample size,\n#&gt; and Rhat is the potential scale reduction factor (at convergence, Rhat=1).\n#&gt; \n#&gt; DIC info (using the rule: pV = var(deviance)/2)\n#&gt; pV = 2.7 and DIC = 207.2\n#&gt; DIC is an estimate of expected predictive error (lower deviance is better).\n\n\n\n\n\n\nHooten, M.B. and Hobbs, N.T. (2015), A guide to Bayesian model selection for ecologists. Ecological Monographs, 85: 3-28. https://doi.org/10.1890/14-0661.1\nConn, P.B., Johnson, D.S., Williams, P.J., Melin, S.R. and Hooten, M.B. (2018), A guide to Bayesian model checking for ecologists. Ecol Monogr, 88: 526-542. https://doi.org/10.1002/ecm.1314"
+    "text": "Is there any effect of rain or temperature or both on breeding success?\nThe proportion of explained variance \\(R^2\\) is problematic, because the more variables you have, the bigger \\(R^2\\) is.\nIdea: penalize models with too many parameters.\n\n\n\n\n\n\\[AIC = - 2 \\log(L(\\hat{\\theta}_1,\\ldots,\\hat{\\theta}_K)) + 2 K\\]\nwith \\(L\\) the likelihood and \\(K\\) the number of parameters \\(\\theta_i\\).\n\n\n\n\\[\\text{AIC} = {\\color{red}{- 2 \\log(L(\\hat{\\theta}_1,\\ldots,\\hat{\\theta}_K))}} + 2 K\\]\nA measure of goodness-of-fit of the model to the data: the more parameters you have, the smaller the deviance is (or the bigger the likelihood is).\n\n\n\n\\[\\text{AIC} = - 2 \\log(L(\\hat{\\theta}_1,\\ldots,\\hat{\\theta}_K)) + {\\color{red}{2 K}}\\]\nA penalty: twice the number of parameters \\(K\\)\n\n\n\n\n\nAIC makes the balance between quality of fit and complexity of a model.\nBest model is the one with lowest AIC value.\nTwo models are difficult to distinguish if \\(\\Delta \\text{AIC} &lt; 2\\).\n\n\n\n\n\n\n\nDeviance Information Criteria or DIC, a Bayesian method for model comparison that JAGS can calculate for (m)any models.\n\n\n\\[\\textrm{DIC} = -2 \\log L(\\mbox{data} \\mid \\theta) +\n                  2 p_\\text{D}\\]\n\n\nwhere \\(-2 \\log L(\\mbox{data} \\mid \\theta)\\) is the deviance evaluated at the posterior mean of the parameters (measures fit),\nand \\(p_\\text{D}\\) is the ‘effective number of parameters (measures complexity); it is the posterior mean of the deviance minus the deviance of the posterior means.\nDIC is intended as a generalisation of AIC, and with little prior information, \\(p_\\text{D}\\) should be approximately the true number of parameters.\nThe model with the smallest DIC is estimated to be the model that would best predict a replicate dataset with same structure as that observed.\n\n\n\n\n\n\n\nstorks\n#&gt; Inference for Bugs model at \"code/logistic.txt\", fit using jags,\n#&gt;  2 chains, each with 2000 iterations (first 1000 discarded)\n#&gt;  n.sims = 2000 iterations saved. Running time = 0.043 secs\n#&gt;          mu.vect sd.vect    2.5%     25%     50%     75%   97.5%  Rhat n.eff\n#&gt; a          1.551   0.056   1.443   1.513   1.550   1.590   1.662 1.004   390\n#&gt; b.rain    -0.153   0.064  -0.280  -0.194  -0.155  -0.111  -0.029 1.002  2000\n#&gt; b.temp     0.034   0.059  -0.078  -0.006   0.032   0.075   0.153 1.011   160\n#&gt; deviance 204.657   2.445 201.803 202.808 204.020 205.940 210.934 1.001  2000\n#&gt; \n#&gt; For each parameter, n.eff is a crude measure of effective sample size,\n#&gt; and Rhat is the potential scale reduction factor (at convergence, Rhat=1).\n#&gt; \n#&gt; DIC info (using the rule: pV = var(deviance)/2)\n#&gt; pV = 3.0 and DIC = 207.6\n#&gt; DIC is an estimate of expected predictive error (lower deviance is better).\n\n\n\n\n\n\nHooten, M.B. and Hobbs, N.T. (2015), A guide to Bayesian model selection for ecologists. Ecological Monographs, 85: 3-28. https://doi.org/10.1890/14-0661.1\nConn, P.B., Johnson, D.S., Williams, P.J., Melin, S.R. and Hooten, M.B. (2018), A guide to Bayesian model checking for ecologists. Ecol Monogr, 88: 526-542. https://doi.org/10.1002/ecm.1314"
   },
   {
     "objectID": "slides/modelselection.html#how-to-select-a-best-model",
     "href": "slides/modelselection.html#how-to-select-a-best-model",
-    "title": "7. Contrast scientific hypotheses with model selection",
+    "title": "Contrast scientific hypotheses with model selection",
     "section": "",
     "text": "Is there any effect of rain or temperature or both on breeding success?\nThe proportion of explained variance \\(R^2\\) is problematic, because the more variables you have, the bigger \\(R^2\\) is.\nIdea: penalize models with too many parameters."
   },
   {
     "objectID": "slides/modelselection.html#akaike-information-criterion-aic",
     "href": "slides/modelselection.html#akaike-information-criterion-aic",
-    "title": "7. Contrast scientific hypotheses with model selection",
+    "title": "Contrast scientific hypotheses with model selection",
     "section": "",
     "text": "\\[AIC = - 2 \\log(L(\\hat{\\theta}_1,\\ldots,\\hat{\\theta}_K)) + 2 K\\]\nwith \\(L\\) the likelihood and \\(K\\) the number of parameters \\(\\theta_i\\)."
   },
   {
     "objectID": "slides/modelselection.html#akaike-information-criterion-aic-1",
     "href": "slides/modelselection.html#akaike-information-criterion-aic-1",
-    "title": "7. Contrast scientific hypotheses with model selection",
+    "title": "Contrast scientific hypotheses with model selection",
     "section": "",
     "text": "\\[\\text{AIC} = {\\color{red}{- 2 \\log(L(\\hat{\\theta}_1,\\ldots,\\hat{\\theta}_K))}} + 2 K\\]\nA measure of goodness-of-fit of the model to the data: the more parameters you have, the smaller the deviance is (or the bigger the likelihood is)."
   },
   {
     "objectID": "slides/modelselection.html#akaike-information-criterion-aic-2",
     "href": "slides/modelselection.html#akaike-information-criterion-aic-2",
-    "title": "7. Contrast scientific hypotheses with model selection",
+    "title": "Contrast scientific hypotheses with model selection",
     "section": "",
     "text": "\\[\\text{AIC} = - 2 \\log(L(\\hat{\\theta}_1,\\ldots,\\hat{\\theta}_K)) + {\\color{red}{2 K}}\\]\nA penalty: twice the number of parameters \\(K\\)"
   },
   {
     "objectID": "slides/modelselection.html#akaike-information-criterion-aic-3",
     "href": "slides/modelselection.html#akaike-information-criterion-aic-3",
-    "title": "7. Contrast scientific hypotheses with model selection",
+    "title": "Contrast scientific hypotheses with model selection",
     "section": "",
     "text": "AIC makes the balance between quality of fit and complexity of a model.\nBest model is the one with lowest AIC value.\nTwo models are difficult to distinguish if \\(\\Delta \\text{AIC} &lt; 2\\)."
   },
   {
     "objectID": "slides/modelselection.html#bayesian-version",
     "href": "slides/modelselection.html#bayesian-version",
-    "title": "7. Contrast scientific hypotheses with model selection",
+    "title": "Contrast scientific hypotheses with model selection",
     "section": "",
     "text": "Deviance Information Criteria or DIC, a Bayesian method for model comparison that JAGS can calculate for (m)any models.\n\n\n\\[\\textrm{DIC} = -2 \\log L(\\mbox{data} \\mid \\theta) +\n                  2 p_\\text{D}\\]\n\n\nwhere \\(-2 \\log L(\\mbox{data} \\mid \\theta)\\) is the deviance evaluated at the posterior mean of the parameters (measures fit),\nand \\(p_\\text{D}\\) is the ‘effective number of parameters (measures complexity); it is the posterior mean of the deviance minus the deviance of the posterior means.\nDIC is intended as a generalisation of AIC, and with little prior information, \\(p_\\text{D}\\) should be approximately the true number of parameters.\nThe model with the smallest DIC is estimated to be the model that would best predict a replicate dataset with same structure as that observed."
   },
   {
     "objectID": "slides/modelselection.html#dic-in-jags",
     "href": "slides/modelselection.html#dic-in-jags",
-    "title": "7. Contrast scientific hypotheses with model selection",
+    "title": "Contrast scientific hypotheses with model selection",
     "section": "",
-    "text": "storks\n#&gt; Inference for Bugs model at \"code/logistic.txt\", fit using jags,\n#&gt;  2 chains, each with 2000 iterations (first 1000 discarded)\n#&gt;  n.sims = 2000 iterations saved. Running time = 0.048 secs\n#&gt;          mu.vect sd.vect    2.5%     25%     50%     75%   97.5%  Rhat n.eff\n#&gt; a          1.557   0.056   1.448   1.520   1.555   1.592   1.673 1.009   190\n#&gt; b.rain    -0.158   0.060  -0.269  -0.198  -0.159  -0.117  -0.040 1.026  2000\n#&gt; b.temp     0.027   0.057  -0.085  -0.013   0.027   0.065   0.134 1.007   270\n#&gt; deviance 204.484   2.340 201.772 202.759 203.898 205.611 210.558 1.030    64\n#&gt; \n#&gt; For each parameter, n.eff is a crude measure of effective sample size,\n#&gt; and Rhat is the potential scale reduction factor (at convergence, Rhat=1).\n#&gt; \n#&gt; DIC info (using the rule: pV = var(deviance)/2)\n#&gt; pV = 2.7 and DIC = 207.2\n#&gt; DIC is an estimate of expected predictive error (lower deviance is better)."
+    "text": "storks\n#&gt; Inference for Bugs model at \"code/logistic.txt\", fit using jags,\n#&gt;  2 chains, each with 2000 iterations (first 1000 discarded)\n#&gt;  n.sims = 2000 iterations saved. Running time = 0.043 secs\n#&gt;          mu.vect sd.vect    2.5%     25%     50%     75%   97.5%  Rhat n.eff\n#&gt; a          1.551   0.056   1.443   1.513   1.550   1.590   1.662 1.004   390\n#&gt; b.rain    -0.153   0.064  -0.280  -0.194  -0.155  -0.111  -0.029 1.002  2000\n#&gt; b.temp     0.034   0.059  -0.078  -0.006   0.032   0.075   0.153 1.011   160\n#&gt; deviance 204.657   2.445 201.803 202.808 204.020 205.940 210.934 1.001  2000\n#&gt; \n#&gt; For each parameter, n.eff is a crude measure of effective sample size,\n#&gt; and Rhat is the potential scale reduction factor (at convergence, Rhat=1).\n#&gt; \n#&gt; DIC info (using the rule: pV = var(deviance)/2)\n#&gt; pV = 3.0 and DIC = 207.6\n#&gt; DIC is an estimate of expected predictive error (lower deviance is better)."
   },
   {
     "objectID": "slides/modelselection.html#further-reading",
     "href": "slides/modelselection.html#further-reading",
-    "title": "7. Contrast scientific hypotheses with model selection",
+    "title": "Contrast scientific hypotheses with model selection",
     "section": "",
     "text": "Hooten, M.B. and Hobbs, N.T. (2015), A guide to Bayesian model selection for ecologists. Ecological Monographs, 85: 3-28. https://doi.org/10.1890/14-0661.1\nConn, P.B., Johnson, D.S., Williams, P.J., Melin, S.R. and Hooten, M.B. (2018), A guide to Bayesian model checking for ecologists. Ecol Monogr, 88: 526-542. https://doi.org/10.1002/ecm.1314"
   },
@@ -415,581 +415,581 @@
   {
     "objectID": "slides/mixedmodels.html",
     "href": "slides/mixedmodels.html",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "",
-    "text": "Read Titanic_long.csv dataset.\n\ntitanic &lt;- read.csv(\"dat/Titanic_long.csv\")\nhead(titanic)\n#&gt;   class   age  sex survived\n#&gt; 1 first adult male        1\n#&gt; 2 first adult male        1\n#&gt; 3 first adult male        1\n#&gt; 4 first adult male        1\n#&gt; 5 first adult male        1\n#&gt; 6 first adult male        1\n\n\n\n\n\ntitanic.lm &lt;- lm(survived ~ class, data = titanic)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nGLMs extend the linear model to scenarios that involve non-normal error distributions, hence the term generalized\nThe mean response is expressed as a linear function of the predictors using a link function, hence the term linear\n\n\n\n\n\nResponse variable\n\nBernoulli/Binomial: Binary variables 0/1\nPoisson: Counts 0, 1, 2, …\nNormal: Real values\netc\n\nPredictors (continuous or categorical)\nLink function\n\nGaussian: identity\nBinomial: logit\nPoisson: log\nType in ?family\n\n\n\n\n\n\nResponse variable: Yes/No (e.g. dead/alive, male/female, presence/absence)\nLink function: logit\n\n\\[\n  \\begin{aligned}\n  \\text{logit}(p) = \\ln \\left( \\dfrac {p} {1-p}\\right) \\\\\n  \\end{aligned}\n\\]\n\nThen, if predictor is \\(x\\)\n\n\\[  \n  \\begin{aligned}\n  \\text{Response} \\sim \\text{Distribution(Mean Response)} \\\\\n  Y_i \\sim \\text{Bernoulli}(p_i) \\\\\n  \\text{logit}(p_i) = a + b \\; x_i\\\\\np_i = \\text{logit}^{-1}(a + b \\; x_i) = \\dfrac {e^{a+b \\; x_i}} {1+e^{a+b \\; x_i}} \\\\\n  \\end{aligned}\n\\]\n\n\n\n\nResponse variable: Counts (0, 1, 2, 3…)\nLink function: log\n\n\\[\n  \\begin{aligned}\n  \\text{Response} \\sim \\text{Distribution(Mean Response)} \\\\\n  Y_i \\sim \\text{Poisson}(\\lambda_i) \\\\\n  \\log(\\lambda_i) = a + b \\; x_i \\\\  \n  \\lambda_i = e^{a+b \\; x_i} \\\\\n  \\end{aligned}\n\\]\n\n\n\nHow many passengers traveled in each class?\n\ntapply(titanic$survived, titanic$class, length)\n#&gt;   crew  first second  third \n#&gt;    885    325    285    706\n\n\n\n\nHow many survived?\n\ntapply(titanic$survived, titanic$class, sum)\n#&gt;   crew  first second  third \n#&gt;    212    203    118    178\n\n\n\n\nWhat proportion survived in each class?\n\nas.numeric(tapply(titanic$survived, titanic$class, mean))\n#&gt; [1] 0.2395480 0.6246154 0.4140351 0.2521246\n\n\n\n\nArrange passenger survival according to class\n\nlibrary(dplyr)\nsummarise(group_by(titanic, class, survived), count = n())\n\n\n\n\nSame manipulation using the pipe operator %&gt;%\n\ntitanic %&gt;%\n  group_by(class, survived) %&gt;%\n  summarise(count = n())\n\n\n\n\nArrange passenger survival according to class\n\n#&gt;    class survived   n\n#&gt; 1   crew        0 673\n#&gt; 2  third        0 528\n#&gt; 3   crew        1 212\n#&gt; 4  first        1 203\n#&gt; 5  third        1 178\n#&gt; 6 second        0 167\n#&gt; 7  first        0 122\n#&gt; 8 second        1 118\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ntitanic.glm &lt;- glm(survived ~ class, data = titanic, family = binomial)\n#&gt; # A tibble: 4 × 5\n#&gt;   term        estimate std.error statistic  p.value\n#&gt;   &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;\n#&gt; 1 (Intercept)  -1.16      0.0788   -14.7   1.05e-48\n#&gt; 2 classfirst    1.66      0.139     12.0   4.97e-33\n#&gt; 3 classsecond   0.808     0.144      5.62  1.91e- 8\n#&gt; 4 classthird    0.0678    0.117      0.579 5.62e- 1\n\nThese estimates are on the logit scale!\n\n\n\nParameter estimates on the logit scale:\n\n#&gt; (Intercept)  classfirst classsecond  classthird \n#&gt; -1.15515905  1.66434399  0.80784987  0.06784632\n\nWe need to back-transform using the inverse logit function:\n\nplogis(coef(titanic.glm)[1]) # crew survival probability\n#&gt; (Intercept) \n#&gt;    0.239548\n\nLooking at the data, the proportion of crew who survived is:\n\nsum(titanic$survived[titanic$class == \"crew\"]) / \n  nrow(titanic[titanic$class == \"crew\", ])\n#&gt; [1] 0.239548\n\n\n\n\nNeeds to add intercept (baseline) to the parameter estimate:\n\nplogis(coef(titanic.glm)[1] + coef(titanic.glm)[2])\n#&gt; (Intercept) \n#&gt;   0.6246154\n\nAgain this value matches the data:\n\nsum(titanic$survived[titanic$class == \"first\"]) /   \n  nrow(titanic[titanic$class == \"first\", ])\n#&gt; [1] 0.6246154"
+    "text": "Read Titanic_long.csv dataset.\n\ntitanic &lt;- read.csv(\"dat/Titanic_long.csv\")\nhead(titanic)\n#&gt;   class   age  sex survived\n#&gt; 1 first adult male        1\n#&gt; 2 first adult male        1\n#&gt; 3 first adult male        1\n#&gt; 4 first adult male        1\n#&gt; 5 first adult male        1\n#&gt; 6 first adult male        1\n\n\n\n\n\ntitanic.lm &lt;- lm(survived ~ class, data = titanic)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nGLMs extend the linear model to scenarios that involve non-normal error distributions, hence the term generalized\nThe mean response is expressed as a linear function of the predictors using a link function, hence the term linear\n\n\n\n\n\nResponse variable\n\nBernoulli/Binomial: Binary variables 0/1\nPoisson: Counts 0, 1, 2, …\nNormal: Real values\netc\n\nPredictors (continuous or categorical)\nLink function\n\nGaussian: identity\nBinomial: logit\nPoisson: log\nType in ?family\n\n\n\n\n\n\nResponse variable: Yes/No (e.g. dead/alive, male/female, presence/absence)\nLink function: logit\n\n\\[  \\begin{aligned}\n  \\text{logit}(p) = \\ln \\left( \\dfrac {p} {1-p}\\right) \\\\\n  \\end{aligned} \\]\n\nThen, if predictor is \\(x\\)\n\n\\[  \n  \\begin{aligned}\n  \\text{Response} \\sim \\text{Distribution(Mean Response)} \\\\\n  Y_i \\sim \\text{Bernoulli}(p_i) \\\\\n  \\text{logit}(p_i) = a + b \\; x_i\\\\\np_i = \\text{logit}^{-1}(a + b \\; x_i) = \\dfrac {e^{a+b \\; x_i}} {1+e^{a+b \\; x_i}} \\\\\n  \\end{aligned}\\]\n\n\n\n\nResponse variable: Counts (0, 1, 2, 3…)\nLink function: log\n\n\\[  \\begin{aligned}\n  \\text{Response} \\sim \\text{Distribution(Mean Response)} \\\\\n  Y_i \\sim \\text{Poisson}(\\lambda_i) \\\\\n  \\log(\\lambda_i) = a + b \\; x_i \\\\  \n  \\lambda_i = e^{a+b \\; x_i} \\\\\n  \\end{aligned} \\]\n\n\n\nHow many passengers traveled in each class?\n\ntapply(titanic$survived, titanic$class, length)\n#&gt;   crew  first second  third \n#&gt;    885    325    285    706\n\n\n\n\nHow many survived?\n\ntapply(titanic$survived, titanic$class, sum)\n#&gt;   crew  first second  third \n#&gt;    212    203    118    178\n\n\n\n\nWhat proportion survived in each class?\n\nas.numeric(tapply(titanic$survived, titanic$class, mean))\n#&gt; [1] 0.2395480 0.6246154 0.4140351 0.2521246\n\n\n\n\nArrange passenger survival according to class\n\nlibrary(dplyr)\nsummarise(group_by(titanic, class, survived), count = n())\n\n\n\n\nSame manipulation using the pipe operator %&gt;%\n\ntitanic %&gt;%\n  group_by(class, survived) %&gt;%\n  summarise(count = n())\n\n\n\n\nArrange passenger survival according to class\n\n#&gt;    class survived   n\n#&gt; 1   crew        0 673\n#&gt; 2  third        0 528\n#&gt; 3   crew        1 212\n#&gt; 4  first        1 203\n#&gt; 5  third        1 178\n#&gt; 6 second        0 167\n#&gt; 7  first        0 122\n#&gt; 8 second        1 118\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ntitanic.glm &lt;- glm(survived ~ class, data = titanic, family = binomial)\n#&gt; # A tibble: 4 × 5\n#&gt;   term        estimate std.error statistic  p.value\n#&gt;   &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;\n#&gt; 1 (Intercept)  -1.16      0.0788   -14.7   1.05e-48\n#&gt; 2 classfirst    1.66      0.139     12.0   4.97e-33\n#&gt; 3 classsecond   0.808     0.144      5.62  1.91e- 8\n#&gt; 4 classthird    0.0678    0.117      0.579 5.62e- 1\n\nThese estimates are on the logit scale!\n\n\n\nParameter estimates on the logit scale:\n\n#&gt; (Intercept)  classfirst classsecond  classthird \n#&gt; -1.15515905  1.66434399  0.80784987  0.06784632\n\nWe need to back-transform using the inverse logit function:\n\nplogis(coef(titanic.glm)[1]) # crew survival probability\n#&gt; (Intercept) \n#&gt;    0.239548\n\nLooking at the data, the proportion of crew who survived is:\n\nsum(titanic$survived[titanic$class == \"crew\"]) / \n  nrow(titanic[titanic$class == \"crew\", ])\n#&gt; [1] 0.239548\n\n\n\n\nNeeds to add intercept (baseline) to the parameter estimate:\n\nplogis(coef(titanic.glm)[1] + coef(titanic.glm)[2])\n#&gt; (Intercept) \n#&gt;   0.6246154\n\nAgain this value matches the data:\n\nsum(titanic$survived[titanic$class == \"first\"]) /   \n  nrow(titanic[titanic$class == \"first\", ])\n#&gt; [1] 0.6246154"
   },
   {
     "objectID": "slides/mixedmodels.html#survival-of-passengers-on-the-titanic-class",
     "href": "slides/mixedmodels.html#survival-of-passengers-on-the-titanic-class",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "",
     "text": "Read Titanic_long.csv dataset.\n\ntitanic &lt;- read.csv(\"dat/Titanic_long.csv\")\nhead(titanic)\n#&gt;   class   age  sex survived\n#&gt; 1 first adult male        1\n#&gt; 2 first adult male        1\n#&gt; 3 first adult male        1\n#&gt; 4 first adult male        1\n#&gt; 5 first adult male        1\n#&gt; 6 first adult male        1"
   },
   {
     "objectID": "slides/mixedmodels.html#lets-fit-a-linear-model",
     "href": "slides/mixedmodels.html#lets-fit-a-linear-model",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "",
     "text": "titanic.lm &lt;- lm(survived ~ class, data = titanic)"
   },
   {
     "objectID": "slides/mixedmodels.html#generalized-linear-models-glms",
     "href": "slides/mixedmodels.html#generalized-linear-models-glms",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "",
     "text": "GLMs extend the linear model to scenarios that involve non-normal error distributions, hence the term generalized\nThe mean response is expressed as a linear function of the predictors using a link function, hence the term linear"
   },
   {
     "objectID": "slides/mixedmodels.html#generalized-linear-models",
     "href": "slides/mixedmodels.html#generalized-linear-models",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "",
     "text": "Response variable\n\nBernoulli/Binomial: Binary variables 0/1\nPoisson: Counts 0, 1, 2, …\nNormal: Real values\netc\n\nPredictors (continuous or categorical)\nLink function\n\nGaussian: identity\nBinomial: logit\nPoisson: log\nType in ?family"
   },
   {
     "objectID": "slides/mixedmodels.html#bernoullibinomial-distribution-logistic-regression",
     "href": "slides/mixedmodels.html#bernoullibinomial-distribution-logistic-regression",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "",
-    "text": "Response variable: Yes/No (e.g. dead/alive, male/female, presence/absence)\nLink function: logit\n\n\\[\n  \\begin{aligned}\n  \\text{logit}(p) = \\ln \\left( \\dfrac {p} {1-p}\\right) \\\\\n  \\end{aligned}\n\\]\n\nThen, if predictor is \\(x\\)\n\n\\[  \n  \\begin{aligned}\n  \\text{Response} \\sim \\text{Distribution(Mean Response)} \\\\\n  Y_i \\sim \\text{Bernoulli}(p_i) \\\\\n  \\text{logit}(p_i) = a + b \\; x_i\\\\\np_i = \\text{logit}^{-1}(a + b \\; x_i) = \\dfrac {e^{a+b \\; x_i}} {1+e^{a+b \\; x_i}} \\\\\n  \\end{aligned}\n\\]"
+    "text": "Response variable: Yes/No (e.g. dead/alive, male/female, presence/absence)\nLink function: logit\n\n\\[  \\begin{aligned}\n  \\text{logit}(p) = \\ln \\left( \\dfrac {p} {1-p}\\right) \\\\\n  \\end{aligned} \\]\n\nThen, if predictor is \\(x\\)\n\n\\[  \n  \\begin{aligned}\n  \\text{Response} \\sim \\text{Distribution(Mean Response)} \\\\\n  Y_i \\sim \\text{Bernoulli}(p_i) \\\\\n  \\text{logit}(p_i) = a + b \\; x_i\\\\\np_i = \\text{logit}^{-1}(a + b \\; x_i) = \\dfrac {e^{a+b \\; x_i}} {1+e^{a+b \\; x_i}} \\\\\n  \\end{aligned}\\]"
   },
   {
     "objectID": "slides/mixedmodels.html#poisson-distributoin-poisson-regression",
     "href": "slides/mixedmodels.html#poisson-distributoin-poisson-regression",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "",
-    "text": "Response variable: Counts (0, 1, 2, 3…)\nLink function: log\n\n\\[\n  \\begin{aligned}\n  \\text{Response} \\sim \\text{Distribution(Mean Response)} \\\\\n  Y_i \\sim \\text{Poisson}(\\lambda_i) \\\\\n  \\log(\\lambda_i) = a + b \\; x_i \\\\  \n  \\lambda_i = e^{a+b \\; x_i} \\\\\n  \\end{aligned}\n\\]"
+    "text": "Response variable: Counts (0, 1, 2, 3…)\nLink function: log\n\n\\[  \\begin{aligned}\n  \\text{Response} \\sim \\text{Distribution(Mean Response)} \\\\\n  Y_i \\sim \\text{Poisson}(\\lambda_i) \\\\\n  \\log(\\lambda_i) = a + b \\; x_i \\\\  \n  \\lambda_i = e^{a+b \\; x_i} \\\\\n  \\end{aligned} \\]"
   },
   {
     "objectID": "slides/mixedmodels.html#back-to-survival-of-titanic-passengers",
     "href": "slides/mixedmodels.html#back-to-survival-of-titanic-passengers",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "",
     "text": "How many passengers traveled in each class?\n\ntapply(titanic$survived, titanic$class, length)\n#&gt;   crew  first second  third \n#&gt;    885    325    285    706"
   },
   {
     "objectID": "slides/mixedmodels.html#back-to-survival-of-titanic-passengers-1",
     "href": "slides/mixedmodels.html#back-to-survival-of-titanic-passengers-1",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "",
     "text": "How many survived?\n\ntapply(titanic$survived, titanic$class, sum)\n#&gt;   crew  first second  third \n#&gt;    212    203    118    178"
   },
   {
     "objectID": "slides/mixedmodels.html#back-to-survival-of-titanic-passengers-2",
     "href": "slides/mixedmodels.html#back-to-survival-of-titanic-passengers-2",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "",
     "text": "What proportion survived in each class?\n\nas.numeric(tapply(titanic$survived, titanic$class, mean))\n#&gt; [1] 0.2395480 0.6246154 0.4140351 0.2521246"
   },
   {
     "objectID": "slides/mixedmodels.html#back-to-survival-of-titanic-passengers-package-dplyr",
     "href": "slides/mixedmodels.html#back-to-survival-of-titanic-passengers-package-dplyr",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "",
     "text": "Arrange passenger survival according to class\n\nlibrary(dplyr)\nsummarise(group_by(titanic, class, survived), count = n())"
   },
   {
     "objectID": "slides/mixedmodels.html#back-to-survival-of-titanic-passengers-package-dplyr-1",
     "href": "slides/mixedmodels.html#back-to-survival-of-titanic-passengers-package-dplyr-1",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "",
     "text": "Same manipulation using the pipe operator %&gt;%\n\ntitanic %&gt;%\n  group_by(class, survived) %&gt;%\n  summarise(count = n())"
   },
   {
     "objectID": "slides/mixedmodels.html#back-to-survival-of-titanic-passengers-package-dplyr-2",
     "href": "slides/mixedmodels.html#back-to-survival-of-titanic-passengers-package-dplyr-2",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "",
     "text": "Arrange passenger survival according to class\n\n#&gt;    class survived   n\n#&gt; 1   crew        0 673\n#&gt; 2  third        0 528\n#&gt; 3   crew        1 212\n#&gt; 4  first        1 203\n#&gt; 5  third        1 178\n#&gt; 6 second        0 167\n#&gt; 7  first        0 122\n#&gt; 8 second        1 118"
   },
   {
     "objectID": "slides/mixedmodels.html#fitting-glms-in-r-glm-function",
     "href": "slides/mixedmodels.html#fitting-glms-in-r-glm-function",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "",
     "text": "titanic.glm &lt;- glm(survived ~ class, data = titanic, family = binomial)\n#&gt; # A tibble: 4 × 5\n#&gt;   term        estimate std.error statistic  p.value\n#&gt;   &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;\n#&gt; 1 (Intercept)  -1.16      0.0788   -14.7   1.05e-48\n#&gt; 2 classfirst    1.66      0.139     12.0   4.97e-33\n#&gt; 3 classsecond   0.808     0.144      5.62  1.91e- 8\n#&gt; 4 classthird    0.0678    0.117      0.579 5.62e- 1\n\nThese estimates are on the logit scale!"
   },
   {
     "objectID": "slides/mixedmodels.html#interpreting-logistic-regression-outputs",
     "href": "slides/mixedmodels.html#interpreting-logistic-regression-outputs",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "",
     "text": "Parameter estimates on the logit scale:\n\n#&gt; (Intercept)  classfirst classsecond  classthird \n#&gt; -1.15515905  1.66434399  0.80784987  0.06784632\n\nWe need to back-transform using the inverse logit function:\n\nplogis(coef(titanic.glm)[1]) # crew survival probability\n#&gt; (Intercept) \n#&gt;    0.239548\n\nLooking at the data, the proportion of crew who survived is:\n\nsum(titanic$survived[titanic$class == \"crew\"]) / \n  nrow(titanic[titanic$class == \"crew\", ])\n#&gt; [1] 0.239548"
   },
   {
     "objectID": "slides/mixedmodels.html#probability-of-survival-for-1st-class-passengers",
     "href": "slides/mixedmodels.html#probability-of-survival-for-1st-class-passengers",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "",
     "text": "Needs to add intercept (baseline) to the parameter estimate:\n\nplogis(coef(titanic.glm)[1] + coef(titanic.glm)[2])\n#&gt; (Intercept) \n#&gt;   0.6246154\n\nAgain this value matches the data:\n\nsum(titanic$survived[titanic$class == \"first\"]) /   \n  nrow(titanic[titanic$class == \"first\", ])\n#&gt; [1] 0.6246154"
   },
   {
     "objectID": "slides/mixedmodels.html#what-are-multilevel-models",
     "href": "slides/mixedmodels.html#what-are-multilevel-models",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "What are multilevel models?",
     "text": "What are multilevel models?\n\n\nMultilevel models include both fixed and random effects.\nRandom effects are statistical parameters that attempt to explain noise caused by clusters of the population you are trying to model.\nA multilevel model assumes that the dataset being analysed consists of a hierarchy of different populations whose differences relate to that hierarchy.\nMeasurement that come in clusters or groups.\nCome up with examples of clusters or groups."
   },
   {
     "objectID": "slides/mixedmodels.html#clusters-might-be",
     "href": "slides/mixedmodels.html#clusters-might-be",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Clusters might be:",
     "text": "Clusters might be:\n\nClassrooms within schools\nStudents within classrooms\nChapters within books\nIndividuals within populations\nPopulations within species\nTrajectories within individuals\nFishes within tanks\nFrogs within ponds\nPhD applicants in doctoral schools\nNations in continents\nSex or age are not clusters per se (if we were to sample again, we would take the same levels, e.g. male/female and young/old)"
   },
   {
     "objectID": "slides/mixedmodels.html#why-do-we-need-multilevel-models",
     "href": "slides/mixedmodels.html#why-do-we-need-multilevel-models",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Why do we need multilevel models?",
     "text": "Why do we need multilevel models?\n\n\nModel the clustering itself.\nInterested in variance components (environmental vs. genetic variance).\nControl for bias due to pseudoreplication (time, space, individual)."
   },
   {
     "objectID": "slides/mixedmodels.html#mcelreaths-explanation-of-multilevel-models",
     "href": "slides/mixedmodels.html#mcelreaths-explanation-of-multilevel-models",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "McElreath’s explanation of multilevel models",
     "text": "McElreath’s explanation of multilevel models\n\n\nFixed-effect models have amnesia.\nEvery new cluster (individual, species, classroom) is a new world.\nNo information passed among clusters.\nMultilevel models remember and pool information. They have memory.\nProperties of clusters come from a population.\nIf previous clusters improve your guess about a new cluster, you want to use pooling."
   },
   {
     "objectID": "slides/mixedmodels.html#plant-experiment-in-the-field-at-cefe",
     "href": "slides/mixedmodels.html#plant-experiment-in-the-field-at-cefe",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Plant experiment in the field at CEFE",
     "text": "Plant experiment in the field at CEFE\n\n\n\n\n\n\n\n\n\nCourtesy of Pr Eleni Kazakou"
   },
   {
     "objectID": "slides/mixedmodels.html#number-of-grains-per-species-cluster-as-a-function-of-biomass",
     "href": "slides/mixedmodels.html#number-of-grains-per-species-cluster-as-a-function-of-biomass",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Number of grains per species (cluster) as a function of biomass",
     "text": "Number of grains per species (cluster) as a function of biomass"
   },
   {
     "objectID": "slides/mixedmodels.html#glm-with-complete-pooling",
     "href": "slides/mixedmodels.html#glm-with-complete-pooling",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "GLM with complete pooling",
-    "text": "GLM with complete pooling\n\\[\n\\begin{aligned}\n   \\text{Y}_i &\\sim \\text{Distribution(mean}_i\\text{)} &\\text{[likelihood]} \\\\\n  \\text{link(mean)}_i & = \\alpha + \\beta \\; x_{i} &\\text{[linear model]} \\\\\n  \\alpha &\\sim \\text{to be determined} &\\text{[prior for intercept}] \\\\\n  \\beta &\\sim \\text{to be determined} &\\text{[prior for slope}] \\\\\n\\end{aligned}\n\\]\nModel with complete pooling. All clusters the same."
+    "text": "GLM with complete pooling\n\\[\\begin{aligned}\n   \\text{Y}_i &\\sim \\text{Distribution(mean}_i\\text{)} &\\text{[likelihood]} \\\\\n  \\text{link(mean)}_i & = \\alpha + \\beta \\; x_{i} &\\text{[linear model]} \\\\\n  \\alpha &\\sim \\text{to be determined} &\\text{[prior for intercept}] \\\\\n  \\beta &\\sim \\text{to be determined} &\\text{[prior for slope}] \\\\\n\\end{aligned}\\]\nModel with complete pooling. All clusters the same."
   },
   {
     "objectID": "slides/mixedmodels.html#glm-with-no-pooling",
     "href": "slides/mixedmodels.html#glm-with-no-pooling",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "GLM with no pooling",
-    "text": "GLM with no pooling\n\\[\n\\begin{aligned}\n   \\text{Y}_i &\\sim \\text{Distribution(mean}_i\\text{)} &\\text{[likelihood]} \\\\\n  \\text{link(mean)}_i & = \\alpha_{\\text{CLUSTER}[i]} + \\beta \\; x_{i} &\\text{[linear model]} \\\\\n  \\alpha_j &\\sim \\text{to be determined} &\\text{[prior for intercept}] \\\\\n  \\beta &\\sim \\text{to be determined} &\\text{[prior for slope}] \\\\\n\\end{aligned}\n\\]\nModel with no pooling. All clusters unrelated (fixed effect)."
+    "text": "GLM with no pooling\n\\[\\begin{aligned}\n   \\text{Y}_i &\\sim \\text{Distribution(mean}_i\\text{)} &\\text{[likelihood]} \\\\\n  \\text{link(mean)}_i & = \\alpha_{\\text{CLUSTER}[i]} + \\beta \\; x_{i} &\\text{[linear model]} \\\\\n  \\alpha_j &\\sim \\text{to be determined} &\\text{[prior for intercept}] \\\\\n  \\beta &\\sim \\text{to be determined} &\\text{[prior for slope}] \\\\\n\\end{aligned}\\]\nModel with no pooling. All clusters unrelated (fixed effect)."
   },
   {
     "objectID": "slides/mixedmodels.html#glmm-or-glm-with-partial-pooling",
     "href": "slides/mixedmodels.html#glmm-or-glm-with-partial-pooling",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "GLMM or GLM with partial pooling",
-    "text": "GLMM or GLM with partial pooling\n\\[\n\\begin{aligned}\n   \\text{Y}_i &\\sim \\text{Distribution(mean}_i\\text{)} &\\text{[likelihood]} \\\\\n  \\text{link(mean)}_i & = \\alpha_{\\text{CLUSTER}[i]} + \\beta \\; x_{i} &\\text{[linear model]} \\\\\n  \\alpha_j &\\sim \\text{Normal}(\\bar{\\alpha}, \\sigma) &\\text{[prior for varying intercepts}] \\\\\n  \\bar{\\alpha} &\\sim \\text{to be determined} &\\text{[prior for population mean}] \\\\\n  \\sigma &\\sim \\text{to be determined} &\\text{[prior for standard deviation}] \\\\\n  \\beta &\\sim \\text{to be determined} &\\text{[prior for slope}] \\\\\n\\end{aligned}\n\\]\nModel with partial pooling. Clusters are somehow related (random effect)."
+    "text": "GLMM or GLM with partial pooling\n\\[\\begin{aligned}\n   \\text{Y}_i &\\sim \\text{Distribution(mean}_i\\text{)} &\\text{[likelihood]} \\\\\n  \\text{link(mean)}_i & = \\alpha_{\\text{CLUSTER}[i]} + \\beta \\; x_{i} &\\text{[linear model]} \\\\\n  \\alpha_j &\\sim \\text{Normal}(\\bar{\\alpha}, \\sigma) &\\text{[prior for varying intercepts}] \\\\\n  \\bar{\\alpha} &\\sim \\text{to be determined} &\\text{[prior for population mean}] \\\\\n  \\sigma &\\sim \\text{to be determined} &\\text{[prior for standard deviation}] \\\\\n  \\beta &\\sim \\text{to be determined} &\\text{[prior for slope}] \\\\\n\\end{aligned}\\]\nModel with partial pooling. Clusters are somehow related (random effect)."
   },
   {
     "objectID": "slides/mixedmodels.html#model-with-complete-pooling-all-species-are-the-same",
     "href": "slides/mixedmodels.html#model-with-complete-pooling-all-species-are-the-same",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Model with complete pooling (all species are the same)",
-    "text": "Model with complete pooling (all species are the same)\n\\[\n\\begin{aligned}\n   \\text{nseeds}_i &\\sim \\text{Normal}(\\mu_i,\\sigma^2) &\\text{[likelihood]} \\\\\n  \\mu_i & = \\alpha + \\beta \\; \\text{biomass}_{i} &\\text{[linear model]} \\\\\n  \\alpha &\\sim \\text{Normal}(0,1000) &\\text{[prior for intercept}] \\\\\n  \\beta &\\sim \\text{Normal}(0,1000) &\\text{[prior for slope}] \\\\\n  \\sigma &\\sim \\text{Uniform}(0,100) &\\text{[prior for standard deviation}] \\\\\n\\end{aligned}\n\\]"
+    "text": "Model with complete pooling (all species are the same)\n\\[\\begin{aligned}\n   \\text{nseeds}_i &\\sim \\text{Normal}(\\mu_i,\\sigma^2) &\\text{[likelihood]} \\\\\n  \\mu_i & = \\alpha + \\beta \\; \\text{biomass}_{i} &\\text{[linear model]} \\\\\n  \\alpha &\\sim \\text{Normal}(0,1000) &\\text{[prior for intercept}] \\\\\n  \\beta &\\sim \\text{Normal}(0,1000) &\\text{[prior for slope}] \\\\\n  \\sigma &\\sim \\text{Uniform}(0,100) &\\text{[prior for standard deviation}] \\\\\n\\end{aligned}\\]"
   },
   {
     "objectID": "slides/mixedmodels.html#read-in-and-manipulate-data",
     "href": "slides/mixedmodels.html#read-in-and-manipulate-data",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Read in and manipulate data",
     "text": "Read in and manipulate data\n\n\n# read in data\nVMG &lt;- read_csv2(\"dat/VMG.csv\") %&gt;%\n  mutate(Sp = as_factor(Sp), Vm = as.numeric(Vm))\n# nb of seeds\ny &lt;- log(VMG$NGrTotest)\n# biomass\nx &lt;- VMG$Vm\nx &lt;- (x - mean(x))/sd(x)\n# species name\nSp &lt;- VMG$Sp\n# species label\nspecies &lt;- as.numeric(Sp)\n# species name\nnbspecies &lt;- length(levels(Sp))\n# total nb of measurements \nn &lt;- length(y)"
   },
   {
     "objectID": "slides/mixedmodels.html#specify-the-model-in-jags",
     "href": "slides/mixedmodels.html#specify-the-model-in-jags",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Specify the model in Jags",
     "text": "Specify the model in Jags\n\n\nmodel &lt;- \npaste(\"\nmodel{\nfor(i in 1:n){\n    y[i] ~ dnorm(mu[i], tau.y)\n    mu[i] &lt;- a + b * x[i]\n    }\ntau.y &lt;- 1 / (sigma.y * sigma.y)\nsigma.y ~ dunif(0,100)\na ~ dnorm(0,0.001)\nb ~ dnorm(0,0.001)\n}\n\")\nwriteLines(model,\"code/completepooling.bug\")"
   },
   {
     "objectID": "slides/mixedmodels.html#prepare-ingredients-for-running-jags",
     "href": "slides/mixedmodels.html#prepare-ingredients-for-running-jags",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Prepare ingredients for running Jags",
     "text": "Prepare ingredients for running Jags\n\n# data\nallom.data &lt;- list(y = y, n = n, x = x)\n\n# initial values\ninit1 &lt;- list(a=rnorm(1), b=rnorm(1),sigma.y=runif(1))\ninit2 &lt;- list(a=rnorm(1), b=rnorm(1),sigma.y=runif(1))\ninits &lt;- list(init1,init2)\n\n# parameters to be estimated\nallom.parameters &lt;- c(\"a\", \"b\", \"sigma.y\")"
   },
   {
     "objectID": "slides/mixedmodels.html#run-jags",
     "href": "slides/mixedmodels.html#run-jags",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Run Jags",
     "text": "Run Jags\n\n\nallom.1 &lt;- jags(allom.data,\n                inits,\n                allom.parameters,\n                n.iter = 2500,\n                model.file = \"code/completepooling.bug\", \n                n.chains = 2, \n                n.burn = 1000)\n#&gt; Compiling model graph\n#&gt;    Resolving undeclared variables\n#&gt;    Allocating nodes\n#&gt; Graph information:\n#&gt;    Observed stochastic nodes: 488\n#&gt;    Unobserved stochastic nodes: 3\n#&gt;    Total graph size: 1956\n#&gt; \n#&gt; Initializing model"
   },
   {
     "objectID": "slides/mixedmodels.html#display-results",
     "href": "slides/mixedmodels.html#display-results",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Display results",
-    "text": "Display results\n\n\nallom.1\n#&gt; Inference for Bugs model at \"code/completepooling.bug\", fit using jags,\n#&gt;  2 chains, each with 2500 iterations (first 1000 discarded)\n#&gt;  n.sims = 3000 iterations saved. Running time = 0.411 secs\n#&gt;           mu.vect sd.vect     2.5%      25%      50%      75%    97.5%  Rhat\n#&gt; a          13.925   0.482   13.011   13.600   13.920   14.257   14.869 1.001\n#&gt; b           3.575   0.480    2.614    3.244    3.580    3.904    4.531 1.001\n#&gt; sigma.y    10.452   0.335    9.824   10.219   10.445   10.667   11.141 1.002\n#&gt; deviance 3672.098   2.494 3669.270 3670.300 3671.435 3673.165 3678.697 1.001\n#&gt;          n.eff\n#&gt; a         3000\n#&gt; b         3000\n#&gt; sigma.y   1300\n#&gt; deviance  2300\n#&gt; \n#&gt; For each parameter, n.eff is a crude measure of effective sample size,\n#&gt; and Rhat is the potential scale reduction factor (at convergence, Rhat=1).\n#&gt; \n#&gt; DIC info (using the rule: pV = var(deviance)/2)\n#&gt; pV = 3.1 and DIC = 3675.2\n#&gt; DIC is an estimate of expected predictive error (lower deviance is better)."
+    "text": "Display results\n\n\nallom.1\n#&gt; Inference for Bugs model at \"code/completepooling.bug\", fit using jags,\n#&gt;  2 chains, each with 2500 iterations (first 1000 discarded)\n#&gt;  n.sims = 3000 iterations saved. Running time = 0.408 secs\n#&gt;           mu.vect sd.vect     2.5%      25%      50%      75%    97.5%  Rhat\n#&gt; a          13.918   0.472   12.996   13.598   13.925   14.224   14.853 1.001\n#&gt; b           3.558   0.476    2.615    3.235    3.563    3.887    4.479 1.001\n#&gt; sigma.y    10.430   0.339    9.795   10.190   10.423   10.659   11.104 1.003\n#&gt; deviance 3672.069   2.485 3669.221 3670.278 3671.419 3673.148 3678.199 1.008\n#&gt;          n.eff\n#&gt; a         3000\n#&gt; b         1900\n#&gt; sigma.y   2300\n#&gt; deviance   950\n#&gt; \n#&gt; For each parameter, n.eff is a crude measure of effective sample size,\n#&gt; and Rhat is the potential scale reduction factor (at convergence, Rhat=1).\n#&gt; \n#&gt; DIC info (using the rule: pV = var(deviance)/2)\n#&gt; pV = 3.1 and DIC = 3675.2\n#&gt; DIC is an estimate of expected predictive error (lower deviance is better)."
   },
   {
     "objectID": "slides/mixedmodels.html#compare-with-frequentist-approach",
     "href": "slides/mixedmodels.html#compare-with-frequentist-approach",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Compare with Frequentist approach",
     "text": "Compare with Frequentist approach\n\nfreq_lm &lt;- lm(y ~ x, data = allom.data) \nfreq_lm\n#&gt; \n#&gt; Call:\n#&gt; lm(formula = y ~ x, data = allom.data)\n#&gt; \n#&gt; Coefficients:\n#&gt; (Intercept)            x  \n#&gt;      13.927        3.578"
   },
   {
     "objectID": "slides/mixedmodels.html#output",
     "href": "slides/mixedmodels.html#output",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Output",
     "text": "Output"
   },
   {
     "objectID": "slides/mixedmodels.html#model-with-partial-pooling-species-random-effect",
     "href": "slides/mixedmodels.html#model-with-partial-pooling-species-random-effect",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Model with partial pooling (species random effect)",
     "text": "Model with partial pooling (species random effect)"
   },
   {
     "objectID": "slides/mixedmodels.html#model-with-partial-pooling-all-species-related-in-some-way",
     "href": "slides/mixedmodels.html#model-with-partial-pooling-all-species-related-in-some-way",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Model with partial pooling (all species related in some way)",
-    "text": "Model with partial pooling (all species related in some way)\n\\[\n\\begin{aligned}\n   \\text{nseeds}_i &\\sim \\text{Normal}(\\mu_i,\\sigma^2) &\\text{[likelihood]} \\\\\n  \\mu_i & = \\alpha_{\\text{species}[i]} + \\beta \\; \\text{biomass}_{i} &\\text{[linear model]} \\\\\n  \\alpha_j &\\sim \\text{Normal}(\\bar{\\alpha},\\sigma_{\\alpha}) &\\text{[prior for varying intercepts}] \\\\\n  \\bar{\\alpha} &\\sim \\text{Normal}(0,1000) &\\text{[prior for population mean}] \\\\\n  \\sigma_{\\alpha} &\\sim \\text{Uniform}(0,100) &\\text{[prior for }\\sigma_{\\alpha}] \\\\\n  \\beta &\\sim \\text{Normal}(0,1000) &\\text{[prior for slope}] \\\\\n  \\sigma &\\sim \\text{Uniform}(0,100) &\\text{[prior for }\\sigma] \\\\\n\\end{aligned}\n\\]"
+    "text": "Model with partial pooling (all species related in some way)\n\\[\\begin{aligned}\n   \\text{nseeds}_i &\\sim \\text{Normal}(\\mu_i,\\sigma^2) &\\text{[likelihood]} \\\\\n  \\mu_i & = \\alpha_{\\text{species}[i]} + \\beta \\; \\text{biomass}_{i} &\\text{[linear model]} \\\\\n  \\alpha_j &\\sim \\text{Normal}(\\bar{\\alpha},\\sigma_{\\alpha}) &\\text{[prior for varying intercepts}] \\\\\n  \\bar{\\alpha} &\\sim \\text{Normal}(0,1000) &\\text{[prior for population mean}] \\\\\n  \\sigma_{\\alpha} &\\sim \\text{Uniform}(0,100) &\\text{[prior for }\\sigma_{\\alpha}] \\\\\n  \\beta &\\sim \\text{Normal}(0,1000) &\\text{[prior for slope}] \\\\\n  \\sigma &\\sim \\text{Uniform}(0,100) &\\text{[prior for }\\sigma] \\\\\n\\end{aligned}\\]"
   },
   {
     "objectID": "slides/mixedmodels.html#implementation-in-jags",
     "href": "slides/mixedmodels.html#implementation-in-jags",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Implementation in Jags",
     "text": "Implementation in Jags\n\n\nmodel &lt;- paste(\"\nmodel {\n  for (i in 1:n){\n    y[i] ~ dnorm(mu[i], tau.y)\n    mu[i] &lt;- a[species[i]] + b * x[i]\n  }\n  tau.y &lt;- 1/ (sigma.y * sigma.y)\n  sigma.y ~ dunif(0, 100)\n  for (j in 1:nbspecies){ \n    a[j] ~ dnorm(mu.a, tau.a)\n  }\n  mu.a ~ dnorm(0, 0.001)\n  tau.a &lt;- 1/(sigma.a * sigma.a)\n  sigma.a ~ dunif(0, 100)\n  b ~ dnorm (0, 0.001)    \n}\")\nwriteLines(model,\"code/varint.bug\")"
   },
   {
     "objectID": "slides/mixedmodels.html#prepare-ingredients-for-running-jags-1",
     "href": "slides/mixedmodels.html#prepare-ingredients-for-running-jags-1",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Prepare ingredients for running Jags",
     "text": "Prepare ingredients for running Jags\n\nallom.data &lt;- list(n = n, \n                   nbspecies = nbspecies,\n                   x = x,\n                   y = y,\n                   species = species)\ninit1 &lt;- list(a = rnorm(nbspecies), b = rnorm(1), mu.a = rnorm(1), \n              sigma.y = runif(1), sigma.a=runif(1))\ninit2 &lt;- list(a = rnorm(nbspecies), b = rnorm(1), mu.a = rnorm(1), \n              sigma.y = runif(1), sigma.a = runif(1))\ninits &lt;- list(init1,init2)\nallom.parameters &lt;- c(\"b\", \"mu.a\",\"sigma.y\", \"sigma.a\")"
   },
   {
     "objectID": "slides/mixedmodels.html#run-jags-1",
     "href": "slides/mixedmodels.html#run-jags-1",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Run Jags",
     "text": "Run Jags\n\n\nallom.2 &lt;- jags(allom.data,\n                inits,\n                allom.parameters, \n                n.iter = 2500,\n                model.file = \"code/varint.bug\", \n                n.chains = 2, \n                n.burn = 1000)\n#&gt; Compiling model graph\n#&gt;    Resolving undeclared variables\n#&gt;    Allocating nodes\n#&gt; Graph information:\n#&gt;    Observed stochastic nodes: 488\n#&gt;    Unobserved stochastic nodes: 37\n#&gt;    Total graph size: 2484\n#&gt; \n#&gt; Initializing model"
   },
   {
     "objectID": "slides/mixedmodels.html#display-results-1",
     "href": "slides/mixedmodels.html#display-results-1",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Display results",
-    "text": "Display results\n\n\nallom.2\n#&gt; Inference for Bugs model at \"code/varint.bug\", fit using jags,\n#&gt;  2 chains, each with 2500 iterations (first 1000 discarded)\n#&gt;  n.sims = 3000 iterations saved. Running time = 0.428 secs\n#&gt;           mu.vect sd.vect     2.5%      25%      50%      75%    97.5%  Rhat\n#&gt; b           0.474   0.244   -0.007    0.308    0.477    0.638    0.953 1.001\n#&gt; mu.a       14.504   1.973   10.648   13.200   14.548   15.802   18.256 1.001\n#&gt; sigma.a    11.154   1.557    8.670   10.075   10.984   12.022   14.538 1.005\n#&gt; sigma.y     3.071   0.102    2.877    3.005    3.066    3.133    3.289 1.001\n#&gt; deviance 2477.931   8.797 2462.894 2471.497 2477.238 2483.775 2497.055 1.001\n#&gt;          n.eff\n#&gt; b         3000\n#&gt; mu.a      3000\n#&gt; sigma.a   1700\n#&gt; sigma.y   3000\n#&gt; deviance  2700\n#&gt; \n#&gt; For each parameter, n.eff is a crude measure of effective sample size,\n#&gt; and Rhat is the potential scale reduction factor (at convergence, Rhat=1).\n#&gt; \n#&gt; DIC info (using the rule: pV = var(deviance)/2)\n#&gt; pV = 38.7 and DIC = 2516.6\n#&gt; DIC is an estimate of expected predictive error (lower deviance is better)."
+    "text": "Display results\n\n\nallom.2\n#&gt; Inference for Bugs model at \"code/varint.bug\", fit using jags,\n#&gt;  2 chains, each with 2500 iterations (first 1000 discarded)\n#&gt;  n.sims = 3000 iterations saved. Running time = 0.427 secs\n#&gt;           mu.vect sd.vect     2.5%      25%      50%      75%    97.5%  Rhat\n#&gt; b           0.476   0.244   -0.011    0.315    0.477    0.639    0.957 1.004\n#&gt; mu.a       14.416   1.938   10.726   13.165   14.415   15.716   18.291 1.001\n#&gt; sigma.a    11.085   1.445    8.680   10.054   10.926   11.956   14.360 1.001\n#&gt; sigma.y     3.073   0.100    2.886    3.002    3.071    3.139    3.278 1.001\n#&gt; deviance 2478.473   8.835 2463.517 2472.028 2477.829 2484.216 2497.573 1.002\n#&gt;          n.eff\n#&gt; b         1400\n#&gt; mu.a      3000\n#&gt; sigma.a   3000\n#&gt; sigma.y   3000\n#&gt; deviance  1700\n#&gt; \n#&gt; For each parameter, n.eff is a crude measure of effective sample size,\n#&gt; and Rhat is the potential scale reduction factor (at convergence, Rhat=1).\n#&gt; \n#&gt; DIC info (using the rule: pV = var(deviance)/2)\n#&gt; pV = 39.0 and DIC = 2517.5\n#&gt; DIC is an estimate of expected predictive error (lower deviance is better)."
   },
   {
     "objectID": "slides/mixedmodels.html#compare-with-frequentist-approach-1",
     "href": "slides/mixedmodels.html#compare-with-frequentist-approach-1",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Compare with Frequentist approach",
     "text": "Compare with Frequentist approach\n\n\nlibrary(lme4)\nfreq_lmm &lt;- lmer(y ~ x + (1 | species), allom.data, REML = FALSE)   \nfreq_lmm\n#&gt; Linear mixed model fit by maximum likelihood  ['lmerMod']\n#&gt; Formula: y ~ x + (1 | species)\n#&gt;    Data: allom.data\n#&gt;       AIC       BIC    logLik -2*log(L)  df.resid \n#&gt;  2652.606  2669.368 -1322.303  2644.606       484 \n#&gt; Random effects:\n#&gt;  Groups   Name        Std.Dev.\n#&gt;  species  (Intercept) 10.472  \n#&gt;  Residual              3.058  \n#&gt; Number of obs: 488, groups:  species, 33\n#&gt; Fixed Effects:\n#&gt; (Intercept)            x  \n#&gt;      14.526        0.479"
   },
   {
     "objectID": "slides/mixedmodels.html#compare-complete-pooling-vs-partial-pooling",
     "href": "slides/mixedmodels.html#compare-complete-pooling-vs-partial-pooling",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Compare complete pooling vs partial pooling",
     "text": "Compare complete pooling vs partial pooling"
   },
   {
     "objectID": "slides/mixedmodels.html#model-with-no-pooling-all-species-unrelated",
     "href": "slides/mixedmodels.html#model-with-no-pooling-all-species-unrelated",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Model with no pooling (all species unrelated)",
-    "text": "Model with no pooling (all species unrelated)\n\\[\n\\begin{aligned}\n   \\text{nseeds}_i &\\sim \\text{Normal}(\\mu_i,\\sigma^2) &\\text{[likelihood]} \\\\\n  \\mu_i & = \\alpha_{\\text{species}[i]} + \\beta \\; \\text{biomass}_{i} &\\text{[linear model]} \\\\\n  \\alpha_j &\\sim \\text{Normal}(0,1000) &\\text{[prior for intercepts}] \\\\\n  \\beta &\\sim \\text{Normal}(0,1000) &\\text{[prior for slope}] \\\\\n  \\sigma &\\sim \\text{Uniform}(0,100) &\\text{[prior for}\\sigma] \\\\\n\\end{aligned}\n\\]"
+    "text": "Model with no pooling (all species unrelated)\n\\[\\begin{aligned}\n   \\text{nseeds}_i &\\sim \\text{Normal}(\\mu_i,\\sigma^2) &\\text{[likelihood]} \\\\\n  \\mu_i & = \\alpha_{\\text{species}[i]} + \\beta \\; \\text{biomass}_{i} &\\text{[linear model]} \\\\\n  \\alpha_j &\\sim \\text{Normal}(0,1000) &\\text{[prior for intercepts}] \\\\\n  \\beta &\\sim \\text{Normal}(0,1000) &\\text{[prior for slope}] \\\\\n  \\sigma &\\sim \\text{Uniform}(0,100) &\\text{[prior for}\\sigma] \\\\\n\\end{aligned}\\]"
   },
   {
     "objectID": "slides/mixedmodels.html#implementation-in-jags-1",
     "href": "slides/mixedmodels.html#implementation-in-jags-1",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Implementation in Jags",
     "text": "Implementation in Jags\n\n\nmodel &lt;- paste(\"\nmodel {\n  for (i in 1:n){\n    y[i] ~ dnorm (mu[i], tau.y)\n    mu[i] &lt;- a[species[i]] + b * x[i]\n  }\n  tau.y &lt;- 1 / (sigma.y * sigma.y)\n  sigma.y ~ dunif(0, 100)\n  for (j in 1:nbspecies){\n    a[j] ~ dnorm(0, 0.001)\n  }\n  b ~ dnorm(0,0.1)    \n}\")\nwriteLines(model,\"code/nopooling.bug\")"
   },
   {
     "objectID": "slides/mixedmodels.html#prepare-ingredients",
     "href": "slides/mixedmodels.html#prepare-ingredients",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Prepare ingredients",
     "text": "Prepare ingredients\n\nallom.data &lt;- list(n = n, \n                   nbspecies = nbspecies, \n                   x = x, \n                   y = y, \n                   species = species)\ninit1 &lt;- list(a = rnorm(nbspecies), b = rnorm(1), sigma.y = runif(1))\ninit2 &lt;- list(a = rnorm(nbspecies), b = rnorm(1), sigma.y = runif(1))\ninits&lt;-list(init1, init2)\nallom.parameters &lt;- c(\"a\",\"b\",\"sigma.y\")"
   },
   {
     "objectID": "slides/mixedmodels.html#run-jags-2",
     "href": "slides/mixedmodels.html#run-jags-2",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Run JAGS",
     "text": "Run JAGS\n\n\nallom.3 &lt;- jags(data = allom.data,\n                inits = inits,\n                parameters.to.save = allom.parameters, \n                n.iter = 2500,\n                model.file = \"code/nopooling.bug\", \n                n.chains = 2, \n                n.burn = 1000)\n#&gt; Compiling model graph\n#&gt;    Resolving undeclared variables\n#&gt;    Allocating nodes\n#&gt; Graph information:\n#&gt;    Observed stochastic nodes: 488\n#&gt;    Unobserved stochastic nodes: 35\n#&gt;    Total graph size: 2481\n#&gt; \n#&gt; Initializing model"
   },
   {
     "objectID": "slides/mixedmodels.html#display-results-2",
     "href": "slides/mixedmodels.html#display-results-2",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Display results",
-    "text": "Display results\n\n\nallom.3$BUGSoutput$summary[c(1:4, 32:33, 34), -c(4,6)]\n#&gt;             mean        sd        2.5%        50%      97.5%     Rhat n.eff\n#&gt; a[1]   8.1613622 0.8418764  6.52847418  8.1558923  9.8825344 1.001516  1800\n#&gt; a[2]  30.7646160 0.8901320 29.00851435 30.7557711 32.5092052 1.005854   290\n#&gt; a[3]   6.6521065 1.1866228  4.31934058  6.6475050  9.0201206 1.000682  3000\n#&gt; a[4]  17.6397245 0.8047809 16.03604138 17.6208564 19.2528813 1.002470   830\n#&gt; a[32]  6.3688872 0.8021091  4.78405158  6.3692602  7.9365076 1.000870  3000\n#&gt; a[33]  6.6068846 0.8113456  5.05845153  6.6018792  8.2259995 1.001149  3000\n#&gt; b      0.4356356 0.2423487 -0.05836499  0.4349297  0.9022658 1.004504   390"
+    "text": "Display results\n\n\nallom.3$BUGSoutput$summary[c(1:4, 32:33, 34), -c(4,6)]\n#&gt;             mean        sd        2.5%        50%      97.5%     Rhat n.eff\n#&gt; a[1]   8.1551249 0.8294260  6.52758406  8.1709202  9.8042985 1.000723  3000\n#&gt; a[2]  30.7327298 0.9150543 28.89574847 30.7176344 32.5085007 1.001500  1800\n#&gt; a[3]   6.6352271 1.1796095  4.35446491  6.6295516  9.0076633 1.000715  3000\n#&gt; a[4]  17.6242023 0.8019125 16.05179106 17.6210539 19.1986873 1.001024  3000\n#&gt; a[32]  6.3839479 0.8065496  4.79491313  6.3748131  7.9757866 1.003226   590\n#&gt; a[33]  6.6266040 0.8266295  4.98605097  6.6184645  8.2739543 1.001117  3000\n#&gt; b      0.4390759 0.2454835 -0.03179495  0.4369763  0.9133441 1.001077  3000"
   },
   {
     "objectID": "slides/mixedmodels.html#compare-with-frequentist-approach-2",
     "href": "slides/mixedmodels.html#compare-with-frequentist-approach-2",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Compare with Frequentist approach",
     "text": "Compare with Frequentist approach\n\nlm(y ~ -1 + as.factor(species) + x, data = allom.data) %&gt;% \n  broom::tidy() %&gt;% \n  slice(c(1:4, 32:33, 34))\n#&gt; # A tibble: 7 × 5\n#&gt;   term                 estimate std.error statistic   p.value\n#&gt;   &lt;chr&gt;                   &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;\n#&gt; 1 as.factor(species)1     8.17      0.824      9.92 3.92e- 21\n#&gt; 2 as.factor(species)2    30.8       0.895     34.4  1.67e-128\n#&gt; 3 as.factor(species)3     6.67      1.16       5.76 1.56e-  8\n#&gt; 4 as.factor(species)4    17.6       0.791     22.3  5.32e- 75\n#&gt; 5 as.factor(species)32    6.38      0.797      8.01 9.95e- 15\n#&gt; 6 as.factor(species)33    6.63      0.800      8.29 1.33e- 15\n#&gt; 7 x                       0.441     0.243      1.81 7.06e-  2"
   },
   {
     "objectID": "slides/mixedmodels.html#compare-complete-pooling-vs-partial-pooling-vs-no-pooling",
     "href": "slides/mixedmodels.html#compare-complete-pooling-vs-partial-pooling-vs-no-pooling",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Compare complete pooling vs partial pooling vs no pooling",
     "text": "Compare complete pooling vs partial pooling vs no pooling"
   },
   {
     "objectID": "slides/mixedmodels.html#code-part-1",
     "href": "slides/mixedmodels.html#code-part-1",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Code: part 1",
     "text": "Code: part 1\nmodel &lt;-    \npaste(\" \n# varying-intercept, varying-slope allometry model  \n# with Vm as a species predictor    \n    \nmodel { \n  for (i in 1:n){   \n    y[i] ~ dnorm (mu[i], tau.y) \n    mu[i] &lt;- a[species[i]] + b[species[i]] * x[i]   \n  } \n    \n  tau.y &lt;- pow(sigma.y, -2) \n  sigma.y ~ dunif (0, 100)  \n    \n..."
   },
   {
     "objectID": "slides/mixedmodels.html#code-part-2",
     "href": "slides/mixedmodels.html#code-part-2",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Code: part 2",
     "text": "Code: part 2\n  for (j in 1:nbspecies){   \n    a[j] ~ dnorm (mu.a, tau.a)  \n    b[j] ~ dnorm (mu.b, tau.b)  \n  } \n    \n  mu.a ~ dnorm (0, .001)    \n  tau.a &lt;- pow(sigma.a, -2) \n  sigma.a ~ dunif (0, 100)  \n  mu.b ~ dnorm (0, .001)    \n  tau.b &lt;- pow(sigma.b, -2) \n  sigma.b ~ dunif (0, 100)  \n    \n}   \n\")  \nwriteLines(model,\"code/varintvarslope.bug\")"
   },
   {
     "objectID": "slides/mixedmodels.html#prepare-ingredients-1",
     "href": "slides/mixedmodels.html#prepare-ingredients-1",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Prepare ingredients",
     "text": "Prepare ingredients\n\ninit1 &lt;- list(a = rnorm(nbspecies), b = rnorm(nbspecies), \n              mu.a = rnorm(1), mu.b = rnorm(1), \n              sigma.y = runif(1), sigma.a = runif(1), sigma.b = runif(1))   \ninit2 &lt;- list(a = rnorm(nbspecies), b = rnorm(nbspecies), \n              mu.a = rnorm(1), mu.b = rnorm(1), \n              sigma.y = runif(1), sigma.a = runif(1), sigma.b = runif(1))   \ninits &lt;- list(init1, init2) \nallom.parameters &lt;- c (\"a\",\"b\",\"mu.a\",\"mu.b\",\"sigma.y\",\"sigma.a\",\"sigma.b\")"
   },
   {
     "objectID": "slides/mixedmodels.html#run-jags-3",
     "href": "slides/mixedmodels.html#run-jags-3",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Run Jags",
     "text": "Run Jags\n\n\nallom.4 &lt;- jags(data = allom.data,\n                inits = inits,\n                parameters.to.save = allom.parameters, \n                n.iter = 2500,\n                model.file = \"code/varintvarslope.bug\", \n                n.chains = 2, \n                n.burn = 1000)  \n#&gt; Compiling model graph\n#&gt;    Resolving undeclared variables\n#&gt;    Allocating nodes\n#&gt; Graph information:\n#&gt;    Observed stochastic nodes: 488\n#&gt;    Unobserved stochastic nodes: 71\n#&gt;    Total graph size: 2521\n#&gt; \n#&gt; Initializing model"
   },
   {
     "objectID": "slides/mixedmodels.html#display-results-3",
     "href": "slides/mixedmodels.html#display-results-3",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Display results",
-    "text": "Display results\n\n\nround(allom.4$BUGSoutput$summary[c(1:2, 32:33, 34:35, 65:66, 68:72), -c(4,6)],2)\n#&gt;          mean    sd   2.5%   50% 97.5% Rhat n.eff\n#&gt; a[1]     7.68  1.28   5.22  7.67 10.14 1.00  3000\n#&gt; a[2]    26.54  5.89  15.20 26.28 38.28 1.01  1200\n#&gt; a[32]    8.64  1.87   4.78  8.67 12.16 1.03   100\n#&gt; a[33]   12.17  3.31   5.58 12.10 18.73 1.04   180\n#&gt; b[1]     1.86  2.78  -3.52  1.87  7.26 1.00  3000\n#&gt; b[2]    -6.82 10.20 -26.55 -7.29 13.63 1.01   490\n#&gt; b[32]    5.85  4.30  -2.83  5.88 14.06 1.02   130\n#&gt; b[33]   11.22  6.37  -1.43 11.14 23.57 1.01   360\n#&gt; mu.a    16.60  1.95  12.86 16.60 20.50 1.00  3000\n#&gt; mu.b     4.84  2.13   0.78  4.81  9.06 1.00  3000\n#&gt; sigma.a 10.87  1.48   8.43 10.71 14.24 1.00  3000\n#&gt; sigma.b 10.86  2.07   7.46 10.66 15.64 1.01   110\n#&gt; sigma.y  2.67  0.09   2.49  2.67  2.86 1.01  3000"
+    "text": "Display results\n\n\nround(allom.4$BUGSoutput$summary[c(1:2, 32:33, 34:35, 65:66, 68:72), -c(4,6)],2)\n#&gt;          mean   sd   2.5%   50% 97.5% Rhat n.eff\n#&gt; a[1]     7.62 1.28   5.06  7.63 10.12 1.00  1800\n#&gt; a[2]    25.12 4.92  14.82 25.35 34.05 1.01   140\n#&gt; a[32]    8.41 1.85   4.65  8.44 11.94 1.00  2000\n#&gt; a[33]   12.53 4.15   3.81 12.86 19.94 1.01   230\n#&gt; b[1]     1.92 2.81  -3.38  1.87  7.51 1.00  1200\n#&gt; b[2]    -9.33 8.55 -27.30 -8.72  6.14 1.01   130\n#&gt; b[32]    5.30 4.27  -3.34  5.34 13.58 1.00  1500\n#&gt; b[33]   11.89 8.00  -4.90 12.47 26.53 1.01   250\n#&gt; mu.a    16.80 2.04  12.66 16.80 20.86 1.00  3000\n#&gt; mu.b     5.22 2.39   0.51  5.24  9.78 1.00  3000\n#&gt; sigma.a 10.89 1.48   8.43 10.79 14.15 1.01   330\n#&gt; sigma.b 12.23 2.29   8.51 11.97 17.46 1.01   150\n#&gt; sigma.y  2.65 0.09   2.48  2.65  2.84 1.00  3000"
   },
   {
     "objectID": "slides/mixedmodels.html#compare-with-frequentist-approach-3",
     "href": "slides/mixedmodels.html#compare-with-frequentist-approach-3",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Compare with Frequentist approach",
     "text": "Compare with Frequentist approach\n\n\nfreq_lmm2 &lt;- lmer (y ~ x + (1 + x | species), allom.data, REML = FALSE) \nfreq_lmm2\n#&gt; Linear mixed model fit by maximum likelihood  ['lmerMod']\n#&gt; Formula: y ~ x + (1 + x | species)\n#&gt;    Data: allom.data\n#&gt;       AIC       BIC    logLik -2*log(L)  df.resid \n#&gt;  2609.941  2635.083 -1298.971  2597.941       482 \n#&gt; Random effects:\n#&gt;  Groups   Name        Std.Dev. Corr \n#&gt;  species  (Intercept) 10.409        \n#&gt;           x           11.325   0.22 \n#&gt;  Residual              2.652        \n#&gt; Number of obs: 488, groups:  species, 33\n#&gt; Fixed Effects:\n#&gt; (Intercept)            x  \n#&gt;      16.866        5.244"
   },
   {
     "objectID": "slides/mixedmodels.html#compare-with-frequentist-approach---with-no-correlation",
     "href": "slides/mixedmodels.html#compare-with-frequentist-approach---with-no-correlation",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Compare with Frequentist approach - with no correlation",
     "text": "Compare with Frequentist approach - with no correlation\n\n\nfreq_lmm_wocorr &lt;- lmer(y ~ x + (1 | species) +     \n                                   (0 + x | species), allom.data, REML = FALSE) \nfreq_lmm_wocorr\n#&gt; Linear mixed model fit by maximum likelihood  ['lmerMod']\n#&gt; Formula: y ~ x + (1 | species) + (0 + x | species)\n#&gt;    Data: allom.data\n#&gt;       AIC       BIC    logLik -2*log(L)  df.resid \n#&gt;  2609.086  2630.037 -1299.543  2599.086       483 \n#&gt; Random effects:\n#&gt;  Groups    Name        Std.Dev.\n#&gt;  species   (Intercept) 10.203  \n#&gt;  species.1 x           10.632  \n#&gt;  Residual               2.661  \n#&gt; Number of obs: 488, groups:  species, 33\n#&gt; Fixed Effects:\n#&gt; (Intercept)            x  \n#&gt;      16.688        4.929"
   },
   {
     "objectID": "slides/mixedmodels.html#shrinkage-results-from-pooling-of-information",
     "href": "slides/mixedmodels.html#shrinkage-results-from-pooling-of-information",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Shrinkage results from pooling of information",
     "text": "Shrinkage results from pooling of information\n\n\nVarying effect estimates shrink towards mean (\\(\\bar{\\alpha}\\)).\nAvoids underfitting as in complete pooling model (null variance) or overfitting as in no pooling model (infinite variance).\nVarying effects: adaptive regularization through cluster variance estimation.\nFurther from mean, more shrinkage.\nFewer data in cluster, more shrinkage."
   },
   {
     "objectID": "slides/mixedmodels.html#multilevel-models-in-a-nutshell",
     "href": "slides/mixedmodels.html#multilevel-models-in-a-nutshell",
-    "title": "8. Heterogeneity and multilevel models (aka mixed models)",
+    "title": "Heterogeneity and multilevel models (aka mixed models)",
     "section": "Multilevel models in a nutshell",
     "text": "Multilevel models in a nutshell\n\n\nShrinkage via pooling is desirable. The no-pooling model overstates variation among clusters and makes the individual clusters look more different than they are (overfitting). The complete-pooling model simply ignores the variation among clusters (underfitting).\nWe can generalize to a wider population. Is there an allometry relationship between number of seeds and biomass?\nWe may consider varying slopes. We’d need to deal with correlations between intercept and slope random effects. Open a whole new world with spatial (or time) autocorrelation, phylogenetic regressions, quantitative genetics, network models.\nWe may include predictors at the cluster level. Imagine we know something about functional traits, and wish to determine whether some species-to-species variation in the allometry relationship is explained by these traits."
   },
   {
     "objectID": "slides/motivations.html",
     "href": "slides/motivations.html",
-    "title": "1. An introduction to Bayesian inference",
+    "title": "An introduction to Bayesian inference",
     "section": "",
     "text": "Ruth King, Byron Morgan, Steve Brooks (our workshops and Bayesian analysis for population ecology book).\nRichard McElreath (Statistical rethinking book and lecture videos).\nJim Albert and Jingchen Hu (Probability and Bayesian modelling book).\nMaterials shared by Tristan Marh, Jason Matthiopoulos, Francisco Rodriguez Sanchez, Kerrie Mengersen and Mark Lai."
   },
   {
     "objectID": "slides/motivations.html#credit-where-credits-due",
     "href": "slides/motivations.html#credit-where-credits-due",
-    "title": "1. An introduction to Bayesian inference",
-    "section": "",
-    "text": "Ruth King, Byron Morgan, Steve Brooks (our workshops and Bayesian analysis for population ecology book).\nRichard McElreath (Statistical rethinking book and lecture videos).\nJim Albert and Jingchen Hu (Probability and Bayesian modelling book).\nMaterials shared by Tristan Marh, Jason Matthiopoulos, Francisco Rodriguez Sanchez, Kerrie Mengersen and Mark Lai."
+    "title": "An introduction to Bayesian inference",
+    "section": "Credit where credit’s due",
+    "text": "Credit where credit’s due\n\nRuth King, Byron Morgan, Steve Brooks (our workshops and Bayesian analysis for population ecology book).\nRichard McElreath (Statistical rethinking book and lecture videos).\nJim Albert and Jingchen Hu (Probability and Bayesian modelling book).\nMaterials shared by Tristan Marh, Jason Matthiopoulos, Francisco Rodriguez Sanchez, Kerrie Mengersen and Mark Lai."
   },
   {
     "objectID": "slides/motivations.html#slides-code-and-data",
     "href": "slides/motivations.html#slides-code-and-data",
-    "title": "1. An introduction to Bayesian inference",
+    "title": "An introduction to Bayesian inference",
     "section": "Slides, code and data",
     "text": "Slides, code and data\n\nAll material prepared with R.\nQuarto used to write reproducible material.\nDedicated website https://oliviergimenez.github.io/bayesian-stats-with-R/."
   },
   {
     "objectID": "slides/motivations.html#objectives",
     "href": "slides/motivations.html#objectives",
-    "title": "1. An introduction to Bayesian inference",
+    "title": "An introduction to Bayesian inference",
     "section": "Objectives",
     "text": "Objectives\n\nTry and demystify Bayesian statistics, and what we call MCMC.\nMake the difference between Bayesian and Frequentist analyses.\nUnderstand the Methods section of ecological papers doing Bayesian stuff.\nRun Bayesian analyses, safely hopefully."
   },
   {
     "objectID": "slides/motivations.html#what-is-on-our-plate",
     "href": "slides/motivations.html#what-is-on-our-plate",
-    "title": "1. An introduction to Bayesian inference",
+    "title": "An introduction to Bayesian inference",
     "section": "What is on our plate?",
     "text": "What is on our plate?\n\nAn introduction to Bayesian inference\nThe likelihood\nBayesian analyses by hand\nA detour to explore priors\nMarkov chains Monte Carlo methods (MCMC)\nBayesian analyses in R with Jags and brms\nContrast scientific hypotheses with model selection\nHeterogeneity and multilevel models (aka mixed models)\nConclusions"
   },
   {
     "objectID": "slides/motivations.html#a-reminder-on-conditional-probabilities",
     "href": "slides/motivations.html#a-reminder-on-conditional-probabilities",
-    "title": "1. An introduction to Bayesian inference",
+    "title": "An introduction to Bayesian inference",
     "section": "A reminder on conditional probabilities",
-    "text": "A reminder on conditional probabilities\n\n\n\\(\\Pr(A \\mid B)\\): Probability of A given B\nThe ordering matters: \\(\\Pr(A \\mid B)\\) is not the same as \\(\\Pr(B \\mid A)\\).\n\\(\\Pr(A \\mid B) = \\displaystyle{\\frac{\\Pr(A \\text{ and } B)}{\\Pr(B)}}\\)"
+    "text": "A reminder on conditional probabilities\n\n\\(\\Pr(A \\mid B)\\): Probability of A given B\nThe ordering matters: \\(\\Pr(A \\mid B)\\) is not the same as \\(\\Pr(B \\mid A)\\).\n\\(\\Pr(A \\mid B) = \\displaystyle{\\frac{\\Pr(A \\text{ and } B)}{\\Pr(B)}}\\)"
   },
   {
     "objectID": "slides/motivations.html#screening-for-vampirism",
     "href": "slides/motivations.html#screening-for-vampirism",
-    "title": "1. An introduction to Bayesian inference",
+    "title": "An introduction to Bayesian inference",
     "section": "Screening for vampirism",
-    "text": "Screening for vampirism\n\n\nThe chance of the test being positive given you are a vampire is \\(\\Pr(+|\\text{vampire}) = 0.90\\) (sensitivity).\nThe chance of a negative test given you are mortal is \\(\\Pr(-|\\text{mortal}) = 0.95\\) (specificity)."
+    "text": "Screening for vampirism\n\nThe chance of the test being positive given you are a vampire is \\(\\Pr(+|\\text{vampire}) = 0.90\\) (sensitivity).\nThe chance of a negative test given you are mortal is \\(\\Pr(-|\\text{mortal}) = 0.95\\) (specificity)."
   },
   {
     "objectID": "slides/motivations.html#what-is-the-question",
     "href": "slides/motivations.html#what-is-the-question",
-    "title": "1. An introduction to Bayesian inference",
+    "title": "An introduction to Bayesian inference",
     "section": "What is the question?",
-    "text": "What is the question?\n\n\nFrom the perspective of the test: Given a person is a vampire, what is the probability that the test is positive? \\(\\Pr(+|\\text{vampire}) = 0.90\\).\nFrom the perspective of a person: Given that the test is positive, what is the probability that this person is a vampire? \\(\\Pr(\\text{vampire}|+) = \\; ?\\)\nAssume that vampires are rare, and represent only \\(0.1\\%\\) of the population. This means that \\(\\Pr(\\text{vampire}) = 0.001\\)."
+    "text": "What is the question?\n\nFrom the perspective of the test: Given a person is a vampire, what is the probability that the test is positive? \\(\\Pr(+|\\text{vampire}) = 0.90\\).\nFrom the perspective of a person: Given that the test is positive, what is the probability that this person is a vampire? \\(\\Pr(\\text{vampire}|+) = \\; ?\\)\nAssume that vampires are rare, and represent only \\(0.1\\%\\) of the population. This means that \\(\\Pr(\\text{vampire}) = 0.001\\)."
   },
   {
     "objectID": "slides/motivations.html#what-is-the-answer-bayes-theorem-to-the-rescue",
     "href": "slides/motivations.html#what-is-the-answer-bayes-theorem-to-the-rescue",
-    "title": "1. An introduction to Bayesian inference",
+    "title": "An introduction to Bayesian inference",
     "section": "What is the answer? Bayes’ theorem to the rescue!",
-    "text": "What is the answer? Bayes’ theorem to the rescue!\n\n\n\n\n\n\\(\\Pr(\\text{vampire}|+) = \\displaystyle{\\frac{\\Pr(\\text{vampire and } +)}{\\Pr(+)}}\\)\n\n. . .\n\n\\(\\Pr(\\text{vampire and } +) = \\Pr(\\text{vampire}) \\; \\Pr(+ | \\text{vampire}) = 0.0009\\)\n\n. . .\n\n\\(\\Pr(+) = 0.0009 + 0.04995 = 0.05085\\)\n\n. . .\n\n\\(\\Pr(\\text{vampire}|+) = 0.0009/0.05085 = 0.02\\)\n\n\n\n. . .\n\\[\\Pr(\\text{vampire}|+)= \\displaystyle{\\frac{ \\Pr(+|\\text{vampire}) \\; \\Pr(\\text{vampire})}{\\Pr(+)}}\\]"
+    "text": "What is the answer? Bayes’ theorem to the rescue!\n\n\n\n\n\n\\(\\Pr(\\text{vampire}|+) = \\displaystyle{\\frac{\\Pr(\\text{vampire and } +)}{\\Pr(+)}}\\)\n\n\n\n\\(\\Pr(\\text{vampire and } +) = \\Pr(\\text{vampire}) \\; \\Pr(+ | \\text{vampire}) = 0.0009\\)\n\n\n\n\n\\(\\Pr(+) = 0.0009 + 0.04995 = 0.05085\\)\n\n\n\n\n\\(\\Pr(\\text{vampire}|+) = 0.0009/0.05085 = 0.02\\)\n\n\n\n\n\\[\\Pr(\\text{vampire}|+)= \\displaystyle{\\frac{ \\Pr(+|\\text{vampire}) \\; \\Pr(\\text{vampire})}{\\Pr(+)}}\\]"
   },
   {
     "objectID": "slides/motivations.html#bayes-theorem",
     "href": "slides/motivations.html#bayes-theorem",
-    "title": "1. An introduction to Bayesian inference",
+    "title": "An introduction to Bayesian inference",
     "section": "Bayes’ theorem",
     "text": "Bayes’ theorem\n\n\n\nA theorem about conditional probabilities.\n\\(\\Pr(B \\mid A) = \\displaystyle{\\frac{ \\Pr(A \\mid B) \\; \\Pr(B)}{\\Pr(A)}}\\)"
   },
   {
     "objectID": "slides/motivations.html#bayes-theorem-1",
     "href": "slides/motivations.html#bayes-theorem-1",
-    "title": "1. An introduction to Bayesian inference",
+    "title": "An introduction to Bayesian inference",
     "section": "Bayes’ theorem",
-    "text": "Bayes’ theorem\n\n\nEasy to mess up with letters. Might be easier to remember when written like this:\n\n\n\\[ \\Pr(\\text{hypothesis} \\mid \\text{data}) = \\frac{ \\Pr(\\text{data} \\mid \\text{hypothesis}) \\; \\Pr(\\text{hypothesis})}{\\Pr(\\text{data})} \\]\n\n\nThe “hypothesis” is typically something unobserved or unknown. It’s what you want to learn about using the data.\nFor regression models, the “hypothesis” is a parameter (intercept, slopes or error terms).\nBayes theorem tells you the probability of the hypothesis given the data."
+    "text": "Bayes’ theorem\n\nEasy to mess up with letters. Might be easier to remember when written like this:\n\n\\[ \\Pr(\\text{hypothesis} \\mid \\text{data}) = \\frac{ \\Pr(\\text{data} \\mid \\text{hypothesis}) \\; \\Pr(\\text{hypothesis})}{\\Pr(\\text{data})} \\]\n\nThe “hypothesis” is typically something unobserved or unknown. It’s what you want to learn about using the data.\nFor regression models, the “hypothesis” is a parameter (intercept, slopes or error terms).\nBayes theorem tells you the probability of the hypothesis given the data."
   },
   {
     "objectID": "slides/motivations.html#what-is-doing-science-after-all",
     "href": "slides/motivations.html#what-is-doing-science-after-all",
-    "title": "1. An introduction to Bayesian inference",
+    "title": "An introduction to Bayesian inference",
     "section": "What is doing science after all?",
     "text": "What is doing science after all?\nHow plausible is some hypothesis given the data?\n\\[ \\Pr(\\text{hypothesis} \\mid \\text{data}) = \\frac{ \\Pr(\\text{data} \\mid \\text{hypothesis}) \\; \\Pr(\\text{hypothesis})}{\\Pr(\\text{data})} \\]"
   },
   {
     "objectID": "slides/motivations.html#why-is-bayesian-statistics-not-the-default",
     "href": "slides/motivations.html#why-is-bayesian-statistics-not-the-default",
-    "title": "1. An introduction to Bayesian inference",
+    "title": "An introduction to Bayesian inference",
     "section": "Why is Bayesian statistics not the default?",
-    "text": "Why is Bayesian statistics not the default?\n\n\nDue to practical problems of implementing the Bayesian approach, and some wars of male statisticians’s egos, little advance was made for over two centuries.\nRecent advances in computational power coupled with the development of new methodology have led to a great increase in the application of Bayesian methods within the last two decades."
+    "text": "Why is Bayesian statistics not the default?\n\nDue to practical problems of implementing the Bayesian approach, and some wars of male statisticians’s egos, little advance was made for over two centuries.\nRecent advances in computational power coupled with the development of new methodology have led to a great increase in the application of Bayesian methods within the last two decades."
   },
   {
     "objectID": "slides/motivations.html#frequentist-versus-bayesian",
     "href": "slides/motivations.html#frequentist-versus-bayesian",
-    "title": "1. An introduction to Bayesian inference",
+    "title": "An introduction to Bayesian inference",
     "section": "Frequentist versus Bayesian",
-    "text": "Frequentist versus Bayesian\n\n\nTypical stats problems involve estimating parameter \\(\\theta\\) with available data.\nThe frequentist approach (maximum likelihood estimation – MLE) assumes that the parameters are fixed, but have unknown values to be estimated.\nClassical estimates generally provide a point estimate of the parameter of interest.\nThe Bayesian approach assumes that the parameters are not fixed but have some fixed unknown distribution - a distribution for the parameter."
+    "text": "Frequentist versus Bayesian\n\nTypical stats problems involve estimating parameter \\(\\theta\\) with available data.\nThe frequentist approach (maximum likelihood estimation – MLE) assumes that the parameters are fixed, but have unknown values to be estimated.\nClassical estimates generally provide a point estimate of the parameter of interest.\nThe Bayesian approach assumes that the parameters are not fixed but have some fixed unknown distribution - a distribution for the parameter."
   },
   {
     "objectID": "slides/motivations.html#what-is-the-bayesian-approach",
     "href": "slides/motivations.html#what-is-the-bayesian-approach",
-    "title": "1. An introduction to Bayesian inference",
+    "title": "An introduction to Bayesian inference",
     "section": "What is the Bayesian approach?",
-    "text": "What is the Bayesian approach?\n\nThe approach is based upon the idea that the experimenter begins with some prior beliefs about the system.\n\n. . .\n\nAnd then updates these beliefs on the basis of observed data.\n\n. . .\n\nThis updating procedure is based upon the Bayes’ Theorem:\n\n\\[\\Pr(A \\mid B) = \\frac{\\Pr(B \\mid A) \\; \\Pr(A)}{\\Pr(B)}\\]"
+    "text": "What is the Bayesian approach?\n\nThe approach is based upon the idea that the experimenter begins with some prior beliefs about the system.\n\n\n\nAnd then updates these beliefs on the basis of observed data.\n\n\n\n\nThis updating procedure is based upon the Bayes’ Theorem:\n\n\\[\\Pr(A \\mid B) = \\frac{\\Pr(B \\mid A) \\; \\Pr(A)}{\\Pr(B)}\\]"
   },
   {
     "objectID": "slides/motivations.html#what-is-the-bayesian-approach-1",
     "href": "slides/motivations.html#what-is-the-bayesian-approach-1",
-    "title": "1. An introduction to Bayesian inference",
+    "title": "An introduction to Bayesian inference",
     "section": "What is the Bayesian approach?",
-    "text": "What is the Bayesian approach?\n\nSchematically if \\(A = \\theta\\) and \\(B = \\text{data}\\), then\n\n. . .\n\nThe Bayes’ theorem\n\n\\[\\Pr(A \\mid B) = \\frac{\\Pr(B \\mid A) \\; \\Pr(A)}{\\Pr(B)}\\]\n. . .\n\nTranslates into:\n\n\\[\\Pr(\\theta \\mid \\text{data}) = \\frac{\\Pr(\\text{data} \\mid \\theta) \\; \\Pr(\\theta)}{\\Pr(\\text{data})}\\]"
+    "text": "What is the Bayesian approach?\n\nSchematically if \\(A = \\theta\\) and \\(B = \\text{data}\\), then\n\n\n\nThe Bayes’ theorem\n\n\\[\\Pr(A \\mid B) = \\frac{\\Pr(B \\mid A) \\; \\Pr(A)}{\\Pr(B)}\\]\n\n\n\nTranslates into:\n\n\\[\\Pr(\\theta \\mid \\text{data}) = \\frac{\\Pr(\\text{data} \\mid \\theta) \\; \\Pr(\\theta)}{\\Pr(\\text{data})}\\]"
   },
   {
     "objectID": "slides/motivations.html#bayes-theorem-2",
     "href": "slides/motivations.html#bayes-theorem-2",
-    "title": "1. An introduction to Bayesian inference",
+    "title": "An introduction to Bayesian inference",
     "section": "Bayes’ theorem",
-    "text": "Bayes’ theorem\n\\[{\\color{red}{\\Pr(\\theta \\mid \\text{data})}} = \\frac{\\color{blue}{\\Pr(\\text{data} \\mid \\theta)} \\; \\color{green}{\\Pr(\\theta)}}{\\color{orange}{\\Pr(\\text{data})}}\\]\n. . .\n\nPosterior distribution: Represents what you know after having seen the data. The basis for inference, a distribution, possibly multivariate if more than one parameter (\\(\\theta\\)).\n\n. . .\n\nLikelihood: We know that quantity, same as in the MLE approach.\n\n. . .\n\nPrior distribution: Represents what you know before seeing the data. The source of much discussion about the Bayesian approach.\n\n. . .\n\n\\(\\color{orange}{\\Pr(\\text{data}) = \\int \\Pr(\\text{data} \\mid \\theta) \\;\\Pr(\\theta) d\\theta }\\): Possibly high-dimensional integral, difficult if not impossible to calculate. This is one of the reasons why we need simulation (MCMC) methods - more soon."
+    "text": "Bayes’ theorem\n\\[{\\color{red}{\\Pr(\\theta \\mid \\text{data})}} = \\frac{\\color{blue}{\\Pr(\\text{data} \\mid \\theta)} \\; \\color{green}{\\Pr(\\theta)}}{\\color{orange}{\\Pr(\\text{data})}}\\]\n\n\nPosterior distribution: Represents what you know after having seen the data. The basis for inference, a distribution, possibly multivariate if more than one parameter (\\(\\theta\\)).\n\n\n\n\nLikelihood: We know that quantity, same as in the MLE approach.\n\n\n\n\nPrior distribution: Represents what you know before seeing the data. The source of much discussion about the Bayesian approach.\n\n\n\n\n\\(\\color{orange}{\\Pr(\\text{data}) = \\int \\Pr(\\text{data} \\mid \\theta) \\;\\Pr(\\theta) d\\theta }\\): Possibly high-dimensional integral, difficult if not impossible to calculate. This is one of the reasons why we need simulation (MCMC) methods - more soon."
   },
   {
     "objectID": "slides/likelihood.html",
     "href": "slides/likelihood.html",
-    "title": "2. The likelihood",
+    "title": "The likelihood",
     "section": "",
     "text": "Usually, when talking about probability distributions, we assume that we know the parameter values.\nIn the real world, it is usually the other way around.\n\n\n\n\n\n\nWe have observed 3 births by a female during her 10 breeding attempts. What does this tell us about the true probability of getting a successful breeding attempt for this female? For the population?\n\n\n\nWe don’t know what the probability of a birth is.\nBut we can see what the probability of getting our data would be for different values:\n\n\ndbinom(x=3,size=10,prob=0.1)\n#&gt; [1] 0.05739563\n\n\n\nWe don’t know what the probability of a birth is.\nBut we can see what the probability of getting our data would be for different values:\n\n\ndbinom(x=3,size=10,prob=0.9)\n#&gt; [1] 8.748e-06\n\n\n\nWe don’t know what the probability of a birth is.\nBut we can see what the probability of getting our data would be for different values:\n\n\ndbinom(x=3,size=10,prob=0.25)\n#&gt; [1] 0.2502823\n\n\n\ndbinom(x=3,size=10,prob=0.1)\n#&gt; [1] 0.05739563\ndbinom(x=3,size=10,prob=0.9)\n#&gt; [1] 8.748e-06\ndbinom(x=3,size=10,prob=0.25)\n#&gt; [1] 0.2502823\n\nSo we would be more likely to observe 3 births if the probability is 0.25 than 0.1 or 0.9.\n\n\n\n\nThis reasoning is so common in statistics that it has a special name.\n\n. . .\n\nThe likelihood is the probability of observing the data under a certain model.\n\n. . .\n\nThe data are known, we usually consider the likelihood as a function of the model parameters \\(\\theta_1,\\theta_2, \\ldots, \\theta_p\\)\n\n\\[L = P(\\theta_1,\\theta_2, \\ldots, \\theta_p \\mid \\text{data})\\]\n\n\n\nWe may create a function to calculate a likelihood:\n\nlik.fun &lt;- function(parameter){\n  ll &lt;- dbinom(x=3, size=10, prob=parameter)\n  return(ll)\n}\n\nlik.fun(0.3)\n#&gt; [1] 0.2668279\n\nlik.fun(0.6)\n#&gt; [1] 0.04246733\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe maximum of the likelihood is at value \\(0.3\\)\n\n\n\n\nThere is always a set of parameters that gives you the highest likelihood of observing the data, and this is the MLE.\n\n. . .\n\nThese can be calculated using:\n\nTrial and error (not efficient!).\nCompute the maximum of a function by hand (rarely doable in practice).\nAn iterative optimization algorithm: ?optim in R.\n\n\n\n\n\n\n\n\\(P(Y=k) = {{k}\\choose{N}} p^k (1-p)^{N-k} = L(p)\\).\n\\(\\log(L(p)) = \\text{cte} + k \\log(p) + (N-k) \\log(1-p)\\).\nWe are searching for the maximum of \\(L\\), or equivalently that of \\(\\log(L)\\).\nCompute derivate w.r.t. \\(p\\): \\(\\displaystyle{{{d\\log(L)}\\over{dp}} = {{k}\\over{p}} - {{(N-k)}\\over{(1-p)}}}\\).\nThen solve \\(\\displaystyle{{{d\\log(L)}\\over{dp}}=0}\\); the MLE is \\(\\displaystyle{\\hat{p} = {{k}\\over{N}}={{3}\\over{10}}=0.3}\\).\nHere, the MLE is the proportion of observed successes.\n\n\n\n\n\n\nlik.fun &lt;- function(parameter) dbinom(x=3, size=10, prob=parameter)\n# ?optimize\noptimize(lik.fun,c(0,1),maximum=TRUE)\n#&gt; $maximum\n#&gt; [1] 0.3000157\n#&gt; \n#&gt; $objective\n#&gt; [1] 0.2668279\n\nUse optim when the number of parameters is \\(&gt; 1\\)."
   },
   {
     "objectID": "slides/likelihood.html#context",
     "href": "slides/likelihood.html#context",
-    "title": "2. The likelihood",
+    "title": "The likelihood",
     "section": "",
     "text": "Usually, when talking about probability distributions, we assume that we know the parameter values.\nIn the real world, it is usually the other way around."
   },
   {
     "objectID": "slides/likelihood.html#a-question-of-interest-might-be-for-example",
     "href": "slides/likelihood.html#a-question-of-interest-might-be-for-example",
-    "title": "2. The likelihood",
+    "title": "The likelihood",
     "section": "",
     "text": "We have observed 3 births by a female during her 10 breeding attempts. What does this tell us about the true probability of getting a successful breeding attempt for this female? For the population?\n\n\n\nWe don’t know what the probability of a birth is.\nBut we can see what the probability of getting our data would be for different values:\n\n\ndbinom(x=3,size=10,prob=0.1)\n#&gt; [1] 0.05739563\n\n\n\nWe don’t know what the probability of a birth is.\nBut we can see what the probability of getting our data would be for different values:\n\n\ndbinom(x=3,size=10,prob=0.9)\n#&gt; [1] 8.748e-06\n\n\n\nWe don’t know what the probability of a birth is.\nBut we can see what the probability of getting our data would be for different values:\n\n\ndbinom(x=3,size=10,prob=0.25)\n#&gt; [1] 0.2502823\n\n\n\ndbinom(x=3,size=10,prob=0.1)\n#&gt; [1] 0.05739563\ndbinom(x=3,size=10,prob=0.9)\n#&gt; [1] 8.748e-06\ndbinom(x=3,size=10,prob=0.25)\n#&gt; [1] 0.2502823\n\nSo we would be more likely to observe 3 births if the probability is 0.25 than 0.1 or 0.9."
   },
   {
     "objectID": "slides/likelihood.html#the-likelihood",
     "href": "slides/likelihood.html#the-likelihood",
-    "title": "2. The likelihood",
+    "title": "The likelihood",
     "section": "",
     "text": "This reasoning is so common in statistics that it has a special name.\n\n. . .\n\nThe likelihood is the probability of observing the data under a certain model.\n\n. . .\n\nThe data are known, we usually consider the likelihood as a function of the model parameters \\(\\theta_1,\\theta_2, \\ldots, \\theta_p\\)\n\n\\[L = P(\\theta_1,\\theta_2, \\ldots, \\theta_p \\mid \\text{data})\\]"
   },
   {
     "objectID": "slides/likelihood.html#likelihood-functions",
     "href": "slides/likelihood.html#likelihood-functions",
-    "title": "2. The likelihood",
+    "title": "The likelihood",
     "section": "",
     "text": "We may create a function to calculate a likelihood:\n\nlik.fun &lt;- function(parameter){\n  ll &lt;- dbinom(x=3, size=10, prob=parameter)\n  return(ll)\n}\n\nlik.fun(0.3)\n#&gt; [1] 0.2668279\n\nlik.fun(0.6)\n#&gt; [1] 0.04246733"
   },
   {
     "objectID": "slides/likelihood.html#maximize-the-likelihood-3-successes-ot-of-10-attempts",
     "href": "slides/likelihood.html#maximize-the-likelihood-3-successes-ot-of-10-attempts",
-    "title": "2. The likelihood",
+    "title": "The likelihood",
     "section": "",
     "text": "The maximum of the likelihood is at value \\(0.3\\)"
   },
   {
     "objectID": "slides/likelihood.html#maximum-likelihood-estimation",
     "href": "slides/likelihood.html#maximum-likelihood-estimation",
-    "title": "2. The likelihood",
+    "title": "The likelihood",
     "section": "",
     "text": "There is always a set of parameters that gives you the highest likelihood of observing the data, and this is the MLE.\n\n. . .\n\nThese can be calculated using:\n\nTrial and error (not efficient!).\nCompute the maximum of a function by hand (rarely doable in practice).\nAn iterative optimization algorithm: ?optim in R."
   },
   {
     "objectID": "slides/likelihood.html#by-hand-compute-mle-of-p-from-y-sim-textbinn10p-with-k3-successes",
     "href": "slides/likelihood.html#by-hand-compute-mle-of-p-from-y-sim-textbinn10p-with-k3-successes",
-    "title": "2. The likelihood",
+    "title": "The likelihood",
     "section": "",
     "text": "\\(P(Y=k) = {{k}\\choose{N}} p^k (1-p)^{N-k} = L(p)\\).\n\\(\\log(L(p)) = \\text{cte} + k \\log(p) + (N-k) \\log(1-p)\\).\nWe are searching for the maximum of \\(L\\), or equivalently that of \\(\\log(L)\\).\nCompute derivate w.r.t. \\(p\\): \\(\\displaystyle{{{d\\log(L)}\\over{dp}} = {{k}\\over{p}} - {{(N-k)}\\over{(1-p)}}}\\).\nThen solve \\(\\displaystyle{{{d\\log(L)}\\over{dp}}=0}\\); the MLE is \\(\\displaystyle{\\hat{p} = {{k}\\over{N}}={{3}\\over{10}}=0.3}\\).\nHere, the MLE is the proportion of observed successes."
   },
   {
     "objectID": "slides/likelihood.html#using-a-computer-mle-of-p-from-y-sim-textbinn10p-with-k3-successes",
     "href": "slides/likelihood.html#using-a-computer-mle-of-p-from-y-sim-textbinn10p-with-k3-successes",
-    "title": "2. The likelihood",
+    "title": "The likelihood",
     "section": "",
     "text": "lik.fun &lt;- function(parameter) dbinom(x=3, size=10, prob=parameter)\n# ?optimize\noptimize(lik.fun,c(0,1),maximum=TRUE)\n#&gt; $maximum\n#&gt; [1] 0.3000157\n#&gt; \n#&gt; $objective\n#&gt; [1] 0.2668279\n\nUse optim when the number of parameters is \\(&gt; 1\\)."
   },
@@ -1003,57 +1003,344 @@
   {
     "objectID": "slides/example.html",
     "href": "slides/example.html",
-    "title": "3. Analyses by hand",
+    "title": "Analyses by hand",
     "section": "",
-    "text": "Let us take a simple example to fix ideas.\n61 coypus were radio-tracked over winter.\nQuestion: What is the survival over winter ?\n\n\n\n\n\nReleased\nAlive\nDead\nOther\n\n\n\n\n\n61\n19\n38\n4\n\n\n\n\n\n\nSo, \\(n = 57\\) coypus were released of which \\(k=19\\) survived the winter.\nOf interest is the probability of over-winter survival, call it \\(\\theta\\).\nThe obvious estimate is simply to take the ratio \\(k/n=19/57\\).\nHow would the classical statistician justify this estimate?\n\n\n\n\nOur model is that we have a Binomial experiment (assuming independent and identically distributed draws from the population).\n\n. . .\n\n\\(K\\) the number of alive individuals at the end of the winter, so that \\(P(K=k) = \\binom{n}{k}\\theta^k(1-\\theta)^{n-k}\\).\n\n. . .\n\nThe classical approach is to maximise the corresponding likelihood with respect to \\(\\theta\\) to obtain the entirely plausible MLE:\n\n\\[ \\hat{\\theta} = k/n = 19/57\\].\n\n\n\n\n\nThe Bayesian starts off with a prior.\nNow, the one thing we know about \\(\\theta\\) is that is a continuous random variable and that it lies between zero and one.\nThus, a suitable prior distribution might be the Beta defined on \\([0,1]\\).\nWhat is the Beta distribution?\n\n\n\n\n\n\\[\nq(\\theta \\mid \\alpha, \\beta) = \\frac{1}{\\text{Beta}(\\alpha, \\beta)}{\\theta^{\\alpha - 1}} {(1-\\theta)^{\\beta - 1}}\n\\]\nwith \\(\\text{Beta}(\\alpha, \\beta) = \\displaystyle{\\frac{\\Gamma(\\alpha)\\Gamma(\\beta)}{\\Gamma(\\alpha+\\beta)}}\\) and \\(\\Gamma(n) = (n-1)!\\)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWe assume a priori that \\(\\theta \\sim Beta(a,b)\\) so that \\(\\Pr(\\theta) = \\theta^{a-1} (1 - \\theta)^{b-1}\\)\n\n. . .\n\nThen we have:\n\n\\[\n\\begin{aligned}\n{\\color{red}{Pr(\\theta \\mid k)}} & \\propto {\\color{blue}{\\binom{n}{k}\\theta^k(1-\\theta)^{n-k}}} \\; {\\color{green}{\\theta^{a-1} (1 - \\theta)^{b-1}}}\\\\\n& \\propto {\\theta^{(a+k)-1}} {(1-\\theta)^{(b+n-k)-1}}\n\\end{aligned}\n\\]\n. . .\n\nThat is:\n\n\\[ \\theta \\mid k \\sim Beta(a+k,b+n-k)\\]\n. . .\n\nTake a Beta prior with a Binomial likelihood, you get a Beta posterior (conjugacy)\n\n\n\n\n\n\nPosterior distribution of survival is \\(\\theta \\sim Beta(a+k,b+n-k)\\).\nIf we take a Uniform prior, i.e. \\(Beta(1,1)\\), then we have:\n\\(\\theta_{treatment} \\sim Beta(1+19,1+57-19)=Beta(20,39)\\)\nNote that in this specific situation, the posterior has an explicit expression, easy to manipulate.\nIn particular, \\(E(Beta(a,b)) = \\displaystyle{\\frac{a}{a+b}} = 20/59\\) to be compared with the MLE \\(19/57\\).\n\n\n\n\n\nThis is a general result, the Bayesian and frequentist estimates will always agree if there is sufficient data, so long as the likelihood is not explicitly ruled out by the prior.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nOur model so far \\[\n\\begin{aligned}\n   y &\\sim \\text{Binomial}(N, \\theta) &\\text{[likelihood]}\n   \\\\\n  \\theta &\\sim \\text{Beta}(1, 1) &\\text{[prior for }\\theta \\text{]} \\\\\n\\end{aligned}\n\\]"
+    "text": "Let us take a simple example to fix ideas.\n61 coypus were radio-tracked over winter.\nQuestion: What is the survival over winter ?\n\n\n\n\n\nReleased\nAlive\nDead\nOther\n\n\n\n\n\n61\n19\n38\n4\n\n\n\n\n\n\nSo, \\(n = 57\\) coypus were released of which \\(k=19\\) survived the winter.\nOf interest is the probability of over-winter survival, call it \\(\\theta\\).\nThe obvious estimate is simply to take the ratio \\(k/n=19/57\\).\nHow would the classical statistician justify this estimate?\n\n\n\n\nOur model is that we have a Binomial experiment (assuming independent and identically distributed draws from the population).\n\n. . .\n\n\\(K\\) the number of alive individuals at the end of the winter, so that \\(P(K=k) = \\binom{n}{k}\\theta^k(1-\\theta)^{n-k}\\).\n\n. . .\n\nThe classical approach is to maximise the corresponding likelihood with respect to \\(\\theta\\) to obtain the entirely plausible MLE:\n\n\\[ \\hat{\\theta} = k/n = 19/57\\].\n\n\n\n\n\nThe Bayesian starts off with a prior.\nNow, the one thing we know about \\(\\theta\\) is that is a continuous random variable and that it lies between zero and one.\nThus, a suitable prior distribution might be the Beta defined on \\([0,1]\\).\nWhat is the Beta distribution?\n\n\n\n\n\n\\[q(\\theta \\mid \\alpha, \\beta) = \\frac{1}{\\text{Beta}(\\alpha, \\beta)}{\\theta^{\\alpha - 1}} {(1-\\theta)^{\\beta - 1}} \\]\nwith \\(\\text{Beta}(\\alpha, \\beta) = \\displaystyle{\\frac{\\Gamma(\\alpha)\\Gamma(\\beta)}{\\Gamma(\\alpha+\\beta)}}\\) and \\(\\Gamma(n) = (n-1)!\\)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWe assume a priori that \\(\\theta \\sim Beta(a,b)\\) so that \\(\\Pr(\\theta) = \\theta^{a-1} (1 - \\theta)^{b-1}\\)\n\n. . .\n\nThen we have:\n\n\\[\\begin{aligned}\n{\\color{red}{Pr(\\theta \\mid k)}} & \\propto {\\color{blue}{\\binom{n}{k}\\theta^k(1-\\theta)^{n-k}}} \\; {\\color{green}{\\theta^{a-1} (1 - \\theta)^{b-1}}}\\\\\n& \\propto {\\theta^{(a+k)-1}} {(1-\\theta)^{(b+n-k)-1}}\n\\end{aligned}\\]\n. . .\n\nThat is:\n\n\\[ \\theta \\mid k \\sim Beta(a+k,b+n-k)\\]\n. . .\n\nTake a Beta prior with a Binomial likelihood, you get a Beta posterior (conjugacy)\n\n\n\n\n\n\nPosterior distribution of survival is \\(\\theta \\sim Beta(a+k,b+n-k)\\).\nIf we take a Uniform prior, i.e. \\(Beta(1,1)\\), then we have:\n\\(\\theta_{treatment} \\sim Beta(1+19,1+57-19)=Beta(20,39)\\)\nNote that in this specific situation, the posterior has an explicit expression, easy to manipulate.\nIn particular, \\(E(Beta(a,b)) = \\displaystyle{\\frac{a}{a+b}} = 20/59\\) to be compared with the MLE \\(19/57\\).\n\n\n\n\n\nThis is a general result, the Bayesian and frequentist estimates will always agree if there is sufficient data, so long as the likelihood is not explicitly ruled out by the prior.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nOur model so far \\[\\begin{aligned}\n   y &\\sim \\text{Binomial}(N, \\theta) &\\text{[likelihood]}\n   \\\\\n  \\theta &\\sim \\text{Beta}(1, 1) &\\text{[prior for }\\theta \\text{]} \\\\\n\\end{aligned}\\]"
   },
   {
     "objectID": "slides/example.html#a-simple-example",
     "href": "slides/example.html#a-simple-example",
-    "title": "3. Analyses by hand",
+    "title": "Analyses by hand",
     "section": "",
     "text": "Let us take a simple example to fix ideas.\n61 coypus were radio-tracked over winter.\nQuestion: What is the survival over winter ?\n\n\n\n\n\nReleased\nAlive\nDead\nOther\n\n\n\n\n\n61\n19\n38\n4\n\n\n\n\n\n\nSo, \\(n = 57\\) coypus were released of which \\(k=19\\) survived the winter.\nOf interest is the probability of over-winter survival, call it \\(\\theta\\).\nThe obvious estimate is simply to take the ratio \\(k/n=19/57\\).\nHow would the classical statistician justify this estimate?\n\n\n\n\nOur model is that we have a Binomial experiment (assuming independent and identically distributed draws from the population).\n\n. . .\n\n\\(K\\) the number of alive individuals at the end of the winter, so that \\(P(K=k) = \\binom{n}{k}\\theta^k(1-\\theta)^{n-k}\\).\n\n. . .\n\nThe classical approach is to maximise the corresponding likelihood with respect to \\(\\theta\\) to obtain the entirely plausible MLE:\n\n\\[ \\hat{\\theta} = k/n = 19/57\\]."
   },
   {
     "objectID": "slides/example.html#the-bayesian-approach",
     "href": "slides/example.html#the-bayesian-approach",
-    "title": "3. Analyses by hand",
+    "title": "Analyses by hand",
     "section": "",
     "text": "The Bayesian starts off with a prior.\nNow, the one thing we know about \\(\\theta\\) is that is a continuous random variable and that it lies between zero and one.\nThus, a suitable prior distribution might be the Beta defined on \\([0,1]\\).\nWhat is the Beta distribution?"
   },
   {
     "objectID": "slides/example.html#what-is-the-beta-distribution",
     "href": "slides/example.html#what-is-the-beta-distribution",
-    "title": "3. Analyses by hand",
+    "title": "Analyses by hand",
     "section": "",
-    "text": "\\[\nq(\\theta \\mid \\alpha, \\beta) = \\frac{1}{\\text{Beta}(\\alpha, \\beta)}{\\theta^{\\alpha - 1}} {(1-\\theta)^{\\beta - 1}}\n\\]\nwith \\(\\text{Beta}(\\alpha, \\beta) = \\displaystyle{\\frac{\\Gamma(\\alpha)\\Gamma(\\beta)}{\\Gamma(\\alpha+\\beta)}}\\) and \\(\\Gamma(n) = (n-1)!\\)"
+    "text": "\\[q(\\theta \\mid \\alpha, \\beta) = \\frac{1}{\\text{Beta}(\\alpha, \\beta)}{\\theta^{\\alpha - 1}} {(1-\\theta)^{\\beta - 1}} \\]\nwith \\(\\text{Beta}(\\alpha, \\beta) = \\displaystyle{\\frac{\\Gamma(\\alpha)\\Gamma(\\beta)}{\\Gamma(\\alpha+\\beta)}}\\) and \\(\\Gamma(n) = (n-1)!\\)"
   },
   {
     "objectID": "slides/example.html#the-bayesian-approach-1",
     "href": "slides/example.html#the-bayesian-approach-1",
-    "title": "3. Analyses by hand",
+    "title": "Analyses by hand",
     "section": "",
-    "text": "We assume a priori that \\(\\theta \\sim Beta(a,b)\\) so that \\(\\Pr(\\theta) = \\theta^{a-1} (1 - \\theta)^{b-1}\\)\n\n. . .\n\nThen we have:\n\n\\[\n\\begin{aligned}\n{\\color{red}{Pr(\\theta \\mid k)}} & \\propto {\\color{blue}{\\binom{n}{k}\\theta^k(1-\\theta)^{n-k}}} \\; {\\color{green}{\\theta^{a-1} (1 - \\theta)^{b-1}}}\\\\\n& \\propto {\\theta^{(a+k)-1}} {(1-\\theta)^{(b+n-k)-1}}\n\\end{aligned}\n\\]\n. . .\n\nThat is:\n\n\\[ \\theta \\mid k \\sim Beta(a+k,b+n-k)\\]\n. . .\n\nTake a Beta prior with a Binomial likelihood, you get a Beta posterior (conjugacy)"
+    "text": "We assume a priori that \\(\\theta \\sim Beta(a,b)\\) so that \\(\\Pr(\\theta) = \\theta^{a-1} (1 - \\theta)^{b-1}\\)\n\n. . .\n\nThen we have:\n\n\\[\\begin{aligned}\n{\\color{red}{Pr(\\theta \\mid k)}} & \\propto {\\color{blue}{\\binom{n}{k}\\theta^k(1-\\theta)^{n-k}}} \\; {\\color{green}{\\theta^{a-1} (1 - \\theta)^{b-1}}}\\\\\n& \\propto {\\theta^{(a+k)-1}} {(1-\\theta)^{(b+n-k)-1}}\n\\end{aligned}\\]\n. . .\n\nThat is:\n\n\\[ \\theta \\mid k \\sim Beta(a+k,b+n-k)\\]\n. . .\n\nTake a Beta prior with a Binomial likelihood, you get a Beta posterior (conjugacy)"
   },
   {
     "objectID": "slides/example.html#application-to-the-coypus-example",
     "href": "slides/example.html#application-to-the-coypus-example",
-    "title": "3. Analyses by hand",
+    "title": "Analyses by hand",
     "section": "",
     "text": "Posterior distribution of survival is \\(\\theta \\sim Beta(a+k,b+n-k)\\).\nIf we take a Uniform prior, i.e. \\(Beta(1,1)\\), then we have:\n\\(\\theta_{treatment} \\sim Beta(1+19,1+57-19)=Beta(20,39)\\)\nNote that in this specific situation, the posterior has an explicit expression, easy to manipulate.\nIn particular, \\(E(Beta(a,b)) = \\displaystyle{\\frac{a}{a+b}} = 20/59\\) to be compared with the MLE \\(19/57\\)."
   },
   {
     "objectID": "slides/example.html#a-general-result",
     "href": "slides/example.html#a-general-result",
-    "title": "3. Analyses by hand",
+    "title": "Analyses by hand",
     "section": "",
     "text": "This is a general result, the Bayesian and frequentist estimates will always agree if there is sufficient data, so long as the likelihood is not explicitly ruled out by the prior."
   },
   {
     "objectID": "slides/example.html#notation",
     "href": "slides/example.html#notation",
-    "title": "3. Analyses by hand",
+    "title": "Analyses by hand",
     "section": "",
-    "text": "Our model so far \\[\n\\begin{aligned}\n   y &\\sim \\text{Binomial}(N, \\theta) &\\text{[likelihood]}\n   \\\\\n  \\theta &\\sim \\text{Beta}(1, 1) &\\text{[prior for }\\theta \\text{]} \\\\\n\\end{aligned}\n\\]"
+    "text": "Our model so far \\[\\begin{aligned}\n   y &\\sim \\text{Binomial}(N, \\theta) &\\text{[likelihood]}\n   \\\\\n  \\theta &\\sim \\text{Beta}(1, 1) &\\text{[prior for }\\theta \\text{]} \\\\\n\\end{aligned}\\]"
+  },
+  {
+    "objectID": "slides/jagsbrms.html",
+    "href": "slides/jagsbrms.html",
+    "title": "JAGS and brms",
+    "section": "",
+    "text": "Oldies but goodies:\n\nWinBUGS, OpenBUGS: Where it all began.\nJags: What we will use in this course.\n\n. . .\nThe new kids on the block:\n\nNimble: What I’m going for these days.\nStan: Entirely different algorithmic approach.\nGreta: Dunno anything about it.\n\n. . .\nIf you’re not into coding:\n\nbrms: Bayesian regression models with Stan.\nMCMCglmm: Generalised Linear Mixed Models.\nCheck out the CRAN Task View: Bayesian Inference for more.\n\n\n\n\n\nMartyn Plummer\n\n\n\n\n\n\n\n\n\n\n\n\n\nImpact of climatic conditions on white stork breeding success\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAssess effects of temperature and rainfall on productivity.\nWe have collected data.\nWe need to build a model - write down the likelihood.\nWe need to specify priors for parameters.\n\n\n\n\n\n\nnbchicks &lt;- c(151,105,73,107,113,87,77,108,118,122,112,120,122,89,69,71,\n              53,41,53,31,35,14,18)\n\nnbpairs &lt;- c(173,164,103,113,122,112,98,121,132,136,133,137,145,117,\n             90,80,67,54,58,39,42,23,23)\n\ntemp &lt;- c(15.1,13.3,15.3,13.3,14.6,15.6,13.1,13.1,15.0,11.7,15.3,14.4,\n          14.4,12.7,11.7,11.9,15.9,13.4,14.0,13.9,12.9,15.1,13.0)\n\nrain &lt;- c(67,52,88,61,32,36,72,43,92,32,86,28,57,55,66,26,28,96,48,90,86,\n           78,87)\n\n\n\ndatax &lt;- list(N = 23,\n              nbchicks = nbchicks,\n              nbpairs = nbpairs,\n              temp = (temp - mean(temp))/sd(temp),\n              rain = (rain - mean(rain))/sd(rain))\n\n\n\n\n\\[\\begin{aligned}\n   \\text{nbchicks}_i &\\sim \\text{Binomial(nbpairs}_i,p_i) &\\text{[likelihood]}\n   \\\\\n  \\text{logit}(p_i) &= a + b_{temp} \\; \\text{temp}_{i} + b_{rain} \\; \\text{rain}_{i} &\\text{[linear model]} \\\\\n  a &\\sim \\text{Normal}(0, 1.5) &\\text{[prior for }a] \\\\\n  b_{temp} &\\sim \\text{Normal}(0, 1.5) &\\text{[prior for }b_{temp}] \\\\\n  b_{rain} &\\sim \\text{Normal}(0, 1.5) &\\text{[prior for }b_{rain}] \\\\\n\\end{aligned}\\]\n\n\n\n{\n# Likelihood\n    for( i in 1 : N){\n        nbchicks[i] ~ dbin(p[i],nbpairs[i])\n        logit(p[i]) &lt;- a + b.temp * temp[i] + b.rain * rain[i]\n        }\n# ...\n\n\n\n# Priors\na ~ dnorm(0,1/(1.5^2))\nb.temp ~ dnorm(0,1/(1.5^2))\nb.rain ~ dnorm(0,1/(1.5^2))\n}\nWarning: Jags uses precision for Normal distributions (1 / variance), not standard deviation.\n\n\n\n\nmodel &lt;-\npaste(\"\nmodel\n{\n    for( i in 1 : N)\n        {\n        nbchicks[i] ~ dbin(p[i],nbpairs[i])\n        logit(p[i]) &lt;- a + b.temp * temp[i] + b.rain * rain[i]\n        }\na ~ dnorm(0,1/(1.5^2))\nb.temp ~ dnorm(0,1/(1.5^2))\nb.rain ~ dnorm(0,1/(1.5^2))\n    }\n\")\nif (!dir.exists(\"code\")) dir.create(\"code\")\nwriteLines(model,\"code/logistic.txt\")\n\n\n\n\n\nlogistic &lt;- function() {\n    for( i in 1 : N)\n        {\n        nbchicks[i] ~ dbin(p[i],nbpairs[i])\n        logit(p[i]) &lt;- a + b.temp * temp[i] + b.rain * rain[i]\n        }\n\n# priors for regression parameters\na ~ dnorm(0,1/(1.5^2))\nb.temp ~ dnorm(0,1/(1.5^2))\nb.rain ~ dnorm(0,1/(1.5^2))\n    }\n\n\n\n\n\n# list of lists of initial values (one for each MCMC chain)\ninit1 &lt;- list(a = -0.5, b.temp = -0.5, b.rain = -0.5)\ninit2 &lt;- list(a = 0.5, b.temp = 0.5, b.rain = 0.5)\ninits &lt;- list(init1,init2)\n\n# specify parameters that need to be estimated\nparameters &lt;- c(\"a\",\"b.temp\",\"b.rain\")\n\n# specify nb iterations for burn-in and final inference\nnb.burnin &lt;- 10000\nnb.iterations &lt;- 20000 # beware: nb.iterations includes nb.burnin!\n\n\n\n\n\n# load R2jags\nlibrary(R2jags)\n# run Jags\nstorks &lt;- jags(data  = datax,\n               inits = inits,\n               parameters.to.save = parameters,\n               #model.file = \"code/logistic.txt\",\n               model.file = logistic, # if a function was written\n               n.chains = 2,\n               n.iter = nb.iterations,\n               n.burnin = nb.burnin)\nstorks\n\n\n\n\n\n\n#&gt; Compiling model graph\n#&gt;    Resolving undeclared variables\n#&gt;    Allocating nodes\n#&gt; Graph information:\n#&gt;    Observed stochastic nodes: 23\n#&gt;    Unobserved stochastic nodes: 3\n#&gt;    Total graph size: 185\n#&gt; \n#&gt; Initializing model\n#&gt; Inference for Bugs model at \"code/logistic.txt\", fit using jags,\n#&gt;  2 chains, each with 20000 iterations (first 10000 discarded)\n#&gt;  n.sims = 20000 iterations saved. Running time = 0.388 secs\n#&gt;          mu.vect sd.vect    2.5%     25%     50%     75%   97.5%  Rhat n.eff\n#&gt; a          1.553   0.055   1.449   1.515   1.551   1.590   1.660 1.001 20000\n#&gt; b.rain    -0.156   0.061  -0.277  -0.196  -0.156  -0.115  -0.035 1.001 20000\n#&gt; b.temp     0.033   0.058  -0.079  -0.006   0.033   0.072   0.150 1.007   230\n#&gt; deviance 204.518   2.422 201.791 202.776 203.887 205.587 210.853 1.001 20000\n#&gt; \n#&gt; For each parameter, n.eff is a crude measure of effective sample size,\n#&gt; and Rhat is the potential scale reduction factor (at convergence, Rhat=1).\n#&gt; \n#&gt; DIC info (using the rule: pV = var(deviance)/2)\n#&gt; pV = 2.9 and DIC = 207.5\n#&gt; DIC is an estimate of expected predictive error (lower deviance is better).\n\n\n\n\n\n\ntraceplot(storks, ask = FALSE, mfrow = c(2, 2))"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#software-implementation-r-friendly",
+    "href": "slides/jagsbrms.html#software-implementation-r-friendly",
+    "title": "JAGS and brms",
+    "section": "",
+    "text": "Oldies but goodies:\n\nWinBUGS, OpenBUGS: Where it all began.\nJags: What we will use in this course.\n\n. . .\nThe new kids on the block:\n\nNimble: What I’m going for these days.\nStan: Entirely different algorithmic approach.\nGreta: Dunno anything about it.\n\n. . .\nIf you’re not into coding:\n\nbrms: Bayesian regression models with Stan.\nMCMCglmm: Generalised Linear Mixed Models.\nCheck out the CRAN Task View: Bayesian Inference for more."
+  },
+  {
+    "objectID": "slides/jagsbrms.html#introduction-to-jags-just-another-gibbs-sampler",
+    "href": "slides/jagsbrms.html#introduction-to-jags-just-another-gibbs-sampler",
+    "title": "JAGS and brms",
+    "section": "",
+    "text": "Martyn Plummer"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#real-example",
+    "href": "slides/jagsbrms.html#real-example",
+    "title": "JAGS and brms",
+    "section": "",
+    "text": "Impact of climatic conditions on white stork breeding success"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#lets-do-a-logistic-regression-on-some-white-stork-data",
+    "href": "slides/jagsbrms.html#lets-do-a-logistic-regression-on-some-white-stork-data",
+    "title": "JAGS and brms",
+    "section": "",
+    "text": "Assess effects of temperature and rainfall on productivity.\nWe have collected data.\nWe need to build a model - write down the likelihood.\nWe need to specify priors for parameters."
+  },
+  {
+    "objectID": "slides/jagsbrms.html#read-in-the-data",
+    "href": "slides/jagsbrms.html#read-in-the-data",
+    "title": "JAGS and brms",
+    "section": "",
+    "text": "nbchicks &lt;- c(151,105,73,107,113,87,77,108,118,122,112,120,122,89,69,71,\n              53,41,53,31,35,14,18)\n\nnbpairs &lt;- c(173,164,103,113,122,112,98,121,132,136,133,137,145,117,\n             90,80,67,54,58,39,42,23,23)\n\ntemp &lt;- c(15.1,13.3,15.3,13.3,14.6,15.6,13.1,13.1,15.0,11.7,15.3,14.4,\n          14.4,12.7,11.7,11.9,15.9,13.4,14.0,13.9,12.9,15.1,13.0)\n\nrain &lt;- c(67,52,88,61,32,36,72,43,92,32,86,28,57,55,66,26,28,96,48,90,86,\n           78,87)\n\n\n\ndatax &lt;- list(N = 23,\n              nbchicks = nbchicks,\n              nbpairs = nbpairs,\n              temp = (temp - mean(temp))/sd(temp),\n              rain = (rain - mean(rain))/sd(rain))"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#write-down-the-model",
+    "href": "slides/jagsbrms.html#write-down-the-model",
+    "title": "JAGS and brms",
+    "section": "",
+    "text": "\\[\\begin{aligned}\n   \\text{nbchicks}_i &\\sim \\text{Binomial(nbpairs}_i,p_i) &\\text{[likelihood]}\n   \\\\\n  \\text{logit}(p_i) &= a + b_{temp} \\; \\text{temp}_{i} + b_{rain} \\; \\text{rain}_{i} &\\text{[linear model]} \\\\\n  a &\\sim \\text{Normal}(0, 1.5) &\\text{[prior for }a] \\\\\n  b_{temp} &\\sim \\text{Normal}(0, 1.5) &\\text{[prior for }b_{temp}] \\\\\n  b_{rain} &\\sim \\text{Normal}(0, 1.5) &\\text{[prior for }b_{rain}] \\\\\n\\end{aligned}\\]"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#build-the-model",
+    "href": "slides/jagsbrms.html#build-the-model",
+    "title": "JAGS and brms",
+    "section": "",
+    "text": "{\n# Likelihood\n    for( i in 1 : N){\n        nbchicks[i] ~ dbin(p[i],nbpairs[i])\n        logit(p[i]) &lt;- a + b.temp * temp[i] + b.rain * rain[i]\n        }\n# ..."
+  },
+  {
+    "objectID": "slides/jagsbrms.html#specify-priors",
+    "href": "slides/jagsbrms.html#specify-priors",
+    "title": "JAGS and brms",
+    "section": "",
+    "text": "# Priors\na ~ dnorm(0,1/(1.5^2))\nb.temp ~ dnorm(0,1/(1.5^2))\nb.rain ~ dnorm(0,1/(1.5^2))\n}\nWarning: Jags uses precision for Normal distributions (1 / variance), not standard deviation."
+  },
+  {
+    "objectID": "slides/jagsbrms.html#you-need-to-write-everything-in-a-file",
+    "href": "slides/jagsbrms.html#you-need-to-write-everything-in-a-file",
+    "title": "JAGS and brms",
+    "section": "",
+    "text": "model &lt;-\npaste(\"\nmodel\n{\n    for( i in 1 : N)\n        {\n        nbchicks[i] ~ dbin(p[i],nbpairs[i])\n        logit(p[i]) &lt;- a + b.temp * temp[i] + b.rain * rain[i]\n        }\na ~ dnorm(0,1/(1.5^2))\nb.temp ~ dnorm(0,1/(1.5^2))\nb.rain ~ dnorm(0,1/(1.5^2))\n    }\n\")\nif (!dir.exists(\"code\")) dir.create(\"code\")\nwriteLines(model,\"code/logistic.txt\")"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#alternatively-you-may-write-a-r-function",
+    "href": "slides/jagsbrms.html#alternatively-you-may-write-a-r-function",
+    "title": "JAGS and brms",
+    "section": "",
+    "text": "logistic &lt;- function() {\n    for( i in 1 : N)\n        {\n        nbchicks[i] ~ dbin(p[i],nbpairs[i])\n        logit(p[i]) &lt;- a + b.temp * temp[i] + b.rain * rain[i]\n        }\n\n# priors for regression parameters\na ~ dnorm(0,1/(1.5^2))\nb.temp ~ dnorm(0,1/(1.5^2))\nb.rain ~ dnorm(0,1/(1.5^2))\n    }"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#let-us-specify-a-few-additional-things",
+    "href": "slides/jagsbrms.html#let-us-specify-a-few-additional-things",
+    "title": "JAGS and brms",
+    "section": "",
+    "text": "# list of lists of initial values (one for each MCMC chain)\ninit1 &lt;- list(a = -0.5, b.temp = -0.5, b.rain = -0.5)\ninit2 &lt;- list(a = 0.5, b.temp = 0.5, b.rain = 0.5)\ninits &lt;- list(init1,init2)\n\n# specify parameters that need to be estimated\nparameters &lt;- c(\"a\",\"b.temp\",\"b.rain\")\n\n# specify nb iterations for burn-in and final inference\nnb.burnin &lt;- 10000\nnb.iterations &lt;- 20000 # beware: nb.iterations includes nb.burnin!"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#run-jags",
+    "href": "slides/jagsbrms.html#run-jags",
+    "title": "JAGS and brms",
+    "section": "",
+    "text": "# load R2jags\nlibrary(R2jags)\n# run Jags\nstorks &lt;- jags(data  = datax,\n               inits = inits,\n               parameters.to.save = parameters,\n               #model.file = \"code/logistic.txt\",\n               model.file = logistic, # if a function was written\n               n.chains = 2,\n               n.iter = nb.iterations,\n               n.burnin = nb.burnin)\nstorks"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#inspect-parameter-estimates",
+    "href": "slides/jagsbrms.html#inspect-parameter-estimates",
+    "title": "JAGS and brms",
+    "section": "",
+    "text": "#&gt; Compiling model graph\n#&gt;    Resolving undeclared variables\n#&gt;    Allocating nodes\n#&gt; Graph information:\n#&gt;    Observed stochastic nodes: 23\n#&gt;    Unobserved stochastic nodes: 3\n#&gt;    Total graph size: 185\n#&gt; \n#&gt; Initializing model\n#&gt; Inference for Bugs model at \"code/logistic.txt\", fit using jags,\n#&gt;  2 chains, each with 20000 iterations (first 10000 discarded)\n#&gt;  n.sims = 20000 iterations saved. Running time = 0.388 secs\n#&gt;          mu.vect sd.vect    2.5%     25%     50%     75%   97.5%  Rhat n.eff\n#&gt; a          1.553   0.055   1.449   1.515   1.551   1.590   1.660 1.001 20000\n#&gt; b.rain    -0.156   0.061  -0.277  -0.196  -0.156  -0.115  -0.035 1.001 20000\n#&gt; b.temp     0.033   0.058  -0.079  -0.006   0.033   0.072   0.150 1.007   230\n#&gt; deviance 204.518   2.422 201.791 202.776 203.887 205.587 210.853 1.001 20000\n#&gt; \n#&gt; For each parameter, n.eff is a crude measure of effective sample size,\n#&gt; and Rhat is the potential scale reduction factor (at convergence, Rhat=1).\n#&gt; \n#&gt; DIC info (using the rule: pV = var(deviance)/2)\n#&gt; pV = 2.9 and DIC = 207.5\n#&gt; DIC is an estimate of expected predictive error (lower deviance is better)."
+  },
+  {
+    "objectID": "slides/jagsbrms.html#trace-plot",
+    "href": "slides/jagsbrms.html#trace-plot",
+    "title": "JAGS and brms",
+    "section": "",
+    "text": "traceplot(storks, ask = FALSE, mfrow = c(2, 2))"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#get-all-values-sampled-from-posteriors",
+    "href": "slides/jagsbrms.html#get-all-values-sampled-from-posteriors",
+    "title": "JAGS and brms",
+    "section": "Get all values sampled from posteriors",
+    "text": "Get all values sampled from posteriors\n\n\nres &lt;- as.mcmc(storks) # convert outputs in a list\nres &lt;- rbind(res[[1]],res[[2]]) # put two MCMC lists on top of each other\nhead(res)\n#&gt;             a     b.rain       b.temp deviance\n#&gt; [1,] 1.617576 -0.1620012  0.024605405 202.9745\n#&gt; [2,] 1.661677 -0.1705883  0.027497053 205.4924\n#&gt; [3,] 1.636989 -0.1771690 -0.003679394 204.3969\n#&gt; [4,] 1.603936 -0.2056527  0.009315816 203.4345\n#&gt; [5,] 1.539299 -0.1797748 -0.004631225 202.2828\n#&gt; [6,] 1.623514 -0.1851241  0.066916321 203.8414\n\n\n\ntail(res)\n#&gt;                 a     b.rain     b.temp deviance\n#&gt; [19995,] 1.459059 -0.1580139 0.07273128 204.8890\n#&gt; [19996,] 1.488809 -0.1204004 0.09735908 205.0580\n#&gt; [19997,] 1.495239 -0.1401044 0.08520825 203.7632\n#&gt; [19998,] 1.546510 -0.1748563 0.06038487 201.8749\n#&gt; [19999,] 1.526165 -0.1781518 0.04329864 201.9078\n#&gt; [20000,] 1.537334 -0.1777633 0.02732473 201.7765"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#compute-a-posteriori-prrain-0",
+    "href": "slides/jagsbrms.html#compute-a-posteriori-prrain-0",
+    "title": "JAGS and brms",
+    "section": "Compute a posteriori Pr(rain < 0)",
+    "text": "Compute a posteriori Pr(rain &lt; 0)\n\n# probability that the effect of rainfall is negative\nmean(res[,'b.rain'] &lt; 0)\n#&gt; [1] 0.99355"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#compute-a-posteriori-prtemp-0",
+    "href": "slides/jagsbrms.html#compute-a-posteriori-prtemp-0",
+    "title": "JAGS and brms",
+    "section": "Compute a posteriori Pr(temp < 0)",
+    "text": "Compute a posteriori Pr(temp &lt; 0)\n\n# probability that the effect of temperature is negative\nmean(res[,'b.temp'] &lt; 0)\n#&gt; [1] 0.2854"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#get-credible-interval-for-the-rain-effect",
+    "href": "slides/jagsbrms.html#get-credible-interval-for-the-rain-effect",
+    "title": "JAGS and brms",
+    "section": "Get credible interval for the rain effect",
+    "text": "Get credible interval for the rain effect\n\nquantile(res[,'b.rain'],c(0.025,0.975))\n#&gt;        2.5%       97.5% \n#&gt; -0.27746039 -0.03497952"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#get-credible-interval-for-the-temperature-effect",
+    "href": "slides/jagsbrms.html#get-credible-interval-for-the-temperature-effect",
+    "title": "JAGS and brms",
+    "section": "Get credible interval for the temperature effect",
+    "text": "Get credible interval for the temperature effect\n\nquantile(res[,'b.temp'],c(0.025,0.975))\n#&gt;        2.5%       97.5% \n#&gt; -0.07916568  0.15045096"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#graphical-summaries",
+    "href": "slides/jagsbrms.html#graphical-summaries",
+    "title": "JAGS and brms",
+    "section": "Graphical summaries",
+    "text": "Graphical summaries"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#what-is-brms",
+    "href": "slides/jagsbrms.html#what-is-brms",
+    "title": "JAGS and brms",
+    "section": "What is brms?",
+    "text": "What is brms?\n\n\nDeveloped by Paul-Christian Bürkner.\nbrms fits Bayesian regression models, including GLMMs, using a syntax similar to lme4.\nIt uses Stan behind the scenes: no need to write Stan code yourself.\nSee the vignettes and blog posts.\nA convenient alternative to Jags for models supported by brms."
+  },
+  {
+    "objectID": "slides/jagsbrms.html#example-survival-over-one-winter",
+    "href": "slides/jagsbrms.html#example-survival-over-one-winter",
+    "title": "JAGS and brms",
+    "section": "Example: survival over one winter",
+    "text": "Example: survival over one winter\nSay we capture, mark and release \\(n = 57\\) animals at the beginning of a winter, out of which we observe \\(y = 19\\) animals alive at the end of the winter.\n\ndat &lt;- data.frame(alive = 19, # number of successes\n                  total = 57) # number of trials\ndat\n#&gt;   alive total\n#&gt; 1    19    57"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#write-down-the-model-1",
+    "href": "slides/jagsbrms.html#write-down-the-model-1",
+    "title": "JAGS and brms",
+    "section": "Write down the model",
+    "text": "Write down the model\nAssuming independent animals, a common survival probability \\(\\theta\\):\n\\[\\begin{aligned}\ny &\\sim \\text{Binomial}(n, \\theta) &\\text{[likelihood]} \\\\\n\\theta &\\sim \\text{Uniform}(0,1) &\\text{[prior]} \\\\\n\\end{aligned}\\]\nWe would like to estimate winter survival \\(\\theta\\).\nA simple estimate is \\(y/n = 19/57 \\approx 0.333\\)."
+  },
+  {
+    "objectID": "slides/jagsbrms.html#maximum-likelihood-estimation",
+    "href": "slides/jagsbrms.html#maximum-likelihood-estimation",
+    "title": "JAGS and brms",
+    "section": "Maximum-likelihood estimation",
+    "text": "Maximum-likelihood estimation\nFit an intercept-only logistic regression with grouped binomial data:\n\nmle &lt;- glm(cbind(alive, total - alive) ~ 1,\n           family = binomial(\"logit\"),\n           data = dat)"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#maximum-likelihood-estimation-1",
+    "href": "slides/jagsbrms.html#maximum-likelihood-estimation-1",
+    "title": "JAGS and brms",
+    "section": "Maximum-likelihood estimation",
+    "text": "Maximum-likelihood estimation\nOn the logit scale:\n\ncoef(mle)\n#&gt; (Intercept) \n#&gt;  -0.6931472\n\nBack-transform to the probability scale:\n\nplogis(coef(mle))\n#&gt; (Intercept) \n#&gt;   0.3333333"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#bayesian-analysis-with-brms",
+    "href": "slides/jagsbrms.html#bayesian-analysis-with-brms",
+    "title": "JAGS and brms",
+    "section": "Bayesian analysis with brms",
+    "text": "Bayesian analysis with brms\n\nlibrary(brms)\nbayes.brms &lt;- brm(alive | trials(total) ~ 1,\n                  family = binomial(\"logit\"),\n                  data = dat,\n                  chains = 2,\n                  iter = 5000,   # iterations per chain, including warmup\n                  warmup = 1000, # warmup (burn-in)\n                  thin = 1)"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#display-results",
+    "href": "slides/jagsbrms.html#display-results",
+    "title": "JAGS and brms",
+    "section": "Display results",
+    "text": "Display results\n\n\nbayes.brms\n#&gt;  Family: binomial \n#&gt;   Links: mu = logit \n#&gt; Formula: alive | trials(total) ~ 1 \n#&gt;    Data: dat (Number of observations: 1) \n#&gt;   Draws: 2 chains, each with iter = 5000; warmup = 1000; thin = 1;\n#&gt;          total post-warmup draws = 8000\n#&gt; \n#&gt; Regression Coefficients:\n#&gt;           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS\n#&gt; Intercept    -0.70      0.28    -1.25    -0.16 1.00     2964     4403\n#&gt; \n#&gt; Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS\n#&gt; and Tail_ESS are effective sample size measures, and Rhat is the potential\n#&gt; scale reduction factor on split chains (at convergence, Rhat = 1)."
+  },
+  {
+    "objectID": "slides/jagsbrms.html#visualize-results",
+    "href": "slides/jagsbrms.html#visualize-results",
+    "title": "JAGS and brms",
+    "section": "Visualize results",
+    "text": "Visualize results\n\nplot(bayes.brms)"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#working-with-mcmc-draws",
+    "href": "slides/jagsbrms.html#working-with-mcmc-draws",
+    "title": "JAGS and brms",
+    "section": "Working with MCMC draws",
+    "text": "Working with MCMC draws\nExtract the posterior draws on the logit scale:\n\n\nlibrary(posterior)\ndraws_fit &lt;- as_draws_matrix(bayes.brms)\nknitr::kable(head(draws_fit[, \"b_Intercept\", drop = FALSE], 10))\n\n\n\n\nb_Intercept\n\n\n\n\n-0.8808348\n\n\n-0.8351688\n\n\n-0.6218715\n\n\n-0.7397434\n\n\n-0.7885414\n\n\n-1.1855269\n\n\n-1.1144777\n\n\n-1.0151245\n\n\n-0.9125586\n\n\n-1.0065480"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#working-with-mcmc-draws-1",
+    "href": "slides/jagsbrms.html#working-with-mcmc-draws-1",
+    "title": "JAGS and brms",
+    "section": "Working with MCMC draws",
+    "text": "Working with MCMC draws\nBack-transform each draw and summarize the posterior distribution of survival:\n\n\nsurvival_draws &lt;- plogis(draws_fit[, \"b_Intercept\"])\nsummarize_draws(survival_draws)\n#&gt; # A tibble: 1 × 10\n#&gt;   variable     mean median     sd    mad    q5   q95  rhat ess_bulk ess_tail\n#&gt;   &lt;chr&gt;       &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;\n#&gt; 1 b_Intercept 0.336  0.333 0.0609 0.0618 0.239 0.438  1.00    2964.    4403."
+  },
+  {
+    "objectID": "slides/jagsbrms.html#working-with-mcmc-draws-2",
+    "href": "slides/jagsbrms.html#working-with-mcmc-draws-2",
+    "title": "JAGS and brms",
+    "section": "Working with MCMC draws",
+    "text": "Working with MCMC draws\n\n# Posterior probability that survival is below 0.5\nmean(survival_draws &lt; 0.5)\n#&gt; [1] 0.994125\n\n# 95% credible interval for survival\nquantile(survival_draws, c(0.025, 0.975))\n#&gt;      2.5%     97.5% \n#&gt; 0.2230997 0.4611402"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#what-prior-does-brms-use-by-default",
+    "href": "slides/jagsbrms.html#what-prior-does-brms-use-by-default",
+    "title": "JAGS and brms",
+    "section": "What prior does brms use by default?",
+    "text": "What prior does brms use by default?\n\nprior_summary(bayes.brms)\n#&gt; Intercept ~ student_t(3, 0, 2.5)"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#what-if-i-want-a-different-prior-instead",
+    "href": "slides/jagsbrms.html#what-if-i-want-a-different-prior-instead",
+    "title": "JAGS and brms",
+    "section": "What if I want a different prior instead?",
+    "text": "What if I want a different prior instead?\nSpecify a Normal prior with standard deviation 1.5 on the logit-scale intercept:\n\nnlprior &lt;- prior(normal(0, 1.5), class = \"Intercept\")\nbayes.brms.prior &lt;- brm(alive | trials(total) ~ 1,\n                        family = binomial(\"logit\"),\n                        data = dat,\n                        prior = nlprior,\n                        chains = 2,\n                        iter = 5000,\n                        warmup = 1000,\n                        thin = 1)"
+  },
+  {
+    "objectID": "slides/jagsbrms.html#priors",
+    "href": "slides/jagsbrms.html#priors",
+    "title": "JAGS and brms",
+    "section": "Priors",
+    "text": "Priors\nDouble-check the prior that was used:\n\nprior_summary(bayes.brms.prior)\n#&gt; Intercept ~ normal(0, 1.5)"
+  },
+  {
+    "objectID": "slides/conclusions.html#remember-the-objectives",
+    "href": "slides/conclusions.html#remember-the-objectives",
+    "title": "Conclusions",
+    "section": "Remember the objectives",
+    "text": "Remember the objectives\n\nTry and demystify Bayesian statistics, and what we call MCMC.\nMake the difference between Bayesian and Frequentist analyses.\nUnderstand the Methods section of ecological papers doing Bayesian stuff.\nRun Bayesian analyses, safely hopefully."
+  },
+  {
+    "objectID": "slides/conclusions.html#what-was-on-our-plate",
+    "href": "slides/conclusions.html#what-was-on-our-plate",
+    "title": "Conclusions",
+    "section": "What was on our plate?",
+    "text": "What was on our plate?\n\nAn introduction to Bayesian inference\nThe likelihood\nBayesian analyses by hand\nA detour to explore priors\nMarkov chains Monte Carlo methods (MCMC)\nBayesian analyses in R with the Jags software\nContrast scientific hypotheses with model selection\nHeterogeneity and multilevel models (aka mixed models)\nConclusions"
+  },
+  {
+    "objectID": "slides/conclusions.html#free-the-modeler-in-you-m.-kéry",
+    "href": "slides/conclusions.html#free-the-modeler-in-you-m.-kéry",
+    "title": "Conclusions",
+    "section": "Free the modeler in you (M. Kéry)",
+    "text": "Free the modeler in you (M. Kéry)\n\nUses probability to quantify uncertainty for everything (propagation of uncertainty).\nAllows use of prior information (‘better’ estimates: avoid boundary param estimates, acknowledge existing knowledge).\nCan fit complex (hierarchical) models with same MCMC algorithms.\nCredible intervals make more sense than confidence intervals"
+  },
+  {
+    "objectID": "slides/conclusions.html#with-great-tools-come-great-responsabilities",
+    "href": "slides/conclusions.html#with-great-tools-come-great-responsabilities",
+    "title": "Conclusions",
+    "section": "With great tools come great responsabilities",
+    "text": "With great tools come great responsabilities\n\nChecking convergence is painful.\nSpecifying priors might be tricky.\nModel adequacy should be checked (posterior predictive checks - not covered).\nComputational burden can be high (see function R2jags::jags.parallel() and package jagsUI)."
+  },
+  {
+    "objectID": "slides/conclusions.html#tips-and-tricks",
+    "href": "slides/conclusions.html#tips-and-tricks",
+    "title": "Conclusions",
+    "section": "Tips and tricks",
+    "text": "Tips and tricks\nhttps://hal.science/CEFE/hal-04731240v2"
+  },
+  {
+    "objectID": "slides/conclusions.html#so-what",
+    "href": "slides/conclusions.html#so-what",
+    "title": "Conclusions",
+    "section": "So what?",
+    "text": "So what?\n\nMake an informed and pragmatic choice.\nAre you after complexity, speed, uncertainties, etc?\nTalk to colleagues."
   }
 ]
