@@ -6,16 +6,13 @@ project:
     - slides/*.qmd
   resources:
     - scripts/
-    
+
 website:
   title: "Bayesian statistics with R"
   site-url: https://oliviergimenez.github.io/bayes-course-revamped/
-  
+
   navbar:
     left:
-      - href: index.qmd
-        text: Home
-
       - text: "Lectures"
         icon: easel
         menu:
@@ -44,6 +41,24 @@ website:
             href: slides/06-glms.pdf
           - text: "7. Conclusions"
             href: slides/07-conclusions.pdf
+
+      - text: "R scripts"
+        icon: code-slash
+        menu:
+          - text: "1. The Bayesian approach"
+            href: scripts/01-principles.R
+          - text: "2. MCMC methods"
+            href: scripts/02-mcmc.R
+          - text: "3. Practical implementation"
+            href: scripts/03-implementation.R
+          - text: "4. Prior distributions"
+            href: scripts/04-priors.R
+          - text: "5. Regression"
+            href: scripts/05-regression.R
+          - text: "6. Generalized linear (mixed) models"
+            href: scripts/06-glms.R
+          - text: "7. Conclusions"
+            href: scripts/07-conclusions.R
 
       - text: "Book"
         icon: book

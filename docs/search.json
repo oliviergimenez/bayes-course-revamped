@@ -1655,22 +1655,22 @@
     "objectID": "slides/02-mcmc.html#we-already-know-the-answer.-why-simulate",
     "href": "slides/02-mcmc.html#we-already-know-the-answer.-why-simulate",
     "title": "2. MCMC methods",
-    "section": "",
-    "text": "Lez watershed. Photo by Yann Raulet.\n\nOf 57 tagged coypus, 19 survived the winter.\nWith a uniform prior on survival, we obtained\n\\[\\theta\\mid y\\sim\\mathrm{Beta}(20,39).\\]\nToday we’ll use that answer to test our own sampler."
+    "section": "We already know the answer. Why simulate?",
+    "text": "We already know the answer. Why simulate?\n\n\n\nLez watershed. Photo by Yann Raulet.\n\nOf 57 tagged coypus, 19 survived the winter.\nWith a uniform prior on survival, we obtained\n\\[\\theta\\mid y\\sim\\mathrm{Beta}(20,39).\\]\nToday we’ll use that answer to test our own sampler."
   },
   {
     "objectID": "slides/02-mcmc.html#what-would-convince-you",
     "href": "slides/02-mcmc.html#what-would-convince-you",
     "title": "2. MCMC methods",
     "section": "What would convince you?",
-    "text": "What would convince you?\nImagine I send you 10,000 numbers and claim they’re draws from the posterior distribution of winter survival.\n. . .\n\nHow could you check my claim when you know the answer?\nWhat could you still check if you didn’t?\nWould 10,000 draws be enough to estimate a rare event?"
+    "text": "What would convince you?\nImagine I send you 10,000 numbers and claim they’re draws from the posterior distribution of winter survival.\n\n\nHow could you check my claim when you know the answer?\nWhat could you still check if you didn’t?\nWould 10,000 draws be enough to estimate a rare event?"
   },
   {
     "objectID": "slides/02-mcmc.html#where-did-20-and-39-come-from",
     "href": "slides/02-mcmc.html#where-did-20-and-39-come-from",
     "title": "2. MCMC methods",
     "section": "Where did 20 and 39 come from?",
-    "text": "Where did 20 and 39 come from?\nAssume independent outcomes and a common survival probability.\n\\[Y\\mid\\theta\\sim\\mathrm{Binomial}(57,\\theta),\\quad\n\\theta\\sim\\mathrm{Beta}(1,1).\\]\n. . .\nAdd the 19 survivors to the first shape parameter and the 38 deaths to the second.\n\ny &lt;- 19\nn &lt;- 57\na &lt;- 1 + y\nb &lt;- 1 + n - y\nc(mean = a / (a + b), qbeta(c(.025, .975), a, b))\n#&gt;      mean                     \n#&gt; 0.3389831 0.2249009 0.4634062"
+    "text": "Where did 20 and 39 come from?\nAssume independent outcomes and a common survival probability.\n\\[Y\\mid\\theta\\sim\\mathrm{Binomial}(57,\\theta),\\quad\n\\theta\\sim\\mathrm{Beta}(1,1).\\]\n\nAdd the 19 survivors to the first shape parameter and the 38 deaths to the second.\n\ny &lt;- 19\nn &lt;- 57\na &lt;- 1 + y\nb &lt;- 1 + n - y\nc(mean = a / (a + b), qbeta(c(.025, .975), a, b))\n#&gt;      mean                     \n#&gt; 0.3389831 0.2249009 0.4634062"
   },
   {
     "objectID": "slides/02-mcmc.html#lets-put-the-denominator-back",
@@ -1684,21 +1684,21 @@
     "href": "slides/02-mcmc.html#does-numerical-integration-work",
     "title": "2. MCMC methods",
     "section": "Does numerical integration work?",
-    "text": "Does numerical integration work?\n\n\n\n\n\n\n\n\n\nEach circle is the likelihood times the prior, divided by the area we just computed. The solid line is our answer from Chapter 1."
+    "text": "Does numerical integration work?\n\nEach circle is the likelihood times the prior, divided by the area we just computed. The solid line is our answer from Chapter 1."
   },
   {
     "objectID": "slides/02-mcmc.html#now-add-a-few-predictors",
     "href": "slides/02-mcmc.html#now-add-a-few-predictors",
     "title": "2. MCMC methods",
     "section": "Now add a few predictors",
-    "text": "Now add a few predictors\nSuppose survival depends on age, body mass and winter temperature.\n\\[\\mathrm{logit}(\\theta_i)=\\alpha+\\beta_1 x_{1i}\n+\\beta_2 x_{2i}+\\beta_3 x_{3i}.\\]\nHow many points would a regular grid need with 100 values per coefficient?\n. . .\n\nOne parameter gives 100 points.\nFour parameters give 100 million points.\nTen parameters give \\(10^{20}\\) points.\n\nWe need a way to spend more time where the posterior puts most of its mass."
+    "text": "Now add a few predictors\nSuppose survival depends on age, body mass and winter temperature.\n\\[\\mathrm{logit}(\\theta_i)=\\alpha+\\beta_1 x_{1i}\n+\\beta_2 x_{2i}+\\beta_3 x_{3i}.\\]\nHow many points would a regular grid need with 100 values per coefficient?\n\n\nOne parameter gives 100 points.\nFour parameters give 100 million points.\nTen parameters give \\(10^{20}\\) points.\n\nWe need a way to spend more time where the posterior puts most of its mass."
   },
   {
     "objectID": "slides/02-mcmc.html#could-we-get-away-with-a-sample",
     "href": "slides/02-mcmc.html#could-we-get-away-with-a-sample",
     "title": "2. MCMC methods",
     "section": "Could we get away with a sample?",
-    "text": "Could we get away with a sample?\nWhen we know the posterior is beta, R can draw from it directly.\n\nset.seed(666)\ndirect &lt;- rbeta(1000, a, b)\nmean(direct)\n#&gt; [1] 0.3402597\nquantile(direct, c(.025, .975))\n#&gt;      2.5%     97.5% \n#&gt; 0.2266453 0.4621981\n\n. . .\nReplace an expectation with an average and posterior quantiles with sample quantiles. That’s the Monte Carlo idea."
+    "text": "Could we get away with a sample?\nWhen we know the posterior is beta, R can draw from it directly.\n\nset.seed(666)\ndirect &lt;- rbeta(1000, a, b)\nmean(direct)\n#&gt; [1] 0.3402597\nquantile(direct, c(.025, .975))\n#&gt;      2.5%     97.5% \n#&gt; 0.2266453 0.4621981\n\n\nReplace an expectation with an average and posterior quantiles with sample quantiles. That’s the Monte Carlo idea."
   },
   {
     "objectID": "slides/02-mcmc.html#turn-a-question-into-a-count",
@@ -1712,14 +1712,14 @@
     "href": "slides/02-mcmc.html#watch-a-monte-carlo-estimate-settle-down",
     "title": "2. MCMC methods",
     "section": "Watch a Monte Carlo estimate settle down",
-    "text": "Watch a Monte Carlo estimate settle down\n\n\n\n\n\n\n\n\n\nThe dashed line is \\(20/59\\). Drawing more values improves our numerical estimate. It doesn’t give us any new coypus."
+    "text": "Watch a Monte Carlo estimate settle down\n\nThe dashed line is \\(20/59\\). Drawing more values improves our numerical estimate. It doesn’t give us any new coypus."
   },
   {
     "objectID": "slides/02-mcmc.html#whats-the-weather-like-in-montpellier",
     "href": "slides/02-mcmc.html#whats-the-weather-like-in-montpellier",
     "title": "2. MCMC methods",
     "section": "What’s the weather like in Montpellier?",
-    "text": "What’s the weather like in Montpellier?\nLet’s make up a weather model. Tomorrow’s weather depends only on today’s weather.\n\n\n\nToday\nSunny tomorrow\nRainy tomorrow\n\n\n\n\nSunny\n0.8\n0.2\n\n\nRainy\n0.9\n0.1\n\n\n\n. . .\nIf it’s raining today, what’s the probability of sunshine tomorrow? What about the day after tomorrow?"
+    "text": "What’s the weather like in Montpellier?\nLet’s make up a weather model. Tomorrow’s weather depends only on today’s weather.\n\n\n\nToday\nSunny tomorrow\nRainy tomorrow\n\n\n\n\nSunny\n0.8\n0.2\n\n\nRainy\n0.9\n0.1\n\n\n\n\nIf it’s raining today, what’s the probability of sunshine tomorrow? What about the day after tomorrow?"
   },
   {
     "objectID": "slides/02-mcmc.html#two-paths-to-sunshine",
@@ -1733,42 +1733,42 @@
     "href": "slides/02-mcmc.html#how-long-does-todays-weather-matter",
     "title": "2. MCMC methods",
     "section": "How long does today’s weather matter?",
-    "text": "How long does today’s weather matter?\n\n\n\n\n\n\n\n\n\nBoth forecasts approach the same distribution. If \\(s\\) is the long-run probability of sunshine, \\(s=0.8s+0.9(1-s)\\), so \\(s=9/11\\)."
+    "text": "How long does today’s weather matter?\n\nBoth forecasts approach the same distribution. If \\(s\\) is the long-run probability of sunshine, \\(s=0.8s+0.9(1-s)\\), so \\(s=9/11\\)."
   },
   {
     "objectID": "slides/02-mcmc.html#now-run-the-reasoning-backwards",
     "href": "slides/02-mcmc.html#now-run-the-reasoning-backwards",
     "title": "2. MCMC methods",
     "section": "Now run the reasoning backwards",
-    "text": "Now run the reasoning backwards\nWeather. We specified the transition probabilities and found the stationary distribution.\n. . .\nBayesian inference. We know the target distribution up to a constant. Can we design transitions that leave it unchanged?\n. . .\nIf the chain can explore the target and settles into that distribution, averages along the chain estimate posterior expectations."
+    "text": "Now run the reasoning backwards\nWeather. We specified the transition probabilities and found the stationary distribution.\n\nBayesian inference. We know the target distribution up to a constant. Can we design transitions that leave it unchanged?\n\n\nIf the chain can explore the target and settles into that distribution, averages along the chain estimate posterior expectations."
   },
   {
     "objectID": "slides/02-mcmc.html#a-walk-through-the-posterior",
     "href": "slides/02-mcmc.html#a-walk-through-the-posterior",
     "title": "2. MCMC methods",
     "section": "A walk through the posterior",
-    "text": "A walk through the posterior\nSuppose we’re at a survival probability of 0.2.\n\n\n\n\n\n\n\n\n\nWhich move looks more attractive? What would happen if we only accepted moves uphill?"
+    "text": "A walk through the posterior\nSuppose we’re at a survival probability of 0.2.\n\nWhich move looks more attractive? What would happen if we only accepted moves uphill?"
   },
   {
     "objectID": "slides/02-mcmc.html#a-sampler-needs-to-go-downhill-too",
     "href": "slides/02-mcmc.html#a-sampler-needs-to-go-downhill-too",
     "title": "2. MCMC methods",
     "section": "A sampler needs to go downhill too",
-    "text": "A sampler needs to go downhill too\nFor a symmetric proposal on the scale we’re sampling, let \\(f\\) be the target density on that scale, up to a constant.\n\\[R=\\frac{f(\\text{candidate})}{f(\\text{current})}.\\]\n\nIf \\(R\\geq1\\), accept the candidate.\nIf \\(R&lt;1\\), accept with probability \\(R\\).\nIf you reject, record the current value again.\n\n. . .\nAlways going uphill would turn our sampler into a search for a peak."
+    "text": "A sampler needs to go downhill too\nFor a symmetric proposal on the scale we’re sampling, let \\(f\\) be the target density on that scale, up to a constant.\n\\[R=\\frac{f(\\text{candidate})}{f(\\text{current})}.\\]\n\nIf \\(R\\geq1\\), accept the candidate.\nIf \\(R&lt;1\\), accept with probability \\(R\\).\nIf you reject, record the current value again.\n\n\nAlways going uphill would turn our sampler into a search for a peak."
   },
   {
     "objectID": "slides/02-mcmc.html#your-turn.-where-does-the-chain-go",
     "href": "slides/02-mcmc.html#your-turn.-where-does-the-chain-go",
     "title": "2. MCMC methods",
     "section": "Your turn. Where does the chain go?",
-    "text": "Your turn. Where does the chain go?\nStart at A. The target heights are \\(f(A)=4\\), \\(f(B)=8\\) and \\(f(C)=2\\). Proposals are symmetric.\n\n\n\nStep\nCandidate\nUniform draw\n\n\n\n\n1\nB\n0.70\n\n\n2\nC\n0.60\n\n\n3\nC\n0.10\n\n\n\n. . .\nThe recorded path is A, B, B, C. Both proposals from B to C have acceptance probability \\(2/8\\). The second one gets through."
+    "text": "Your turn. Where does the chain go?\nStart at A. The target heights are \\(f(A)=4\\), \\(f(B)=8\\) and \\(f(C)=2\\). Proposals are symmetric.\n\n\n\nStep\nCandidate\nUniform draw\n\n\n\n\n1\nB\n0.70\n\n\n2\nC\n0.60\n\n\n3\nC\n0.10\n\n\n\n\nThe recorded path is A, B, B, C. Both proposals from B to C have acceptance probability \\(2/8\\). The second one gets through."
   },
   {
     "objectID": "slides/02-mcmc.html#why-the-denominator-disappears",
     "href": "slides/02-mcmc.html#why-the-denominator-disappears",
     "title": "2. MCMC methods",
     "section": "Why the denominator disappears",
-    "text": "Why the denominator disappears\nOn the probability scale, the ratio of posterior densities is\n\\[\n\\frac{p(\\theta^*\\mid y)}{p(\\theta\\mid y)}\n=\\frac{p(y\\mid\\theta^*)p(\\theta^*)/p(y)}\n{p(y\\mid\\theta)p(\\theta)/p(y)}.\n\\]\nThe same \\(p(y)\\) appears twice. It cancels.\n. . .\nWe can evaluate the target at two points without integrating over the whole parameter space. We still need to choose how to propose a move."
+    "text": "Why the denominator disappears\nOn the probability scale, the ratio of posterior densities is\n\\[\n\\frac{p(\\theta^*\\mid y)}{p(\\theta\\mid y)}\n=\\frac{p(y\\mid\\theta^*)p(\\theta^*)/p(y)}\n{p(y\\mid\\theta)p(\\theta)/p(y)}.\n\\]\nThe same \\(p(y)\\) appears twice. It cancels.\n\nWe can evaluate the target at two points without integrating over the whole parameter space. We still need to choose how to propose a move."
   },
   {
     "objectID": "slides/02-mcmc.html#keep-survival-between-zero-and-one",
@@ -1796,7 +1796,7 @@
     "href": "slides/02-mcmc.html#one-step-of-the-algorithm",
     "title": "2. MCMC methods",
     "section": "One step of the algorithm",
-    "text": "One step of the algorithm\n\nstep_once &lt;- function(current, away) {\n  candidate &lt;- move(current, away)\n  log_R &lt;- posterior(y, candidate) - posterior(y, current)\n  if (runif(1) &lt; exp(log_R)) candidate else current\n}\n\n. . .\nWhy don’t we need a separate test for an uphill move?\nIf \\(\\log R\\geq0\\), the acceptance ratio is at least one."
+    "text": "One step of the algorithm\n\nstep_once &lt;- function(current, away) {\n  candidate &lt;- move(current, away)\n  log_R &lt;- posterior(y, candidate) - posterior(y, current)\n  if (runif(1) &lt; exp(log_R)) candidate else current\n}\n\n\nWhy don’t we need a separate test for an uphill move?\nIf \\(\\log R\\geq0\\), the acceptance ratio is at least one."
   },
   {
     "objectID": "slides/02-mcmc.html#repeat-and-store",
@@ -1810,14 +1810,14 @@
     "href": "slides/02-mcmc.html#our-first-chain",
     "title": "2. MCMC methods",
     "section": "Our first chain",
-    "text": "Our first chain\n\nset.seed(666)\nfirst &lt;- metropolis(100, inits = .2)\nround(first[1:8], 3)\n#&gt; [1] 0.200 0.347 0.347 0.347 0.218 0.218 0.403 0.393\n\n\n\n\n\n\n\n\n\n\nFind a rejected move. Why would deleting repeated values change the answer?"
+    "text": "Our first chain\n\nset.seed(666)\nfirst &lt;- metropolis(100, inits = .2)\nround(first[1:8], 3)\n#&gt; [1] 0.200 0.347 0.347 0.347 0.218 0.218 0.403 0.393\n\n\nFind a rejected move. Why would deleting repeated values change the answer?"
   },
   {
     "objectID": "slides/02-mcmc.html#how-much-of-the-start-should-we-discard",
     "href": "slides/02-mcmc.html#how-much-of-the-start-should-we-discard",
     "title": "2. MCMC methods",
     "section": "How much of the start should we discard?",
-    "text": "How much of the start should we discard?\n\n\n\n\n\n\n\n\n\nWe deliberately started at 0.99. Which part still looks influenced by that choice? Compare with your neighbour."
+    "text": "How much of the start should we discard?\n\nWe deliberately started at 0.99. Which part still looks influenced by that choice? Compare with your neighbour."
   },
   {
     "objectID": "slides/02-mcmc.html#four-chains-four-starting-values",
@@ -1831,7 +1831,7 @@
     "href": "slides/02-mcmc.html#do-they-explore-the-same-region",
     "title": "2. MCMC methods",
     "section": "Do they explore the same region?",
-    "text": "Do they explore the same region?\n\n\n\n\n\n\n\n\n\nThe first 100 iterations and a later window, on the same vertical scale. Overlap is encouraging. Could all four chains have missed the same region?"
+    "text": "Do they explore the same region?\n\nThe first 100 iterations and a later window, on the same vertical scale. Overlap is encouraging. Could all four chains have missed the same region?"
   },
   {
     "objectID": "slides/02-mcmc.html#burn-in-and-sampling",
@@ -1845,7 +1845,7 @@
     "href": "slides/02-mcmc.html#what-does-r-hat-compare",
     "title": "2. MCMC methods",
     "section": "What does R-hat compare?",
-    "text": "What does R-hat compare?\nImagine two very stable traces, one near 0.2 and another near 0.8. Each chain looks settled on its own.\n. . .\nThe Gelman–Rubin idea is to compare variation between chains with variation within chains.\nModern \\(\\hat R\\) also splits chains to detect drift and uses ranks and folded values to detect differences in location or spread."
+    "text": "What does R-hat compare?\nImagine two very stable traces, one near 0.2 and another near 0.8. Each chain looks settled on its own.\n\nThe Gelman–Rubin idea is to compare variation between chains with variation within chains.\nModern \\(\\hat R\\) also splits chains to detect drift and uses ranks and folded values to detect differences in location or spread."
   },
   {
     "objectID": "slides/02-mcmc.html#check-the-chains-in-r",
@@ -1866,21 +1866,21 @@
     "href": "slides/02-mcmc.html#which-chain-mixes-best",
     "title": "2. MCMC methods",
     "section": "Which chain mixes best?",
-    "text": "Which chain mixes best?\n\n\n\n\n\n\n\n\n\nSmall steps are easy to accept but slow to travel. Very large steps often leave the chain in the same place. Both can waste iterations."
+    "text": "Which chain mixes best?\n\nSmall steps are easy to accept but slow to travel. Very large steps often leave the chain in the same place. Both can waste iterations."
   },
   {
     "objectID": "slides/02-mcmc.html#how-long-does-a-chain-remember",
     "href": "slides/02-mcmc.html#how-long-does-a-chain-remember",
     "title": "2. MCMC methods",
     "section": "How long does a chain remember?",
-    "text": "How long does a chain remember?\n\n\n\n\n\n\n\n\n\nAt lag \\(k\\) we compare draws \\(k\\) iterations apart. Slow decay means neighbouring draws carry much of the same information."
+    "text": "How long does a chain remember?\n\nAt lag \\(k\\) we compare draws \\(k\\) iterations apart. Slow decay means neighbouring draws carry much of the same information."
   },
   {
     "objectID": "slides/02-mcmc.html#effective-sample-size",
     "href": "slides/02-mcmc.html#effective-sample-size",
     "title": "2. MCMC methods",
     "section": "Effective sample size",
-    "text": "Effective sample size\nFor a stationary chain, a useful approximation for the mean is\n\\[N_{\\mathrm{eff}}\\approx\n\\frac{N}{1+2\\sum_{k=1}^{\\infty}\\rho_k}.\\]\nHere \\(\\rho_k\\) is the autocorrelation at lag \\(k\\).\n. . .\nIf the denominator is 10, then 3,000 draws give about as much precision for the mean as 300 independent draws."
+    "text": "Effective sample size\nFor a stationary chain, a useful approximation for the mean is\n\\[N_{\\mathrm{eff}}\\approx\n\\frac{N}{1+2\\sum_{k=1}^{\\infty}\\rho_k}.\\]\nHere \\(\\rho_k\\) is the autocorrelation at lag \\(k\\).\n\nIf the denominator is 10, then 3,000 draws give about as much precision for the mean as 300 independent draws."
   },
   {
     "objectID": "slides/02-mcmc.html#estimate-precision-with-batches",
@@ -1894,7 +1894,7 @@
     "href": "slides/02-mcmc.html#did-we-recover-the-right-distribution",
     "title": "2. MCMC methods",
     "section": "Did we recover the right distribution?",
-    "text": "Did we recover the right distribution?\n\n\n\n\n\n\n\n\n\nThe histogram combines the four retained chains. The red curve is the exact beta density. Which part of the curve is hardest to check visually?"
+    "text": "Did we recover the right distribution?\n\nThe histogram combines the four retained chains. The red curve is the exact beta density. Which part of the curve is hardest to check visually?"
   },
   {
     "objectID": "slides/02-mcmc.html#check-more-than-the-mean",
@@ -1922,7 +1922,7 @@
     "href": "slides/02-mcmc.html#before-you-leave",
     "title": "2. MCMC methods",
     "section": "Before you leave",
-    "text": "Before you leave\n\nWhy can Metropolis work without computing \\(p(y)\\)?\nWhy does a rejected move still contribute to an estimate?\nCan a chain have a high acceptance rate and a low effective sample size?\nWhat would you check before reporting a posterior probability of 0.006?\n\n. . .\nWe’ll let JAGS and brms do most of the sampling in practice. Checking what comes out is still our job."
+    "text": "Before you leave\n\nWhy can Metropolis work without computing \\(p(y)\\)?\nWhy does a rejected move still contribute to an estimate?\nCan a chain have a high acceptance rate and a low effective sample size?\nWhat would you check before reporting a posterior probability of 0.006?\n\n\nWe’ll let JAGS and brms do most of the sampling in practice. Checking what comes out is still our job."
   },
   {
     "objectID": "slides/02-mcmc.html#reading-and-experiments",
@@ -2257,15 +2257,15 @@
     "objectID": "slides/04-priors.html#would-you-believe-a-colleague-who-said-95",
     "href": "slides/04-priors.html#would-you-believe-a-colleague-who-said-95",
     "title": "4. Prior distributions",
-    "section": "",
-    "text": "Lez watershed. Photo by Yann Raulet.\n\nBefore we start fieldwork, a colleague says, “Almost all the coypus here survive the winter.”\nThen two out of six survive.\n. . .\nWhat would you ask your colleague before using that information?"
+    "section": "Would you believe a colleague who said 95%?",
+    "text": "Would you believe a colleague who said 95%?\n\n\n\nLez watershed. Photo by Yann Raulet.\n\nBefore we start fieldwork, a colleague says, “Almost all the coypus here survive the winter.”\nThen two out of six survive.\n\nWhat would you ask your colleague before using that information?"
   },
   {
     "objectID": "slides/04-priors.html#same-proportion-more-animals",
     "href": "slides/04-priors.html#same-proportion-more-animals",
     "title": "4. Prior distributions",
     "section": "Same proportion, more animals",
-    "text": "Same proportion, more animals\nNow imagine we had monitored 57 coypus and 19 survived.\nIn both studies, one third survived. Would you give your colleague’s opinion the same weight in both analyses?\n. . .\nToday we’ll learn how to express that opinion, check its consequences and report how much our conclusion depends on it."
+    "text": "Same proportion, more animals\nNow imagine we had monitored 57 coypus and 19 survived.\nIn both studies, one third survived. Would you give your colleague’s opinion the same weight in both analyses?\n\nToday we’ll learn how to express that opinion, check its consequences and report how much our conclusion depends on it."
   },
   {
     "objectID": "slides/04-priors.html#what-does-a-prior-do",
@@ -2279,7 +2279,7 @@
     "href": "slides/04-priors.html#three-starting-points",
     "title": "4. Prior distributions",
     "section": "Three starting points",
-    "text": "Three starting points\nA reference prior. We might start with a uniform distribution on the survival scale to provide a baseline for comparison.\nA weakly informative prior. We use the biology to downweight extreme values while leaving a broad range of plausible outcomes.\nAn informative prior. Previous studies or elicited judgements give us a location and a defensible measure of uncertainty.\n. . .\nHow informative a prior is also depends on the data and the scale we use."
+    "text": "Three starting points\nA reference prior. We might start with a uniform distribution on the survival scale to provide a baseline for comparison.\nA weakly informative prior. We use the biology to downweight extreme values while leaving a broad range of plausible outcomes.\nAn informative prior. Previous studies or elicited judgements give us a location and a defensible measure of uncertainty.\n\nHow informative a prior is also depends on the data and the scale we use."
   },
   {
     "objectID": "slides/04-priors.html#three-colleagues-three-priors",
@@ -2314,35 +2314,35 @@
     "href": "slides/04-priors.html#now-use-the-full-sample",
     "title": "4. Prior distributions",
     "section": "Now use the full sample",
-    "text": "Now use the full sample\n\nupdate_beta(19, 57)\n#&gt;         prior  A  B  mean below_half\n#&gt; 1  Beta(1, 1) 20 39 0.339     0.9940\n#&gt; 2  Beta(5, 5) 24 43 0.358     0.9907\n#&gt; 3 Beta(20, 1) 39 39 0.500     0.5000\n\n. . .\nLook at the last row. We observed 19 survivors and 38 deaths, yet the posterior is centred at 0.5.\nCan you explain why just by looking at the two beta parameters?"
+    "text": "Now use the full sample\n\nupdate_beta(19, 57)\n#&gt;         prior  A  B  mean below_half\n#&gt; 1  Beta(1, 1) 20 39 0.339     0.9940\n#&gt; 2  Beta(5, 5) 24 43 0.358     0.9907\n#&gt; 3 Beta(20, 1) 39 39 0.500     0.5000\n\n\nLook at the last row. We observed 19 survivors and 38 deaths, yet the posterior is centred at 0.5.\nCan you explain why just by looking at the two beta parameters?"
   },
   {
     "objectID": "slides/04-priors.html#six-analyses-in-one-figure",
     "href": "slides/04-priors.html#six-analyses-in-one-figure",
     "title": "4. Prior distributions",
     "section": "Six analyses in one figure",
-    "text": "Six analyses in one figure\n\n\n\n\n\n\n\n\n\nDashed red is the prior. Solid blue is the posterior. The vertical line marks the observed proportion. Density scales vary by panel."
+    "text": "Six analyses in one figure\n\nDashed red is the prior. Solid blue is the posterior. The vertical line marks the observed proportion. Density scales vary by panel."
   },
   {
     "objectID": "slides/04-priors.html#where-does-the-posterior-mean-sit",
     "href": "slides/04-priors.html#where-does-the-posterior-mean-sit",
     "title": "4. Prior distributions",
     "section": "Where does the posterior mean sit?",
-    "text": "Where does the posterior mean sit?\n\\[\n\\begin{aligned}\n\\mathrm E(\\theta\\mid y)&=\\frac{a+y}{a+b+n}\\\\\n&=\\underbrace{\\frac{a+b}{a+b+n}}_{w}\n\\frac{a}{a+b}\n+\\underbrace{\\frac{n}{a+b+n}}_{1-w}\\frac{y}{n}.\n\\end{aligned}\n\\]\n. . .\nThe posterior mean is a weighted average of the prior mean and the observed proportion.\nHere \\(a+b\\) measures the weight of the beta prior in the mean. It needn’t represent animals anyone actually observed."
+    "text": "Where does the posterior mean sit?\n\\[\n\\begin{aligned}\n\\mathrm E(\\theta\\mid y)&=\\frac{a+y}{a+b+n}\\\\\n&=\\underbrace{\\frac{a+b}{a+b+n}}_{w}\n\\frac{a}{a+b}\n+\\underbrace{\\frac{n}{a+b+n}}_{1-w}\\frac{y}{n}.\n\\end{aligned}\n\\]\n\nThe posterior mean is a weighted average of the prior mean and the observed proportion.\nHere \\(a+b\\) measures the weight of the beta prior in the mean. It needn’t represent animals anyone actually observed."
   },
   {
     "objectID": "slides/04-priors.html#how-quickly-does-the-prior-lose-weight",
     "href": "slides/04-priors.html#how-quickly-does-the-prior-lose-weight",
     "title": "4. Prior distributions",
     "section": "How quickly does the prior lose weight?",
-    "text": "How quickly does the prior lose weight?\n\n\n\n\n\n\n\n\n\nFor Beta(20, 1), the weight drops from \\(21/27\\) to \\(21/78\\). That’s still about 27% in the larger study."
+    "text": "How quickly does the prior lose weight?\n\nFor Beta(20, 1), the weight drops from \\(21/27\\) to \\(21/78\\). That’s still about 27% in the larger study."
   },
   {
     "objectID": "slides/04-priors.html#does-the-choice-change-our-conclusion",
     "href": "slides/04-priors.html#does-the-choice-change-our-conclusion",
     "title": "4. Prior distributions",
     "section": "Does the choice change our conclusion?",
-    "text": "Does the choice change our conclusion?\nWith 19 survivors out of 57, consider the question\n\\[\\Pr(\\theta&lt;0.5\\mid y)=\\;?\\]\n\nBeta(1, 1) gives 99.4%.\nBeta(5, 5) gives 99.1%.\nBeta(20, 1) gives 50%.\n\n. . .\nWhich priors would you defend in a paper? What evidence would you need before including the last one?"
+    "text": "Does the choice change our conclusion?\nWith 19 survivors out of 57, consider the question\n\\[\\Pr(\\theta&lt;0.5\\mid y)=\\;?\\]\n\nBeta(1, 1) gives 99.4%.\nBeta(5, 5) gives 99.1%.\nBeta(20, 1) gives 50%.\n\n\nWhich priors would you defend in a paper? What evidence would you need before including the last one?"
   },
   {
     "objectID": "slides/04-priors.html#your-turn.-a-different-baseline",
@@ -2363,21 +2363,21 @@
     "href": "slides/04-priors.html#a-missing-bird",
     "title": "4. Prior distributions",
     "section": "A missing bird",
-    "text": "A missing bird\nSuppose a ringed dipper has encounter history 101.\n\nIn year 1, we caught and marked it.\nIn year 2, we didn’t see it.\nIn year 3, we saw it again.\n\n. . .\nWhat must have happened in year 2? How would your answer change for a bird with history 100?"
+    "text": "A missing bird\nSuppose a ringed dipper has encounter history 101.\n\nIn year 1, we caught and marked it.\nIn year 2, we didn’t see it.\nIn year 3, we saw it again.\n\n\nWhat must have happened in year 2? How would your answer change for a bird with history 100?"
   },
   {
     "objectID": "slides/04-priors.html#two-processes-behind-one-history",
     "href": "slides/04-priors.html#two-processes-behind-one-history",
     "title": "4. Prior distributions",
     "section": "Two processes behind one history",
-    "text": "Two processes behind one history\nLet \\(\\phi\\) be annual apparent survival and \\(p\\) the probability of detecting a bird that’s alive and present.\nConditioning on first capture,\n\\[\\Pr(101\\mid\\text{seen in year 1})=\\phi(1-p)\\phi p.\\]\n. . .\nA bird can survive and go undetected. Permanent emigration and death are indistinguishable here. Can we use a prior on true survival without thinking about movement?"
+    "text": "Two processes behind one history\nLet \\(\\phi\\) be annual apparent survival and \\(p\\) the probability of detecting a bird that’s alive and present.\nConditioning on first capture,\n\\[\\Pr(101\\mid\\text{seen in year 1})=\\phi(1-p)\\phi p.\\]\n\nA bird can survive and go undetected. Permanent emigration and death are indistinguishable here. Can we use a prior on true survival without thinking about movement?"
   },
   {
     "objectID": "slides/04-priors.html#borrowing-information-from-other-species",
     "href": "slides/04-priors.html#borrowing-information-from-other-species",
     "title": "4. Prior distributions",
     "section": "Borrowing information from other species",
-    "text": "Borrowing information from other species\nA regression for 27 European passerine species relates body mass to annual survival (McCarthy, 2007).\nFor a dipper weighing 59.8 g, the book reports a predicted survival of 0.57 with a standard error of 0.075.\n. . .\nWe’ll use those numbers for illustration. If 0.075 describes uncertainty in the fitted mean, what extra variability might we need for a new species?"
+    "text": "Borrowing information from other species\nA regression for 27 European passerine species relates body mass to annual survival (McCarthy, 2007).\nFor a dipper weighing 59.8 g, the book reports a predicted survival of 0.57 with a standard error of 0.075.\n\nWe’ll use those numbers for illustration. If 0.075 describes uncertainty in the fitted mean, what extra variability might we need for a new species?"
   },
   {
     "objectID": "slides/04-priors.html#change-one-assumption-at-a-time",
@@ -2391,7 +2391,7 @@
     "href": "slides/04-priors.html#seven-years-of-observations",
     "title": "4. Prior distributions",
     "section": "Seven years of observations",
-    "text": "Seven years of observations\n\nround(dip[1:2, ], 3)\n#&gt;                 mean lower upper\n#&gt; 7 yr, uniform  0.562 0.513 0.611\n#&gt; 7 yr, external 0.562 0.515 0.609\n\nThese are posterior means and central 95% credible intervals for apparent survival. We integrated over detection probability on a grid.\n. . .\nThe two means agree to two decimal places. Does this show that the external information was useless?"
+    "text": "Seven years of observations\n\nround(dip[1:2, ], 3)\n#&gt;                 mean lower upper\n#&gt; 7 yr, uniform  0.562 0.513 0.611\n#&gt; 7 yr, external 0.562 0.515 0.609\n\nThese are posterior means and central 95% credible intervals for apparent survival. We integrated over detection probability on a grid.\n\nThe two means agree to two decimal places. Does this show that the external information was useless?"
   },
   {
     "objectID": "slides/04-priors.html#what-if-wed-stopped-in-1983",
@@ -2405,14 +2405,14 @@
     "href": "slides/04-priors.html#the-same-prior-in-two-studies",
     "title": "4. Prior distributions",
     "section": "The same prior in two studies",
-    "text": "The same prior in two studies\n\n\n\n\n\n\n\n\n\nPoints show posterior means and lines show 95% credible intervals. The dotted line marks the external estimate."
+    "text": "The same prior in two studies\n\nPoints show posterior means and lines show 95% credible intervals. The dotted line marks the external estimate."
   },
   {
     "objectID": "slides/04-priors.html#before-borrowing-a-prior",
     "href": "slides/04-priors.html#before-borrowing-a-prior",
     "title": "4. Prior distributions",
     "section": "Before borrowing a prior",
-    "text": "Before borrowing a prior\n\nDid the original studies estimate the same kind of survival over the same time interval?\nDid they include any of the birds in our analysis?\nHow much do species and study sites differ at the same body mass?\nWould our conclusion survive a wider prior?\n\n. . .\nA narrower interval is only useful if we can defend the information that narrowed it."
+    "text": "Before borrowing a prior\n\nDid the original studies estimate the same kind of survival over the same time interval?\nDid they include any of the birds in our analysis?\nHow much do species and study sites differ at the same body mass?\nWould our conclusion survive a wider prior?\n\n\nA narrower interval is only useful if we can defend the information that narrowed it."
   },
   {
     "objectID": "slides/04-priors.html#a-normal-distribution-for-a-probability",
@@ -2447,14 +2447,14 @@
     "href": "slides/04-priors.html#same-moments-slightly-different-shapes",
     "title": "4. Prior distributions",
     "section": "Same moments, slightly different shapes",
-    "text": "Same moments, slightly different shapes\n\n\n\n\n\n\n\n\n\nThese distributions are close for the dipper example. Try changing the mean to 0.95 while keeping the same SD."
+    "text": "Same moments, slightly different shapes\n\nThese distributions are close for the dipper example. Try changing the mean to 0.95 while keeping the same SD."
   },
   {
     "objectID": "slides/04-priors.html#ask-an-expert-about-an-effect",
     "href": "slides/04-priors.html#ask-an-expert-about-an-effect",
     "title": "4. Prior distributions",
     "section": "Ask an expert about an effect",
-    "text": "Ask an expert about an effect\nSuppose we’re modelling the effect of body mass on coypu survival. We agree to measure the effect as the change in log odds per standard deviation of mass.\nAn expert says, “I’m 80% sure the effect is between −0.15 and 0.25.”\n. . .\nBefore reaching for R, ask whether the two tails are equally plausible and whether a symmetric distribution makes sense."
+    "text": "Ask an expert about an effect\nSuppose we’re modelling the effect of body mass on coypu survival. We agree to measure the effect as the change in log odds per standard deviation of mass.\nAn expert says, “I’m 80% sure the effect is between −0.15 and 0.25.”\n\nBefore reaching for R, ask whether the two tails are equally plausible and whether a symmetric distribution makes sense."
   },
   {
     "objectID": "slides/04-priors.html#translate-the-interval-into-a-normal-prior",
@@ -2468,14 +2468,14 @@
     "href": "slides/04-priors.html#ask-the-expert-a-second-question",
     "title": "4. Prior distributions",
     "section": "Ask the expert a second question",
-    "text": "Ask the expert a second question\n\n\n\n\n\n\n\n\n\nAbout 37% of this distribution lies to the left of zero. Does the expert find that plausible? If not, revisit the assumptions together."
+    "text": "Ask the expert a second question\n\nAbout 37% of this distribution lies to the left of zero. Does the expert find that plausible? If not, revisit the assumptions together."
   },
   {
     "objectID": "slides/04-priors.html#back-to-the-intercept-in-brms",
     "href": "slides/04-priors.html#back-to-the-intercept-in-brms",
     "title": "4. Prior distributions",
     "section": "Back to the intercept in brms",
-    "text": "Back to the intercept in brms\nSuppose \\(\\mathrm{logit}(\\theta)=\\beta_0\\). To avoid saying much about survival, a colleague proposes\n\\[\\beta_0\\sim\\mathrm{Normal}(0,10^2).\\]\n. . .\nSketch the distribution you expect for \\(\\theta\\) on the board. Where will most of the probability lie?"
+    "text": "Back to the intercept in brms\nSuppose \\(\\mathrm{logit}(\\theta)=\\beta_0\\). To avoid saying much about survival, a colleague proposes\n\\[\\beta_0\\sim\\mathrm{Normal}(0,10^2).\\]\n\nSketch the distribution you expect for \\(\\theta\\) on the board. Where will most of the probability lie?"
   },
   {
     "objectID": "slides/04-priors.html#check-by-simulation",
@@ -2489,21 +2489,21 @@
     "href": "slides/04-priors.html#three-priors-on-the-same-survival-scale",
     "title": "4. Prior distributions",
     "section": "Three priors on the same survival scale",
-    "text": "Three priors on the same survival scale\n\n\n\n\n\n\n\n\n\nThe dashed line is a uniform density. Notice the different vertical scales. The standard logistic prior on the logit scale gives exactly uniform survival."
+    "text": "Three priors on the same survival scale\n\nThe dashed line is a uniform density. Notice the different vertical scales. The standard logistic prior on the logit scale gives exactly uniform survival."
   },
   {
     "objectID": "slides/04-priors.html#why-do-the-extremes-pile-up",
     "href": "slides/04-priors.html#why-do-the-extremes-pile-up",
     "title": "4. Prior distributions",
     "section": "Why do the extremes pile up?",
-    "text": "Why do the extremes pile up?\n\n\n\n\n\n\n\n\n\nOutside roughly \\([-4.6,4.6]\\), the inverse logit maps every value to a probability within 0.01 of a boundary."
+    "text": "Why do the extremes pile up?\n\nOutside roughly \\([-4.6,4.6]\\), the inverse logit maps every value to a probability within 0.01 of a boundary."
   },
   {
     "objectID": "slides/04-priors.html#what-about-jeffreys-prior",
     "href": "slides/04-priors.html#what-about-jeffreys-prior",
     "title": "4. Prior distributions",
     "section": "What about Jeffreys’ prior?",
-    "text": "What about Jeffreys’ prior?\nFor a binomial probability, Jeffreys’ rule gives\n\\[\\theta\\sim\\mathrm{Beta}(1/2,1/2).\\]\nIt assigns more density near the boundaries than a uniform prior.\n. . .\nThe rule is invariant under smooth one-to-one reparameterisations. This means we get the same probability assignments whether we apply the rule before or after changing scale. The density can still change shape."
+    "text": "What about Jeffreys’ prior?\nFor a binomial probability, Jeffreys’ rule gives\n\\[\\theta\\sim\\mathrm{Beta}(1/2,1/2).\\]\nIt assigns more density near the boundaries than a uniform prior.\n\nThe rule is invariant under smooth one-to-one reparameterisations. This means we get the same probability assignments whether we apply the rule before or after changing scale. The density can still change shape."
   },
   {
     "objectID": "slides/04-priors.html#from-probabilities-to-animals",
@@ -2517,7 +2517,7 @@
     "href": "slides/04-priors.html#what-would-we-see-in-the-field",
     "title": "4. Prior distributions",
     "section": "What would we see in the field?",
-    "text": "What would we see in the field?\n\n\n\n\n\n\n\n\n\nWith SD 10, all or none survive in about 65% of simulated winters. With SD 1.5, that falls to 1.2%. The vertical scales differ."
+    "text": "What would we see in the field?\n\nWith SD 10, all or none survive in about 65% of simulated winters. With SD 1.5, that falls to 1.2%. The vertical scales differ."
   },
   {
     "objectID": "slides/04-priors.html#a-quick-check-we-can-do-by-hand",
@@ -2538,7 +2538,7 @@
     "href": "slides/04-priors.html#what-would-you-report",
     "title": "4. Prior distributions",
     "section": "What would you report?",
-    "text": "What would you report?\n“Using a uniform prior, the probability that winter survival was below 0.5 was 0.994. With a Beta(5, 5) prior it was 0.991.”\n. . .\nIs that enough? Explain why you considered these priors, how you checked their predictions, and what you learnt from the deliberately conflicting Beta(20, 1) prior."
+    "text": "What would you report?\n“Using a uniform prior, the probability that winter survival was below 0.5 was 0.994. With a Beta(5, 5) prior it was 0.991.”\n\nIs that enough? Explain why you considered these priors, how you checked their predictions, and what you learnt from the deliberately conflicting Beta(20, 1) prior."
   },
   {
     "objectID": "slides/04-priors.html#before-you-leave",
@@ -2565,8 +2565,8 @@
     "objectID": "slides/05-regression.html#can-a-model-get-the-average-right-and-miss-the-point",
     "href": "slides/05-regression.html#can-a-model-get-the-average-right-and-miss-the-point",
     "title": "5. Regression",
-    "section": "",
-    "text": "Imagine measuring the growth of 100 plants along a moisture gradient.\nTwo models predict almost exactly the same average growth. Only one uses moisture.\n. . .\nWhat would you plot to decide whether moisture helps? What would you measure if the goal were to predict growth for a new plant?"
+    "section": "Can a model get the average right and miss the point?",
+    "text": "Can a model get the average right and miss the point?\nImagine measuring the growth of 100 plants along a moisture gradient.\nTwo models predict almost exactly the same average growth. Only one uses moisture.\n\nWhat would you plot to decide whether moisture helps? What would you measure if the goal were to predict growth for a new plant?"
   },
   {
     "objectID": "slides/05-regression.html#our-plan",
@@ -2594,21 +2594,21 @@
     "href": "slides/05-regression.html#before-fitting-anything",
     "title": "5. Regression",
     "section": "Before fitting anything",
-    "text": "Before fitting anything\n\n\n\n\n\n\n\n\n\nSketch the line you would fit. At \\(x=1\\), mark your guess for the mean and a plausible range for one new plant."
+    "text": "Before fitting anything\n\nSketch the line you would fit. At \\(x=1\\), mark your guess for the mean and a plausible range for one new plant."
   },
   {
     "objectID": "slides/05-regression.html#a-line-and-a-cloud-of-observations",
     "href": "slides/05-regression.html#a-line-and-a-cloud-of-observations",
     "title": "5. Regression",
     "section": "A line and a cloud of observations",
-    "text": "A line and a cloud of observations\n\n\n\n\n\n\n\n\n\nThe red line is the true mean. With known parameters, about 95% of outcomes at any given \\(x\\) lie within \\(1.96\\sigma\\) of that line."
+    "text": "A line and a cloud of observations\n\nThe red line is the true mean. With known parameters, about 95% of outcomes at any given \\(x\\) lie within \\(1.96\\sigma\\) of that line."
   },
   {
     "objectID": "slides/05-regression.html#which-assumptions-did-we-just-make",
     "href": "slides/05-regression.html#which-assumptions-did-we-just-make",
     "title": "5. Regression",
     "section": "Which assumptions did we just make?",
-    "text": "Which assumptions did we just make?\n\nThe conditional mean changes linearly with \\(x\\).\nConditional on \\(x\\), the residual SD is constant.\nThe errors are normally distributed and independent across plants.\n\n. . .\nSuppose we sampled ten plants in each of ten plots. Which assumption would you question first? What information would you want about the sampling design?"
+    "text": "Which assumptions did we just make?\n\nThe conditional mean changes linearly with \\(x\\).\nConditional on \\(x\\), the residual SD is constant.\nThe errors are normally distributed and independent across plants.\n\n\nSuppose we sampled ten plants in each of ten plots. Which assumption would you question first? What information would you want about the sampling design?"
   },
   {
     "objectID": "slides/05-regression.html#start-with-the-priors",
@@ -2622,14 +2622,14 @@
     "href": "slides/05-regression.html#draw-100-possible-regression-lines",
     "title": "5. Regression",
     "section": "Draw 100 possible regression lines",
-    "text": "Draw 100 possible regression lines\n\n\n\n\n\n\n\n\n\nSame axes in both panels. Many lines from the broad prior barely cross the plotting window. These are possible means. We haven’t added residual noise yet."
+    "text": "Draw 100 possible regression lines\n\nSame axes in both panels. Many lines from the broad prior barely cross the plotting window. These are possible means. We haven’t added residual noise yet."
   },
   {
     "objectID": "slides/05-regression.html#how-much-scatter-do-we-expect",
     "href": "slides/05-regression.html#how-much-scatter-do-we-expect",
     "title": "5. Regression",
     "section": "How much scatter do we expect?",
-    "text": "How much scatter do we expect?\n\nqexp(c(.5, .95), rate = 1)\n#&gt; [1] 0.6931472 2.9957323\npexp(2, rate = 1, lower.tail = FALSE)\n#&gt; [1] 0.1353353\n\nAn exponential prior with rate 1 puts about 14% probability on \\(\\sigma&gt;2\\).\n. . .\nAt \\(\\sigma=2\\), the central 95% of observations at a fixed moisture level span nearly eight growth units. Is that plausible?"
+    "text": "How much scatter do we expect?\n\nqexp(c(.5, .95), rate = 1)\n#&gt; [1] 0.6931472 2.9957323\npexp(2, rate = 1, lower.tail = FALSE)\n#&gt; [1] 0.1353353\n\nAn exponential prior with rate 1 puts about 14% probability on \\(\\sigma&gt;2\\).\n\nAt \\(\\sigma=2\\), the central 95% of observations at a fixed moisture level span nearly eight growth units. Is that plausible?"
   },
   {
     "objectID": "slides/05-regression.html#a-prior-predictive-check-at-a-wet-site",
@@ -2699,21 +2699,21 @@
     "href": "slides/05-regression.html#compare-intervals-as-well-as-estimates",
     "title": "5. Regression",
     "section": "Compare intervals as well as estimates",
-    "text": "Compare intervals as well as estimates\n\n\n\n\n\n\n\n\n\nDotted lines show the true values. The frequentist confidence intervals and Bayesian credible intervals look similar. Would you describe them in the same words?"
+    "text": "Compare intervals as well as estimates\n\nDotted lines show the true values. The frequentist confidence intervals and Bayesian credible intervals look similar. Would you describe them in the same words?"
   },
   {
     "objectID": "slides/05-regression.html#two-questions-at-the-same-site",
     "href": "slides/05-regression.html#two-questions-at-the-same-site",
     "title": "5. Regression",
     "section": "Two questions at the same site",
-    "text": "Two questions at the same site\nFor a moisture index of 1, estimate\n\nthe mean growth of all plants growing under these conditions,\nthe growth of one new plant.\n\n. . .\nEach posterior draw gives us one possible regression line. What else do we need to simulate the new plant?"
+    "text": "Two questions at the same site\nFor a moisture index of 1, estimate\n\nthe mean growth of all plants growing under these conditions,\nthe growth of one new plant.\n\n\nEach posterior draw gives us one possible regression line. What else do we need to simulate the new plant?"
   },
   {
     "objectID": "slides/05-regression.html#one-line-per-posterior-draw",
     "href": "slides/05-regression.html#one-line-per-posterior-draw",
     "title": "5. Regression",
     "section": "One line per posterior draw",
-    "text": "One line per posterior draw\n\n\n\n\n\n\n\n\n\nThe dashed line is the true mean. The green lines show uncertainty in the fitted relationship. Why do the lines fan out near the edges?"
+    "text": "One line per posterior draw\n\nThe dashed line is the true mean. The green lines show uncertainty in the fitted relationship. Why do the lines fan out near the edges?"
   },
   {
     "objectID": "slides/05-regression.html#from-a-line-to-a-plant",
@@ -2734,7 +2734,7 @@
     "href": "slides/05-regression.html#which-band-would-you-show-a-field-team",
     "title": "5. Regression",
     "section": "Which band would you show a field team?",
-    "text": "Which band would you show a field team?\n\n\n\n\n\n\n\n\n\nBoth bands are pointwise 95% intervals. Which will shrink towards zero width as we collect more data under the same conditions?"
+    "text": "Which band would you show a field team?\n\nBoth bands are pointwise 95% intervals. Which will shrink towards zero width as we collect more data under the same conditions?"
   },
   {
     "objectID": "slides/05-regression.html#could-our-model-have-generated-these-data",
@@ -2748,14 +2748,14 @@
     "href": "slides/05-regression.html#compare-the-distributions",
     "title": "5. Regression",
     "section": "Compare the distributions",
-    "text": "Compare the distributions\n\n\n\n\n\n\n\n\n\nRed is observed. Blue shows 40 replicated datasets. Try pp_check(fit_x, ndraws = 40) to make a similar plot.\nWhat did we lose by ignoring the horizontal position of each plant along the moisture gradient?"
+    "text": "Compare the distributions\n\nRed is observed. Blue shows 40 replicated datasets. Try pp_check(fit_x, ndraws = 40) to make a similar plot.\nWhat did we lose by ignoring the horizontal position of each plant along the moisture gradient?"
   },
   {
     "objectID": "slides/05-regression.html#choose-a-statistic-to-check",
     "href": "slides/05-regression.html#choose-a-statistic-to-check",
     "title": "5. Regression",
     "section": "Choose a statistic to check",
-    "text": "Choose a statistic to check\n\nmean_check &lt;- function(reps) {\n  mean(rowMeans(reps) &gt;= mean(y))\n}\nmean_check(rep_x)\n#&gt; [1] 0.4886667\n\nThis posterior predictive probability describes how often the simulated average reaches or exceeds the observed one.\n. . .\nA value near 0.5 can coexist with serious model failures. The mean is easy for a model with an intercept to reproduce."
+    "text": "Choose a statistic to check\n\nmean_check &lt;- function(reps) {\n  mean(rowMeans(reps) &gt;= mean(y))\n}\nmean_check(rep_x)\n#&gt; [1] 0.4886667\n\nThis posterior predictive probability describes how often the simulated average reaches or exceeds the observed one.\n\nA value near 0.5 can coexist with serious model failures. The mean is easy for a model with an intercept to reproduce."
   },
   {
     "objectID": "slides/05-regression.html#a-deliberate-competitor",
@@ -2769,7 +2769,7 @@
     "href": "slides/05-regression.html#can-you-spot-the-missing-predictor",
     "title": "5. Regression",
     "section": "Can you spot the missing predictor?",
-    "text": "Can you spot the missing predictor?\n\n\n\n\n\n\n\n\n\nThis model assigns every plant the same mean. Why can it still reproduce the overall distribution of growth reasonably well?"
+    "text": "Can you spot the missing predictor?\n\nThis model assigns every plant the same mean. Why can it still reproduce the overall distribution of growth reasonably well?"
   },
   {
     "objectID": "slides/05-regression.html#ask-a-harder-question",
@@ -2783,14 +2783,14 @@
     "href": "slides/05-regression.html#same-average-very-different-pattern",
     "title": "5. Regression",
     "section": "Same average, very different pattern",
-    "text": "Same average, very different pattern\n\n\n\n\n\n\n\n\n\nRed marks the observed correlation. Note the different horizontal scales. What statistic could detect changing residual variance?"
+    "text": "Same average, very different pattern\n\nRed marks the observed correlation. Note the different horizontal scales. What statistic could detect changing residual variance?"
   },
   {
     "objectID": "slides/05-regression.html#what-do-we-want-to-predict",
     "href": "slides/05-regression.html#what-do-we-want-to-predict",
     "title": "5. Regression",
     "section": "What do we want to predict?",
-    "text": "What do we want to predict?\nThe checks exposed a missing relationship. Now we want to know whether using moisture improves prediction for a new plant drawn from the same population.\n. . .\nWe’ll compare the predictive distributions of two models on identical observations. A model can win this comparison and still be inadequate for the scientific question."
+    "text": "What do we want to predict?\nThe checks exposed a missing relationship. Now we want to know whether using moisture improves prediction for a new plant drawn from the same population.\n\nWe’ll compare the predictive distributions of two models on identical observations. A model can win this comparison and still be inadequate for the scientific question."
   },
   {
     "objectID": "slides/05-regression.html#a-familiar-starting-point",
@@ -2832,7 +2832,7 @@
     "href": "slides/05-regression.html#try-it-on-the-first-plant",
     "title": "5. Regression",
     "section": "Try it on the first plant",
-    "text": "Try it on the first plant\n\nz &lt;- ll[, 1]\nc(log_mean_density = log(mean(exp(z))),\n  mean_log_density = mean(z),\n  penalty = var(z))\n#&gt; log_mean_density mean_log_density          penalty \n#&gt;      -0.75279598      -0.75935740       0.01329832\n\nWhy are the first two numbers different? Which one belongs in WAIC?\n. . .\nFor the full calculation we’ll use the loo package, which also reports pointwise diagnostics."
+    "text": "Try it on the first plant\n\nz &lt;- ll[, 1]\nc(log_mean_density = log(mean(exp(z))),\n  mean_log_density = mean(z),\n  penalty = var(z))\n#&gt; log_mean_density mean_log_density          penalty \n#&gt;      -0.75279598      -0.75935740       0.01329832\n\nWhy are the first two numbers different? Which one belongs in WAIC?\n\nFor the full calculation we’ll use the loo package, which also reports pointwise diagnostics."
   },
   {
     "objectID": "slides/05-regression.html#waic-for-both-models",
@@ -2860,7 +2860,7 @@
     "href": "slides/05-regression.html#can-we-avoid-100-refits",
     "title": "5. Regression",
     "section": "Can we avoid 100 refits?",
-    "text": "Can we avoid 100 refits?\nPareto-smoothed importance sampling approximates leave-one-out predictions using draws from the full posterior.\n\nTo leave plant \\(i\\) out, reweight draw \\(s\\) in proportion to \\(1/p(y_i\\mid x_i,\\theta^s)\\).\nA few huge weights can dominate the estimate.\nPSIS smooths the largest weights and gives us a diagnostic, Pareto \\(k\\), for each plant.\n\n. . .\nA high \\(k\\) warns that the full posterior may be a poor starting point for that particular omission."
+    "text": "Can we avoid 100 refits?\nPareto-smoothed importance sampling approximates leave-one-out predictions using draws from the full posterior.\n\nTo leave plant \\(i\\) out, reweight draw \\(s\\) in proportion to \\(1/p(y_i\\mid x_i,\\theta^s)\\).\nA few huge weights can dominate the estimate.\nPSIS smooths the largest weights and gives us a diagnostic, Pareto \\(k\\), for each plant.\n\n\nA high \\(k\\) warns that the full posterior may be a poor starting point for that particular omission."
   },
   {
     "objectID": "slides/05-regression.html#fit-once-assess-each-omission",
@@ -2874,7 +2874,7 @@
     "href": "slides/05-regression.html#look-at-all-the-pareto-k-values",
     "title": "5. Regression",
     "section": "Look at all the Pareto k values",
-    "text": "Look at all the Pareto k values\n\n\n\n\n\n\n\n\n\nWith 3,000 draws the recommended threshold is 0.7. Both models pass this check. Does that mean both models predict well?"
+    "text": "Look at all the Pareto k values\n\nWith 3,000 draws the recommended threshold is 0.7. Both models pass this check. Does that mean both models predict well?"
   },
   {
     "objectID": "slides/05-regression.html#what-if-a-plant-exceeds-the-threshold",
@@ -2895,7 +2895,7 @@
     "href": "slides/05-regression.html#which-plants-benefit-most",
     "title": "5. Regression",
     "section": "Which plants benefit most?",
-    "text": "Which plants benefit most?\n\n\n\n\n\n\n\n\n\nAbove zero, including moisture helped. Below zero, the intercept-only model predicted that plant better. Where does knowing moisture help most?"
+    "text": "Which plants benefit most?\n\nAbove zero, including moisture helped. Below zero, the intercept-only model predicted that plant better. Where does knowing moisture help most?"
   },
   {
     "objectID": "slides/05-regression.html#reconstruct-the-paired-standard-error",
@@ -2950,8 +2950,8 @@
     "objectID": "slides/06-glms.html#two-questions-about-coypus",
     "href": "slides/06-glms.html#two-questions-about-coypus",
     "title": "6. Generalized linear (mixed) models",
-    "section": "",
-    "text": "Lez watershed. Photo by Yann Raulet.\n\nSurvival. Do heavier coypus have a better chance of surviving the winter?\nCounts. Do we count more coypus on warmer days?\n. . .\nWhat does one row of data represent in each study?"
+    "section": "Two questions about coypus",
+    "text": "Two questions about coypus\n\n\n\nLez watershed. Photo by Yann Raulet.\n\nSurvival. Do heavier coypus have a better chance of surviving the winter?\nCounts. Do we count more coypus on warmer days?\n\nWhat does one row of data represent in each study?"
   },
   {
     "objectID": "slides/06-glms.html#what-changes-from-chapter-5",
@@ -2972,14 +2972,14 @@
     "href": "slides/06-glms.html#three-models-with-the-same-linear-predictor",
     "title": "6. Generalized linear (mixed) models",
     "section": "Three models with the same linear predictor",
-    "text": "Three models with the same linear predictor\nLet \\(\\eta_i=\\beta_0+\\beta_1 x_i\\) and \\(\\mu_i=\\mathrm E(Y_i\\mid x_i)\\).\n\n\n\nResponse\nDistribution\nLink\nMean\n\n\n\n\nGrowth\nGaussian\nIdentity\n\\(\\eta_i\\)\n\n\nSurvival\nBernoulli\nLogit\n\\(1/(1+e^{-\\eta_i})\\)\n\n\nCount\nPoisson\nLog\n\\(e^{\\eta_i}\\)\n\n\n\n. . .\nThe link acts on the conditional mean. What would happen if we tried taking the logit of the observed zeros and ones?"
+    "text": "Three models with the same linear predictor\nLet \\(\\eta_i=\\beta_0+\\beta_1 x_i\\) and \\(\\mu_i=\\mathrm E(Y_i\\mid x_i)\\).\n\n\n\nResponse\nDistribution\nLink\nMean\n\n\n\n\nGrowth\nGaussian\nIdentity\n\\(\\eta_i\\)\n\n\nSurvival\nBernoulli\nLogit\n\\(1/(1+e^{-\\eta_i})\\)\n\n\nCount\nPoisson\nLog\n\\(e^{\\eta_i}\\)\n\n\n\n\nThe link acts on the conditional mean. What would happen if we tried taking the logit of the observed zeros and ones?"
   },
   {
     "objectID": "slides/06-glms.html#from-probability-to-log-odds-and-back",
     "href": "slides/06-glms.html#from-probability-to-log-odds-and-back",
     "title": "6. Generalized linear (mixed) models",
     "section": "From probability to log odds and back",
-    "text": "From probability to log odds and back\n\n\n\n\n\n\n\n\n\nIn R, use qlogis(p) to go from probability to log odds and plogis(eta) to come back."
+    "text": "From probability to log odds and back\n\nIn R, use qlogis(p) to go from probability to log odds and plogis(eta) to come back."
   },
   {
     "objectID": "slides/06-glms.html#what-does-a-one-unit-change-mean",
@@ -3000,7 +3000,7 @@
     "href": "slides/06-glms.html#why-keep-the-individual-records",
     "title": "6. Generalized linear (mixed) models",
     "section": "Why keep the individual records?",
-    "text": "Why keep the individual records?\n\n\n\n\n\n\n\n\n\nThe vertical jitter separates overlapping points. Once survival depends on mass, what information would we lose by keeping only the total number of survivors?"
+    "text": "Why keep the individual records?\n\nThe vertical jitter separates overlapping points. Once survival depends on mass, what information would we lose by keeping only the total number of survivors?"
   },
   {
     "objectID": "slides/06-glms.html#fit-the-wrong-model-on-purpose",
@@ -3014,7 +3014,7 @@
     "href": "slides/06-glms.html#a-legal-probability-can-still-be-a-bad-prediction",
     "title": "6. Generalized linear (mixed) models",
     "section": "A legal probability can still be a bad prediction",
-    "text": "A legal probability can still be a bad prediction\n\n\n\n\n\n\n\n\n\nThe shaded strip shows the observed mass range. A logistic link respects the boundaries, but what evidence do we have about a 25 kg animal?"
+    "text": "A legal probability can still be a bad prediction\n\nThe shaded strip shows the observed mass range. A logistic link respects the boundaries, but what evidence do we have about a 25 kg animal?"
   },
   {
     "objectID": "slides/06-glms.html#a-bayesian-logistic-regression",
@@ -3028,7 +3028,7 @@
     "href": "slides/06-glms.html#is-heavier-better",
     "title": "6. Generalized linear (mixed) models",
     "section": "Is heavier better?",
-    "text": "Is heavier better?\n\nround(fixef(binary), 3)\n#&gt;           Estimate Est.Error   Q2.5  Q97.5\n#&gt; Intercept   -0.703     0.285 -1.277 -0.170\n#&gt; mass5        0.215     0.301 -0.380  0.813\nb &lt;- as.data.frame(binary)\nmean(b$b_mass5 &gt; 0)\n#&gt; [1] 0.772\n\nA positive posterior mean can arise even when mass was assigned at random. Look at the range of plausible slopes.\n. . .\nCould we use these data to claim that feeding coypus would increase their survival?"
+    "text": "Is heavier better?\n\nround(fixef(binary), 3)\n#&gt;           Estimate Est.Error   Q2.5  Q97.5\n#&gt; Intercept   -0.703     0.285 -1.277 -0.170\n#&gt; mass5        0.215     0.301 -0.380  0.813\nb &lt;- as.data.frame(binary)\nmean(b$b_mass5 &gt; 0)\n#&gt; [1] 0.772\n\nA positive posterior mean can arise even when mass was assigned at random. Look at the range of plausible slopes.\n\nCould we use these data to claim that feeding coypus would increase their survival?"
   },
   {
     "objectID": "slides/06-glms.html#odds-or-probabilities",
@@ -3056,21 +3056,21 @@
     "href": "slides/06-glms.html#where-does-the-approximation-work",
     "title": "6. Generalized linear (mixed) models",
     "section": "Where does the approximation work?",
-    "text": "Where does the approximation work?\n\n\n\n\n\n\n\n\n\nHere the intercept is zero and the slope is one. How far would you trust the dashed line?"
+    "text": "Where does the approximation work?\n\nHere the intercept is zero and the slope is one. How far would you trust the dashed line?"
   },
   {
     "objectID": "slides/06-glms.html#put-the-uncertainty-back",
     "href": "slides/06-glms.html#put-the-uncertainty-back",
     "title": "6. Generalized linear (mixed) models",
     "section": "Put the uncertainty back",
-    "text": "Put the uncertainty back\n\n\n\n\n\n\n\n\n\nThe band is a pointwise 95% credible interval for a probability. What values can a single future observation take?"
+    "text": "Put the uncertainty back\n\nThe band is a pointwise 95% credible interval for a probability. What values can a single future observation take?"
   },
   {
     "objectID": "slides/06-glms.html#a-different-sampling-unit",
     "href": "slides/06-glms.html#a-different-sampling-unit",
     "title": "6. Generalized linear (mixed) models",
     "section": "A different sampling unit",
-    "text": "A different sampling unit\nImagine ten transects in the Lez watershed. At each point we record temperature and count the coypus we see.\n\nSame observation effort at each point.\nUp to ten points per transect.\nSome transects have only two or three observations.\n\n. . .\nAre two points on one transect as informative as two points on different transects?"
+    "text": "A different sampling unit\nImagine ten transects in the Lez watershed. At each point we record temperature and count the coypus we see.\n\nSame observation effort at each point.\nUp to ten points per transect.\nSome transects have only two or three observations.\n\n\nAre two points on one transect as informative as two points on different transects?"
   },
   {
     "objectID": "slides/06-glms.html#recreate-the-field-design",
@@ -3084,14 +3084,14 @@
     "href": "slides/06-glms.html#ten-transects-78-counts",
     "title": "6. Generalized linear (mixed) models",
     "section": "Ten transects, 78 counts",
-    "text": "Ten transects, 78 counts\n\n\n\n\n\n\n\n\n\nCircle area represents count. Warmer points are darker. This is a schematic of the design. Which transect gives us the least information about its own temperature response?"
+    "text": "Ten transects, 78 counts\n\nCircle area represents count. Warmer points are darker. This is a schematic of the design. Which transect gives us the least information about its own temperature response?"
   },
   {
     "objectID": "slides/06-glms.html#from-counts-to-expected-counts",
     "href": "slides/06-glms.html#from-counts-to-expected-counts",
     "title": "6. Generalized linear (mixed) models",
     "section": "From counts to expected counts",
-    "text": "From counts to expected counts\nFor count \\(Y_i\\) at a point,\n\\[Y_i\\mid\\lambda_i\\sim\\mathrm{Poisson}(\\lambda_i),\n\\qquad\\log(\\lambda_i)=\\beta_0+\\beta_1 x_i.\\]\nThe inverse link is \\(\\exp(\\eta_i)\\), so the expected count is always positive. An observed count can still be zero.\n. . .\nA one-unit increase in \\(x\\) multiplies the expected count by \\(\\exp(\\beta_1)\\). Where did we see a similar interpretation earlier?"
+    "text": "From counts to expected counts\nFor count \\(Y_i\\) at a point,\n\\[Y_i\\mid\\lambda_i\\sim\\mathrm{Poisson}(\\lambda_i),\n\\qquad\\log(\\lambda_i)=\\beta_0+\\beta_1 x_i.\\]\nThe inverse link is \\(\\exp(\\eta_i)\\), so the expected count is always positive. An observed count can still be zero.\n\nA one-unit increase in \\(x\\) multiplies the expected count by \\(\\exp(\\beta_1)\\). Where did we see a similar interpretation earlier?"
   },
   {
     "objectID": "slides/06-glms.html#what-do-we-know-because-we-simulated-the-data",
@@ -3112,7 +3112,7 @@
     "href": "slides/06-glms.html#look-at-the-observations-first",
     "title": "6. Generalized linear (mixed) models",
     "section": "Look at the observations first",
-    "text": "Look at the observations first\n\n\n\n\n\n\n\n\n\nEach colour represents a transect. Do we have the same temperature range within a transect as we have across the whole study?"
+    "text": "Look at the observations first\n\nEach colour represents a transect. Do we have the same temperature range within a transect as we have across the whole study?"
   },
   {
     "objectID": "slides/06-glms.html#three-answers-to-the-same-question",
@@ -3147,21 +3147,21 @@
     "href": "slides/06-glms.html#partial-pooling",
     "title": "6. Generalized linear (mixed) models",
     "section": "Partial pooling",
-    "text": "Partial pooling\n\\[\n\\begin{aligned}\nY_{ij}\\mid u_j &\\sim\\mathrm{Poisson}(\\lambda_{ij}),\\\\\n\\log(\\lambda_{ij})&=\\alpha+u_j+\\beta x_{ij},\\\\\nu_j&\\sim\\mathrm{Normal}(0,\\sigma_u^2).\n\\end{aligned}\n\\]\nThe ten intercepts are now linked through a common mean and SD.\n. . .\nWhat happens as \\(\\sigma_u\\) approaches zero? Which limiting model does that remind you of?"
+    "text": "Partial pooling\n\\[\n\\begin{aligned}\nY_{ij}\\mid u_j &\\sim\\mathrm{Poisson}(\\lambda_{ij}),\\\\\n\\log(\\lambda_{ij})&=\\alpha+u_j+\\beta x_{ij},\\\\\nu_j&\\sim\\mathrm{Normal}(0,\\sigma_u^2).\n\\end{aligned}\n\\]\nThe ten intercepts are now linked through a common mean and SD.\n\nWhat happens as \\(\\sigma_u\\) approaches zero? Which limiting model does that remind you of?"
   },
   {
     "objectID": "slides/06-glms.html#where-does-dependence-come-from",
     "href": "slides/06-glms.html#where-does-dependence-come-from",
     "title": "6. Generalized linear (mixed) models",
     "section": "Where does dependence come from?",
-    "text": "Where does dependence come from?\nTwo counts on the same transect share \\(u_j\\). Given the transect effect and the covariates, we simulate them independently.\n. . .\nIf we learn that one point has an unexpectedly high count, we revise our estimate of \\(u_j\\). That changes our prediction for the other points on that transect.\nThis is how the model learns from neighbours in the same group."
+    "text": "Where does dependence come from?\nTwo counts on the same transect share \\(u_j\\). Given the transect effect and the covariates, we simulate them independently.\n\nIf we learn that one point has an unexpectedly high count, we revise our estimate of \\(u_j\\). That changes our prediction for the other points on that transect.\nThis is how the model learns from neighbours in the same group."
   },
   {
     "objectID": "slides/06-glms.html#how-much-shrinkage-should-we-expect",
     "href": "slides/06-glms.html#how-much-shrinkage-should-we-expect",
     "title": "6. Generalized linear (mixed) models",
     "section": "How much shrinkage should we expect?",
-    "text": "How much shrinkage should we expect?\n\nLittle information within a transect gives the common distribution more influence.\nLarge differences among transects allow more individual variation.\nTemperature range, counts and sampling effort all affect precision.\n\n. . .\nTransect 5 has two points. Will it necessarily show the largest shift? What if its estimated intercept is already close to the common mean?"
+    "text": "How much shrinkage should we expect?\n\nLittle information within a transect gives the common distribution more influence.\nLarge differences among transects allow more individual variation.\nTemperature range, counts and sampling effort all affect precision.\n\n\nTransect 5 has two points. Will it necessarily show the largest shift? What if its estimated intercept is already close to the common mean?"
   },
   {
     "objectID": "slides/06-glms.html#the-brms-formula",
@@ -3189,7 +3189,7 @@
     "href": "slides/06-glms.html#what-about-the-transect-sd",
     "title": "6. Generalized linear (mixed) models",
     "section": "What about the transect SD?",
-    "text": "What about the transect SD?\n\n\n\n\n\n\n\n\n\nThe dashed line is the SD used in the simulation. We observed 78 counts, but how many independent transect effects informed this SD?"
+    "text": "What about the transect SD?\n\nThe dashed line is the SD used in the simulation. We observed 78 counts, but how many independent transect effects informed this SD?"
   },
   {
     "objectID": "slides/06-glms.html#return-to-degrees-celsius",
@@ -3217,14 +3217,14 @@
     "href": "slides/06-glms.html#ten-fitted-lines-or-just-one",
     "title": "6. Generalized linear (mixed) models",
     "section": "Ten fitted lines or just one?",
-    "text": "Ten fitted lines or just one?\n\n\n\n\n\n\n\n\n\nAll lines span 18 to 22°C to make comparison easier. Most extend beyond the temperatures observed on their own transect."
+    "text": "Ten fitted lines or just one?\n\nAll lines span 18 to 22°C to make comparison easier. Most extend beyond the temperatures observed on their own transect."
   },
   {
     "objectID": "slides/06-glms.html#follow-a-transect-across-the-models",
     "href": "slides/06-glms.html#follow-a-transect-across-the-models",
     "title": "6. Generalized linear (mixed) models",
     "section": "Follow a transect across the models",
-    "text": "Follow a transect across the models\n\n\n\n\n\n\n\n\n\nThe slopes were re-estimated in each fit. These shifts combine shrinkage, changes in slope and uncertainty on the response scale."
+    "text": "Follow a transect across the models\n\nThe slopes were re-estimated in each fit. These shifts combine shrinkage, changes in slope and uncertainty on the response scale."
   },
   {
     "objectID": "slides/06-glms.html#isolate-the-shrinkage",
@@ -3238,14 +3238,14 @@
     "href": "slides/06-glms.html#how-far-does-each-estimate-move",
     "title": "6. Generalized linear (mixed) models",
     "section": "How far does each estimate move?",
-    "text": "How far does each estimate move?\n\n\n\n\n\n\n\n\n\nShort transects are red. The diagonal marks no change. The horizontal line is the common log intercept. Find a short transect whose estimate barely moves."
+    "text": "How far does each estimate move?\n\nShort transects are red. The diagonal marks no change. The horizontal line is the common log intercept. Find a short transect whose estimate barely moves."
   },
   {
     "objectID": "slides/06-glms.html#what-if-transect-11-has-no-data",
     "href": "slides/06-glms.html#what-if-transect-11-has-no-data",
     "title": "6. Generalized linear (mixed) models",
     "section": "What if transect 11 has no data?",
-    "text": "What if transect 11 has no data?\nThree questions at the same temperature require three predictions.\n\nAn existing transect with a known identity.\nA hypothetical transect with \\(u=0\\).\nA randomly selected new transect whose effect we haven’t observed.\n\n. . .\nWill questions 2 and 3 have the same expected count after exponentiation?"
+    "text": "What if transect 11 has no data?\nThree questions at the same temperature require three predictions.\n\nAn existing transect with a known identity.\nA hypothetical transect with \\(u=0\\).\nA randomly selected new transect whose effect we haven’t observed.\n\n\nWill questions 2 and 3 have the same expected count after exponentiation?"
   },
   {
     "objectID": "slides/06-glms.html#the-typical-transect-and-the-population-mean",
@@ -3343,7 +3343,7 @@
     "href": "slides/06-glms.html#which-conclusion-can-we-defend",
     "title": "6. Generalized linear (mixed) models",
     "section": "Which conclusion can we defend?",
-    "text": "Which conclusion can we defend?\n\nEstimation. The fitted relationship is positive in these simulated data.\nPrediction. Moisture was a strong predictor in Chapter 5. Here the gain from temperature is less clear relative to its uncertainty.\nEcology. A change in the expected count can reflect abundance, availability or detection.\n\n. . .\nWhat additional observations would help separate abundance from detection?"
+    "text": "Which conclusion can we defend?\n\nEstimation. The fitted relationship is positive in these simulated data.\nPrediction. Moisture was a strong predictor in Chapter 5. Here the gain from temperature is less clear relative to its uncertainty.\nEcology. A change in the expected count can reflect abundance, availability or detection.\n\n\nWhat additional observations would help separate abundance from detection?"
   },
   {
     "objectID": "slides/06-glms.html#seeds-and-biomass",
@@ -3378,7 +3378,7 @@
     "href": "slides/06-glms.html#back-to-the-start-of-the-course",
     "title": "6. Generalized linear (mixed) models",
     "section": "Back to the start of the course",
-    "text": "Back to the start of the course\nWe started with 19 survivors out of 57.\nWe can now ask how survival varies with a covariate, model variation among sites, propagate uncertainty to predictions, and check how well the answers generalise.\n. . .\nThink about your own study. What is one observation? Which observations share something? What would you like to predict next?"
+    "text": "Back to the start of the course\nWe started with 19 survivors out of 57.\nWe can now ask how survival varies with a covariate, model variation among sites, propagate uncertainty to predictions, and check how well the answers generalise.\n\nThink about your own study. What is one observation? Which observations share something? What would you like to predict next?"
   },
   {
     "objectID": "slides/06-glms.html#reading-and-practice",
