@@ -69,12 +69,6 @@ website:
         href: https://github.com/oliviergimenez/bayes-course-revamped
         aria-label: GitHub
 
-  page-footer:
-    left: "Olivier Gimenez · CNRS · CEFE"
-    right:
-      - text: "Previous course website"
-        href: https://oliviergimenez.github.io/bayesian-stats-with-R/
-
 format:
   html:
     theme: cosmo
@@ -85,3 +79,4 @@ execute:
   freeze: auto
 
 editor: source
+

@@ -3522,6 +3522,36 @@ window.QuartoSupport = function () {
         }
       });
       </script>
+    <style>
+@media screen {
+.reveal .slide-number {
+left: 50% !important;
+right: auto !important;
+top: auto !important;
+bottom: 14px !important;
+width: max-content !important;
+transform: translateX(-50%) !important;
+}
+}
+#course-home {
+position: fixed; bottom: 10px; right: 14px; z-index: 40;
+display: grid; place-items: center; width: 40px; height: 40px;
+color: var(--bayes-primary, #AA305B);
+background: white; border: 1px solid currentColor;
+border-radius: 50%; text-decoration: none;
+}
+#course-home:hover, #course-home:focus-visible {
+color: white; background: var(--bayes-primary, #AA305B);
+outline: 2px solid #792040; outline-offset: 2px;
+}
+.print-pdf #course-home { display: none; }
+@media print { #course-home { display: none; } }
+</style>
+    <a id="course-home" href="../index.html#course-content" title="Back to course content" aria-label="Back to course content">
+      <svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+        <path d="M3 10L12 2.5 21 10M5 9v12h5v-7h4v7h5V9" />
+      </svg>
+    </a>
     
 
 </body></html>
