@@ -12,7 +12,7 @@ date: last-modified
 ::: {.column width="70%"}
 How do we learn from experience? We start with what we already know, collect new information, and update our knowledge accordingly. Well, that's pretty much what Bayesian statistics is all about!
 
-In this course, I'll introduce you to Bayesian statistics, with a particular emphasis on applications in ecology. We'll explore the ideas behind the Bayesian approach, see how it differs from frequentist statistics, and get our hands dirty analysing real data with `R`.
+In this course, I'll introduce you to Bayesian statistics We'll explore the ideas behind the Bayesian approach, see how it differs from classical (Frequentist) statistics, and get our hands dirty analysing data with `R`.
 
 We'll do a bit of maths, quite a bit of coding, and hopefully have some fun along the way.
 
@@ -26,14 +26,16 @@ This course is based on my book [*Introduction to Bayesian Statistics with R*](h
 
 <div style="clear: both;"></div>
 
+This course is part of the second year of the Master's programme in Biodiversity, Ecology and Evolution at the University of Montpellier, France. I've also taught various versions of this course at workshops and to PhD students through the University of Montpellier's Doctoral College.
+
 ## Why learn Bayesian statistics?
 
 There are several reasons why you might want to add Bayesian statistics to your statistical toolbox.
 
-- **An intuitive interpretation of probability.** You can directly address questions such as *What is the probability that a population is declining?*
-- **Making use of existing knowledge.** You can incorporate information from previous studies or expert knowledge into your analyses.
-- **Flexibility.** You can tackle complex ecological problems involving missing data, imperfect detection, individual heterogeneity or multiple sources of information.
-- **Quantifying uncertainty.** You can readily propagate uncertainty from model parameters to predictions and ultimately to decisions.
+- **A natural interpretation of probability.** In Bayesian statistics, probability expresses a degree of belief, which fits nicely with the way we intuitively reason under uncertainty.
+- **Flexibility.** You can work with incomplete, heterogeneous or scarce data, and tackle complex models, including hierarchical, nonlinear and dynamic models.
+- **Making use of existing knowledge.** You can incorporate information from previous studies or expert knowledge into your analyses in a transparent and formal way.
+- **Quantifying uncertainty.** You can quantify uncertainty about model parameters and readily propagate it to predictions and ultimately to decisions.
 
 ## What will you learn?
 
@@ -47,7 +49,7 @@ By the end of this course, you should be able to:
 
 ## Course content
 
-The seven lectures follow the book. Open the slides in your browser, view the PDF or download the R script for each lecture.
+The lectures follow the book. Open the slides in your browser, view the PDF or download the R script for each lecture.
 
 ```{=html}
 <style>
@@ -104,15 +106,13 @@ The seven lectures follow the book. Open the slides in your browser, view the PD
 </tbody></table>
 ```
 
-For the optional plant exercise in Lecture 6, save [VMG.csv](scripts/dat/VMG.csv){download="VMG.csv"} in a folder called `dat` in your R working directory.
+<!-- For the optional plant exercise in Lecture 6, save [VMG.csv](scripts/dat/VMG.csv){download="VMG.csv"} in a folder called `dat` in your R working directory. -->
 
 ## How is the course organised?
 
-This course is part of the second year of the Master's programme in Biodiversity, Ecology and Evolution at the University of Montpellier, France. I've also taught various versions of this course at workshops and to PhD students through the University of Montpellier's Doctoral College.
-
 Because we learn best by doing, we'll alternate between short lectures and hands-on practicals in `R`. Throughout the course, we'll work with examples drawn from ecological research.
 
-Feel free to interrupt me at any time. Chances are that if you're wondering about something, someone else in the room is wondering about it too!
+<!-- Feel free to interrupt me at any time. Chances are that if you're wondering about something, someone else in the room is wondering about it too! -->
 
 ## Prerequisites
 
@@ -147,10 +147,120 @@ install.packages(c(
 ))
 ```
 
-Note that `brms` also requires a working C++ compiler.
+<!-- Note that `brms` also requires a working C++ compiler. -->
+
+## Further reading
+
+These six books helped me put this course together. Where would I start? That depends on what you'd like to do next.
+
+```{=html}
+<style>
+.reading-list .reading-item { display:grid; grid-template-columns:clamp(82px,16%,125px) minmax(0,1fr); gap:clamp(14px,3vw,26px); padding:1.3rem 0; border-top:1px solid #eadce1; align-items:start }
+.reading-list .reading-item p { margin:0 0 .45rem }
+.reading-list .reading-item p:last-child { margin-bottom:0 }
+.reading-list .reading-item .book-info p:first-child { font-size:1.14rem; line-height:1.25; color:var(--bayes-primary,#AA305B) }
+.reading-list .book-info p:nth-child(2) { color:#55515a; font-size:.94rem }
+.reading-list .jacket img,.reading-list .jacket object { display:block; width:100%; height:auto; box-shadow:0 2px 6px #0002 }
+.reading-list .jacket object { aspect-ratio: .68; object-fit:contain; pointer-events:none }
+.reading-list .jacket .fallback {display:block; padding:.7em; color:white; background:#27554e; font-size:.82rem; line-height:1.35}
+.reading-list .book-info p:last-child a { font-weight:500; text-decoration:underline; text-underline-offset:.18em }
+</style>
+```
+
+::::: {.reading-list}
+:::: {.reading-item}
+::: {.jacket}
+[![Bayes Rules!](books/bayesrules.jpeg)](https://www.bayesrulesbook.com/)
+:::
+::: {.book-info}
+**Bayes Rules! An Introduction to Applied Bayesian Modeling**
+
+Alicia A. Johnson, Miles Q. Ott & Mine Dogucu (2022)
+
+If this is your first encounter with Bayesian statistics, I'd start here. Try making a prediction before running the R code, then see how your intuition compares with the posterior.
+
+[Read online](https://www.bayesrulesbook.com/) · [Companion resources](https://bayes-rules.github.io/)
+:::
+::::
+
+:::: {.reading-item}
+::: {.jacket}
+[![Doing Bayesian Data Analysis](books/kruschke.jpg)](https://sites.google.com/site/doingbayesiandataanalysis/)
+:::
+::: {.book-info}
+**Doing Bayesian Data Analysis: A Tutorial with R, JAGS, and Stan**
+
+John K. Kruschke (2nd edition, 2015)
+
+If you'd like to spend more time with JAGS after Lecture 3, this is the book I'd pick. I particularly like the way Kruschke uses graphs to explain what the chains are doing.
+
+[Book website and R code](https://sites.google.com/site/doingbayesiandataanalysis/)
+:::
+::::
+
+:::: {.reading-item}
+::: {.jacket}
+[![Statistical Rethinking](books/mcelreath.png)](https://xcelab.net/rm/)
+:::
+::: {.book-info}
+**Statistical Rethinking: A Bayesian Course with Examples in R and Stan**
+
+Richard McElreath (2nd edition, 2020)
+
+How do you turn a scientific question into a model? McElreath walks you through the choices involved. I highly recommend watching his lectures alongside the book.
+
+[Book website](https://xcelab.net/rm/) · [Video lectures and course materials](https://github.com/rmcelreath/stat_rethinking_2024)
+:::
+::::
+
+:::: {.reading-item}
+::: {.jacket}
+```{=html}
+<a href="https://www.cambridge.org/core/books/bayesian-methods-for-ecology/9225F65B8A25D69B0B6C50B5A9A78201" aria-label="Bayesian Methods for Ecology"><object type="image/jpeg" data="https://covers.openlibrary.org/b/isbn/9780521615594-M.jpg?default=false" tabindex="-1"><span class="fallback">Michael A. McCarthy<br><br><b>Bayesian Methods for Ecology</b></span></object></a>
+```
+:::
+::: {.book-info}
+**Bayesian Methods for Ecology**
+
+Michael A. McCarthy (2007)
+
+A short, accessible introduction for ecologists. If you enjoyed the winter survival example, take a look at how McCarthy uses capture–recapture data to study animal populations.
+
+[Book and chapter summaries](https://www.cambridge.org/core/books/bayesian-methods-for-ecology/9225F65B8A25D69B0B6C50B5A9A78201) · [Companion website](https://bit.ly/4jSlfQL)
+:::
+::::
+
+:::: {.reading-item}
+::: {.jacket}
+[![Applied Statistical Modelling for Ecologists](books/kerykellner.jpg)](https://www.elsevier.com/books-and-journals/book-companion/9780443137150)
+:::
+::: {.book-info}
+**Applied Statistical Modelling for Ecologists**
+
+Marc Kéry & Ken Kellner (2024)
+
+Ever wondered what changes when you fit the same model with different software? Pick an ecological example and compare the implementations in JAGS, NIMBLE, Stan and TMB. It's also a useful way to revisit likelihood and Bayesian inference side by side.
+
+[Companion website, data and code](https://www.elsevier.com/books-and-journals/book-companion/9780443137150)
+:::
+::::
+
+:::: {.reading-item}
+::: {.jacket}
+[![Bayesian Data Analysis](books/gelman.png)](https://sites.stat.columbia.edu/gelman/book/)
+:::
+::: {.book-info}
+**Bayesian Data Analysis**
+
+Andrew Gelman, John B. Carlin, Hal S. Stern, David B. Dunson, Aki Vehtari & Donald B. Rubin (3rd edition, 2013)
+
+This is the reference I'd keep within reach. After Lectures 5 and 6, try Chapters 5 and 6 on hierarchical models and model checking. The eight schools example is a great way to revisit partial pooling outside ecology.
+
+[Book PDF, datasets and R examples](https://sites.stat.columbia.edu/gelman/book/)
+:::
+::::
+:::::
 
 ## Previous versions of the course
 
-I've been teaching Bayesian statistics for quite a few years now, and the course has evolved considerably over time.
-
-For those interested, the [previous version of the course](https://oliviergimenez.github.io/bayesian-stats-with-R/) is still available, including lecture slides, practicals, R scripts and video recordings.
+I've been teaching Bayesian statistics for quite a few years now, and the course has evolved considerably over time. For those interested, the [previous version of the course](https://oliviergimenez.github.io/bayesian-stats-with-R/) is still available, including lecture slides, practicals, R scripts and video recordings.

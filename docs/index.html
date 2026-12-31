@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Olivier Gimenez">
-<meta name="dcterms.date" content="2026-12-30">
+<meta name="dcterms.date" content="2026-12-31">
 
 <title>Bayesian statistics with R</title>
 <style>
@@ -279,6 +279,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#how-is-the-course-organised" id="toc-how-is-the-course-organised" class="nav-link" data-scroll-target="#how-is-the-course-organised">How is the course organised?</a></li>
   <li><a href="#prerequisites" id="toc-prerequisites" class="nav-link" data-scroll-target="#prerequisites">Prerequisites</a></li>
   <li><a href="#software" id="toc-software" class="nav-link" data-scroll-target="#software">Software</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
   <li><a href="#previous-versions-of-the-course" id="toc-previous-versions-of-the-course" class="nav-link" data-scroll-target="#previous-versions-of-the-course">Previous versions of the course</a></li>
   </ul>
 </nav>
@@ -306,7 +307,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 30, 2026</p>
+      <p class="date">December 31, 2026</p>
     </div>
   </div>
   
@@ -323,7 +324,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="columns">
 <div class="column" style="width:70%;">
 <p>How do we learn from experience? We start with what we already know, collect new information, and update our knowledge accordingly. Well, that’s pretty much what Bayesian statistics is all about!</p>
-<p>In this course, I’ll introduce you to Bayesian statistics, with a particular emphasis on applications in ecology. We’ll explore the ideas behind the Bayesian approach, see how it differs from frequentist statistics, and get our hands dirty analysing real data with <code>R</code>.</p>
+<p>In this course, I’ll introduce you to Bayesian statistics We’ll explore the ideas behind the Bayesian approach, see how it differs from classical (Frequentist) statistics, and get our hands dirty analysing data with <code>R</code>.</p>
 <p>We’ll do a bit of maths, quite a bit of coding, and hopefully have some fun along the way.</p>
 <p>This course is based on my book <a href="https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/"><em>Introduction to Bayesian Statistics with R</em></a>, which is freely available online. A <a href="https://oliviergimenez.github.io/statistique-bayes-quae/">French edition</a> is also available.</p>
 </div><div class="column" style="width:30%;">
@@ -333,15 +334,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div style="clear: both;">
 
 </div>
+<p>This course is part of the second year of the Master’s programme in Biodiversity, Ecology and Evolution at the University of Montpellier, France. I’ve also taught various versions of this course at workshops and to PhD students through the University of Montpellier’s Doctoral College.</p>
 </section>
 <section id="why-learn-bayesian-statistics" class="level2">
 <h2 class="anchored" data-anchor-id="why-learn-bayesian-statistics">Why learn Bayesian statistics?</h2>
 <p>There are several reasons why you might want to add Bayesian statistics to your statistical toolbox.</p>
 <ul>
-<li><strong>An intuitive interpretation of probability.</strong> You can directly address questions such as <em>What is the probability that a population is declining?</em></li>
-<li><strong>Making use of existing knowledge.</strong> You can incorporate information from previous studies or expert knowledge into your analyses.</li>
-<li><strong>Flexibility.</strong> You can tackle complex ecological problems involving missing data, imperfect detection, individual heterogeneity or multiple sources of information.</li>
-<li><strong>Quantifying uncertainty.</strong> You can readily propagate uncertainty from model parameters to predictions and ultimately to decisions.</li>
+<li><strong>A natural interpretation of probability.</strong> In Bayesian statistics, probability expresses a degree of belief, which fits nicely with the way we intuitively reason under uncertainty.</li>
+<li><strong>Flexibility.</strong> You can work with incomplete, heterogeneous or scarce data, and tackle complex models, including hierarchical, nonlinear and dynamic models.</li>
+<li><strong>Making use of existing knowledge.</strong> You can incorporate information from previous studies or expert knowledge into your analyses in a transparent and formal way.</li>
+<li><strong>Quantifying uncertainty.</strong> You can quantify uncertainty about model parameters and readily propagate it to predictions and ultimately to decisions.</li>
 </ul>
 </section>
 <section id="what-will-you-learn" class="level2">
@@ -357,7 +359,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="course-content" class="level2">
 <h2 class="anchored" data-anchor-id="course-content">Course content</h2>
-<p>The seven lectures follow the book. Open the slides in your browser, view the PDF or download the R script for each lecture.</p>
+<p>The lectures follow the book. Open the slides in your browser, view the PDF or download the R script for each lecture.</p>
 <style>
 #lectures {width:100%;border-collapse:collapse;line-height:1.35;color:#30343a}
 #lectures :is(th,td){vertical-align:middle;border-bottom:1px solid #e8dfe3;padding:.45rem .35rem;text-align:center}
@@ -516,13 +518,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>For the optional plant exercise in Lecture 6, save <a href="scripts/dat/VMG.csv" download="VMG.csv">VMG.csv</a> in a folder called <code>dat</code> in your R working directory.</p>
+<!-- For the optional plant exercise in Lecture 6, save [VMG.csv](scripts/dat/VMG.csv){download="VMG.csv"} in a folder called `dat` in your R working directory. -->
 </section>
 <section id="how-is-the-course-organised" class="level2">
 <h2 class="anchored" data-anchor-id="how-is-the-course-organised">How is the course organised?</h2>
-<p>This course is part of the second year of the Master’s programme in Biodiversity, Ecology and Evolution at the University of Montpellier, France. I’ve also taught various versions of this course at workshops and to PhD students through the University of Montpellier’s Doctoral College.</p>
 <p>Because we learn best by doing, we’ll alternate between short lectures and hands-on practicals in <code>R</code>. Throughout the course, we’ll work with examples drawn from ecological research.</p>
-<p>Feel free to interrupt me at any time. Chances are that if you’re wondering about something, someone else in the room is wondering about it too!</p>
+<!-- Feel free to interrupt me at any time. Chances are that if you're wondering about something, someone else in the room is wondering about it too! -->
 </section>
 <section id="prerequisites" class="level2">
 <h2 class="anchored" data-anchor-id="prerequisites">Prerequisites</h2>
@@ -560,12 +561,119 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"here"</span>, <span class="st">"lme4"</span>, <span class="st">"visreg"</span>, <span class="st">"lattice"</span>, <span class="st">"coda"</span>,</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"bayesplot"</span>, <span class="st">"patchwork"</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Note that <code>brms</code> also requires a working C++ compiler.</p>
+<!-- Note that `brms` also requires a working C++ compiler. -->
+</section>
+<section id="further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
+<p>These six books helped me put this course together. Where would I start? That depends on what you’d like to do next.</p>
+<style>
+.reading-list .reading-item { display:grid; grid-template-columns:clamp(82px,16%,125px) minmax(0,1fr); gap:clamp(14px,3vw,26px); padding:1.3rem 0; border-top:1px solid #eadce1; align-items:start }
+.reading-list .reading-item p { margin:0 0 .45rem }
+.reading-list .reading-item p:last-child { margin-bottom:0 }
+.reading-list .reading-item .book-info p:first-child { font-size:1.14rem; line-height:1.25; color:var(--bayes-primary,#AA305B) }
+.reading-list .book-info p:nth-child(2) { color:#55515a; font-size:.94rem }
+.reading-list .jacket img,.reading-list .jacket object { display:block; width:100%; height:auto; box-shadow:0 2px 6px #0002 }
+.reading-list .jacket object { aspect-ratio: .68; object-fit:contain; pointer-events:none }
+.reading-list .jacket .fallback {display:block; padding:.7em; color:white; background:#27554e; font-size:.82rem; line-height:1.35}
+.reading-list .book-info p:last-child a { font-weight:500; text-decoration:underline; text-underline-offset:.18em }
+</style>
+<div class="reading-list">
+<div class="reading-item">
+<div class="jacket">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://www.bayesrulesbook.com/"><img src="books/bayesrules.jpeg" class="img-fluid figure-img"></a></p>
+<figcaption>Bayes Rules!</figcaption>
+</figure>
+</div>
+</div>
+<div class="book-info">
+<p><strong>Bayes Rules! An Introduction to Applied Bayesian Modeling</strong></p>
+<p>Alicia A. Johnson, Miles Q. Ott &amp; Mine Dogucu (2022)</p>
+<p>If this is your first encounter with Bayesian statistics, I’d start here. Try making a prediction before running the R code, then see how your intuition compares with the posterior.</p>
+<p><a href="https://www.bayesrulesbook.com/">Read online</a> · <a href="https://bayes-rules.github.io/">Companion resources</a></p>
+</div>
+</div>
+<div class="reading-item">
+<div class="jacket">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://sites.google.com/site/doingbayesiandataanalysis/"><img src="books/kruschke.jpg" class="img-fluid figure-img"></a></p>
+<figcaption>Doing Bayesian Data Analysis</figcaption>
+</figure>
+</div>
+</div>
+<div class="book-info">
+<p><strong>Doing Bayesian Data Analysis: A Tutorial with R, JAGS, and Stan</strong></p>
+<p>John K. Kruschke (2nd edition, 2015)</p>
+<p>If you’d like to spend more time with JAGS after Lecture 3, this is the book I’d pick. I particularly like the way Kruschke uses graphs to explain what the chains are doing.</p>
+<p><a href="https://sites.google.com/site/doingbayesiandataanalysis/">Book website and R code</a></p>
+</div>
+</div>
+<div class="reading-item">
+<div class="jacket">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://xcelab.net/rm/"><img src="books/mcelreath.png" class="img-fluid figure-img"></a></p>
+<figcaption>Statistical Rethinking</figcaption>
+</figure>
+</div>
+</div>
+<div class="book-info">
+<p><strong>Statistical Rethinking: A Bayesian Course with Examples in R and Stan</strong></p>
+<p>Richard McElreath (2nd edition, 2020)</p>
+<p>How do you turn a scientific question into a model? McElreath walks you through the choices involved. I highly recommend watching his lectures alongside the book.</p>
+<p><a href="https://xcelab.net/rm/">Book website</a> · <a href="https://github.com/rmcelreath/stat_rethinking_2024">Video lectures and course materials</a></p>
+</div>
+</div>
+<div class="reading-item">
+<div class="jacket">
+<a href="https://www.cambridge.org/core/books/bayesian-methods-for-ecology/9225F65B8A25D69B0B6C50B5A9A78201" aria-label="Bayesian Methods for Ecology"><object type="image/jpeg" data="https://covers.openlibrary.org/b/isbn/9780521615594-M.jpg?default=false" tabindex="-1"><span class="fallback">Michael A. McCarthy<br><br><b>Bayesian Methods for Ecology</b></span></object></a>
+</div>
+<div class="book-info">
+<p><strong>Bayesian Methods for Ecology</strong></p>
+<p>Michael A. McCarthy (2007)</p>
+<p>A short, accessible introduction for ecologists. If you enjoyed the winter survival example, take a look at how McCarthy uses capture–recapture data to study animal populations.</p>
+<p><a href="https://www.cambridge.org/core/books/bayesian-methods-for-ecology/9225F65B8A25D69B0B6C50B5A9A78201">Book and chapter summaries</a> · <a href="https://bit.ly/4jSlfQL">Companion website</a></p>
+</div>
+</div>
+<div class="reading-item">
+<div class="jacket">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://www.elsevier.com/books-and-journals/book-companion/9780443137150"><img src="books/kerykellner.jpg" class="img-fluid figure-img"></a></p>
+<figcaption>Applied Statistical Modelling for Ecologists</figcaption>
+</figure>
+</div>
+</div>
+<div class="book-info">
+<p><strong>Applied Statistical Modelling for Ecologists</strong></p>
+<p>Marc Kéry &amp; Ken Kellner (2024)</p>
+<p>Ever wondered what changes when you fit the same model with different software? Pick an ecological example and compare the implementations in JAGS, NIMBLE, Stan and TMB. It’s also a useful way to revisit likelihood and Bayesian inference side by side.</p>
+<p><a href="https://www.elsevier.com/books-and-journals/book-companion/9780443137150">Companion website, data and code</a></p>
+</div>
+</div>
+<div class="reading-item">
+<div class="jacket">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://sites.stat.columbia.edu/gelman/book/"><img src="books/gelman.png" class="img-fluid figure-img"></a></p>
+<figcaption>Bayesian Data Analysis</figcaption>
+</figure>
+</div>
+</div>
+<div class="book-info">
+<p><strong>Bayesian Data Analysis</strong></p>
+<p>Andrew Gelman, John B. Carlin, Hal S. Stern, David B. Dunson, Aki Vehtari &amp; Donald B. Rubin (3rd edition, 2013)</p>
+<p>This is the reference I’d keep within reach. After Lectures 5 and 6, try Chapters 5 and 6 on hierarchical models and model checking. The eight schools example is a great way to revisit partial pooling outside ecology.</p>
+<p><a href="https://sites.stat.columbia.edu/gelman/book/">Book PDF, datasets and R examples</a></p>
+</div>
+</div>
+</div>
 </section>
 <section id="previous-versions-of-the-course" class="level2">
 <h2 class="anchored" data-anchor-id="previous-versions-of-the-course">Previous versions of the course</h2>
-<p>I’ve been teaching Bayesian statistics for quite a few years now, and the course has evolved considerably over time.</p>
-<p>For those interested, the <a href="https://oliviergimenez.github.io/bayesian-stats-with-R/">previous version of the course</a> is still available, including lecture slides, practicals, R scripts and video recordings.</p>
+<p>I’ve been teaching Bayesian statistics for quite a few years now, and the course has evolved considerably over time. For those interested, the <a href="https://oliviergimenez.github.io/bayesian-stats-with-R/">previous version of the course</a> is still available, including lecture slides, practicals, R scripts and video recordings.</p>
 
 
 </section>

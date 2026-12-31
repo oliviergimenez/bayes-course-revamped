@@ -1,6 +1,9 @@
 ---
 title: "5. Regression"
 subtitle: "Bayesian statistics with R"
+format:
+  revealjs: default
+  mpe-beamer: default
 ---
 
 ```{r}

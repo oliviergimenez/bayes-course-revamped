@@ -1,6 +1,9 @@
 ---
 title: "6. Generalized linear (mixed) models"
 subtitle: "Bayesian statistics with R"
+format:
+  revealjs: default
+  mpe-beamer: default
 ---
 
 ```{r}

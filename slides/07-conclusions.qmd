@@ -1,6 +1,9 @@
 ---
 title: "7. Conclusions"
 subtitle: "Bayesian statistics with R"
+format:
+  revealjs: default
+  mpe-beamer: default
 ---
 
 ## Remember the 57 coypus?
@@ -163,6 +166,85 @@ Read this before starting your first analysis. Pick one tip that would change ho
 
 Come back to this when the first model fails a check. How could you use simulation to find out why?
 
+## Six books to explore
+
+```{=html}
+<style>
+.reveal .slides #reading-grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px 12px; text-align:center;
+}
+.reveal .slides #reading-grid a {
+  display:flex; flex-direction:column; align-items:center; gap:5px;
+  color:#282631; text-decoration:none; font-size:19px; line-height:1.2;
+}
+.reveal .slides #reading-grid strong { color:var(--bayes-primary,#AA305B); font-size:22px }
+.reveal .slides #reading-grid img {
+  height:155px; width:auto; max-height:155px; margin:0 0 4px; box-shadow:0 3px 7px #0002;
+}
+.reveal .slides #reading-grid a:is(:hover,:focus-visible) strong { text-decoration:underline }
+.reveal .slides #reading-grid .mc-cover {
+  box-sizing:border-box; width:108px; height:155px; padding:14px 8px; margin-bottom:4px;
+  display:grid; place-content:center; background:#20524d; color:white; font: bold 16px/1.2 Georgia,serif;
+}
+</style>
+<div id="reading-grid">
+  <a href="https://www.bayesrulesbook.com/" title="Bayes Rules!"><img src="../books/bayesrules.jpeg" alt="Bayes Rules!"><strong>Johnson et al.</strong><span>Build intuition with R.</span></a>
+  <a href="https://sites.google.com/site/doingbayesiandataanalysis/" title="Doing Bayesian Data Analysis"><img src="../books/kruschke.jpg" alt="Doing Bayesian Data Analysis"><strong>Kruschke</strong><span>Trace chains in JAGS.</span></a>
+  <a href="https://github.com/rmcelreath/stat_rethinking_2024" title="Statistical Rethinking"><img src="../books/mcelreath.png" alt="Statistical Rethinking"><strong>McElreath</strong><span>Build models from scratch.</span></a>
+  <a href="https://www.cambridge.org/core/books/bayesian-methods-for-ecology/9225F65B8A25D69B0B6C50B5A9A78201" title="Bayesian Methods for Ecology"><span class="mc-cover">Bayesian Methods for Ecology</span><strong>McCarthy</strong><span>Model animal survival.</span></a>
+  <a href="https://www.elsevier.com/books-and-journals/book-companion/9780443137150" title="Applied Statistical Modelling for Ecologists"><img src="../books/kerykellner.jpg" alt="Applied Statistical Modelling for Ecologists"><strong>Kéry &amp; Kellner</strong><span>Compare software tools.</span></a>
+  <a href="https://sites.stat.columbia.edu/gelman/book/" title="Bayesian Data Analysis"><img src="../books/gelman.png" alt="Bayesian Data Analysis"><strong>Gelman et al.</strong><span>Explore partial pooling.</span></a>
+</div>
+```
+
+```{=latex}
+\begingroup
+\centering
+\setlength{\parskip}{0pt}
+\definecolor{bookaccent}{HTML}{AA305B}
+\definecolor{bookgreen}{HTML}{20524D}
+\begin{minipage}[t]{.326\linewidth}
+\centering\vspace{0pt}
+\href{https://www.bayesrulesbook.com/}{\includegraphics[height=19mm]{../books/bayesrules.jpeg}}\par
+{\fontsize{9}{10}\selectfont\bfseries\color{bookaccent}Johnson et al.\par}
+{\fontsize{8}{9}\selectfont Build intuition with R.\par}
+\end{minipage}%
+\begin{minipage}[t]{.326\linewidth}
+\centering\vspace{0pt}
+\href{https://sites.google.com/site/doingbayesiandataanalysis/}{\includegraphics[height=19mm]{../books/kruschke.jpg}}\par
+{\fontsize{9}{10}\selectfont\bfseries\color{bookaccent}Kruschke\par}
+{\fontsize{8}{9}\selectfont Trace chains in JAGS.\par}
+\end{minipage}%
+\begin{minipage}[t]{.326\linewidth}
+\centering\vspace{0pt}
+\href{https://github.com/rmcelreath/stat_rethinking_2024}{\includegraphics[height=19mm]{../books/mcelreath.png}}\par
+{\fontsize{9}{10}\selectfont\bfseries\color{bookaccent}McElreath\par}
+{\fontsize{8}{9}\selectfont Build models from scratch.\par}
+\end{minipage}%
+
+\par\vspace{3mm}
+\begin{minipage}[t]{.326\linewidth}
+\centering\vspace{0pt}
+\href{https://www.cambridge.org/core/books/bayesian-methods-for-ecology/9225F65B8A25D69B0B6C50B5A9A78201}{\IfFileExists{../books/mccarthy.jpg}{\includegraphics[height=19mm]{../books/mccarthy.jpg}}{{\setlength{\fboxsep}{0pt}\colorbox{bookgreen}{\parbox[c][19mm][c]{13mm}{\centering\color{white}\fontsize{6}{7}\selectfont\bfseries Bayesian\\Methods\\for Ecology}}}}}\par
+{\fontsize{9}{10}\selectfont\bfseries\color{bookaccent}McCarthy\par}
+{\fontsize{8}{9}\selectfont Model animal survival.\par}
+\end{minipage}%
+\begin{minipage}[t]{.326\linewidth}
+\centering\vspace{0pt}
+\href{https://www.elsevier.com/books-and-journals/book-companion/9780443137150}{\includegraphics[height=19mm]{../books/kerykellner.jpg}}\par
+{\fontsize{9}{10}\selectfont\bfseries\color{bookaccent}Kéry \& Kellner\par}
+{\fontsize{8}{9}\selectfont Compare software tools.\par}
+\end{minipage}%
+\begin{minipage}[t]{.326\linewidth}
+\centering\vspace{0pt}
+\href{https://sites.stat.columbia.edu/gelman/book/}{\includegraphics[height=19mm]{../books/gelman.png}}\par
+{\fontsize{9}{10}\selectfont\bfseries\color{bookaccent}Gelman et al.\par}
+{\fontsize{8}{9}\selectfont Explore partial pooling.\par}
+\end{minipage}%
+\par\endgroup
+```
+
 ## One last question
 
 Think of **your own research**.
@@ -174,3 +256,4 @@ What quantity would you like to estimate, and what observation would make you do
 Thank you for joining me. I'd love to hear how you get on.
 
 [olivier.gimenez@cefe.cnrs.fr](mailto:olivier.gimenez@cefe.cnrs.fr) · [Course website](https://oliviergimenez.github.io/bayes-course-revamped/)
+
