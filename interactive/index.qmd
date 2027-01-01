@@ -1,0 +1,41 @@
+---
+title: "Interactive lab"
+subtitle: "Lecture 4 — Prior distributions"
+format:
+  html:
+    page-layout: article
+---
+
+Experiment with the coypu winter survival example from [Lecture 4](../slides/04-priors.qmd). Try making a prediction before moving a slider or running the code.
+
+## Play with Bayes
+
+Suppose we observe $y$ survivors out of $n$ coypus, with $y\sim\mathrm{Binomial}(n,\theta)$ and $\theta\sim\mathrm{Beta}(a,b)$.
+
+The posterior is $\mathrm{Beta}(a+y,b+n-y)$. The explorer uses positive integer prior shapes from 1 to 40.
+
+{{< include _styles.qmd >}}
+
+{{< include _beta-explorer.qmd >}}
+
+**Try it yourself.** Start with Beta(20, 1) and 2/6. Predict what happens to the posterior before selecting 19/57. What happens when $n=0$? Can you find two priors with the same mean but different weights?
+
+## Quiz 1 — Prior weight
+
+{{< include _quiz-weight.qmd >}}
+
+## Quiz 2 — Parameterisation
+
+{{< include _quiz-scale.qmd >}}
+
+## Quiz 3 — Prior predictive checks
+
+{{< include _quiz-predictive.qmd >}}
+
+## Your turn in R
+
+{{< include _r-exercise.qmd >}}
+
+The explorer and quizzes work entirely in your browser. The R exercise requires an internet connection to load [webR](https://docs.r-wasm.org/webr/latest/) on the first run; no R installation or Shiny server is needed.
+
+[Back to Lecture 4](../slides/04-priors.qmd)
