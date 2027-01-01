@@ -1,0 +1,89 @@
+```{=html}
+<div class="bayes-activity" id="ba-beta">
+  <div class="ba-grid">
+    <div>
+      <div class="ba-buttons" aria-label="Sample presets">
+        <button type="button" data-sample="6">2 / 6</button>
+        <button type="button" data-sample="57">19 / 57</button>
+      </div>
+      <label class="ba-control"><span>Prior shape a <output data-out="a">20</output></span><input data-param="a" type="range" min="1" max="40" value="20"></label>
+      <label class="ba-control"><span>Prior shape b <output data-out="b">1</output></span><input data-param="b" type="range" min="1" max="40" value="1"></label>
+      <div class="ba-buttons" aria-label="Prior presets">
+        <button type="button" data-prior="1,1">Uniform</button>
+        <button type="button" data-prior="5,5">Beta(5, 5)</button>
+        <button type="button" data-prior="20,1">Beta(20, 1)</button>
+      </div>
+      <label class="ba-control"><span>Monitored (n) <output data-out="n">6</output></span><input data-param="n" type="range" min="0" max="200" value="6"></label>
+      <label class="ba-control"><span>Survived (y) <output data-out="y">2</output></span><input data-param="y" type="range" min="0" max="6" value="2"></label>
+      <button type="button" data-reset>Reset</button>
+    </div>
+    <div>
+      <div class="ba-key">
+        <span style="color:#C94326"><i style="border-top-style:dashed"></i>Prior</span>
+        <span style="color:#147C75"><i style="border-top-style:dotted"></i>Scaled likelihood</span>
+        <span style="color:#33658A"><i></i>Posterior</span>
+      </div>
+      <svg class="ba-chart" viewBox="0 0 540 310" role="img" aria-label="Prior, scaled likelihood and posterior densities plotted against winter survival"></svg>
+      <div class="ba-small">Likelihood rescaled to integrate to one. The density axis changes as you move the sliders.</div>
+    </div>
+  </div>
+  <div class="ba-stats" aria-live="polite">
+    <div class="ba-stat"><small>Posterior</small><strong data-stat="posterior"></strong></div>
+    <div class="ba-stat"><small>Posterior mean</small><strong data-stat="mean"></strong></div>
+    <div class="ba-stat"><small>Prior weight in mean</small><strong data-stat="weight"></strong></div>
+  </div>
+  <noscript>Enable JavaScript to explore the distributions interactively.</noscript>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('ba-beta');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = 'true';
+  const get = k => root.querySelector('[data-param="'+k+'"]');
+  const val = k => Number(get(k).value);
+  const set = (k,v) => { get(k).value = v; };
+  const logFact = [0];
+  for (let i=1;i<=300;i++) logFact.push(logFact[i-1]+Math.log(i));
+  // Positive integer shapes: exact log normalising constant. Handle endpoints analytically.
+  function density(x,a,b) {
+    if (x===0) return a===1?b:0;
+    if (x===1) return b===1?a:0;
+    return Math.exp(logFact[a+b-1]-logFact[a-1]-logFact[b-1]+(a-1)*Math.log(x)+(b-1)*Math.log1p(-x));
+  }
+  function draw() {
+    const a=val('a'), b=val('b'), n=val('n');
+    get('y').max=n; get('y').value=Math.min(n,val('y'));
+    const y=val('y'), A=a+y, B=b+n-y;
+    for (const k of ['a','b','n','y']) root.querySelector('[data-out="'+k+'"]').textContent=val(k);
+    root.querySelector('[data-stat=posterior]').textContent='Beta('+A+', '+B+')';
+    root.querySelector('[data-stat=mean]').textContent=(A/(A+B)).toFixed(3);
+    root.querySelector('[data-stat=weight]').textContent=(100*(a+b)/(a+b+n)).toFixed(1)+'%';
+    const rows=[[a,b,'#C94326','8 5'],[y+1,n-y+1,'#147C75','2 5'],[A,B,'#33658A','']];
+    const curves=rows.map(([aa,bb])=>Array.from({length:601},(_,i)=>density(i/600,aa,bb)));
+    const ymax=Math.max(...curves.flat())*1.10;
+    const px=x=>54+465*x, py=d=>263-244*d/ymax;
+    let markup='';
+    for (let i=0;i<=4;i++) {
+      const t=i/4;
+      markup+='<path d="M54 '+py(t*ymax)+' H519" stroke="#e2dde0" stroke-width="1"/>';
+      markup+='<text x="46" y="'+(py(t*ymax)+4)+'" text-anchor="end" font-size="13" fill="#435463">'+(t*ymax).toFixed(ymax<10?1:0)+'</text>';
+      markup+='<text x="'+px(t)+'" y="280" text-anchor="middle" font-size="13" fill="#435463">'+t.toFixed(2)+'</text>';
+    }
+    markup+='<path d="M54 19 V263 H519" stroke="#435463" fill="none"/>';
+    if(n>0) markup+='<path d="M'+px(y/n)+' 19 V263" stroke="#a8a8a8" stroke-dasharray="4 4"/>';
+    rows.forEach((r,j)=>{
+      const d=curves[j].map((v,i)=>(i?'L':'M')+px(i/600).toFixed(2)+','+py(v).toFixed(2)).join(' ');
+      markup+='<path d="'+d+'" stroke="'+r[2]+'" stroke-width="3" stroke-dasharray="'+r[3]+'" fill="none"/>';
+    });
+    markup+='<text x="285" y="302" text-anchor="middle" font-size="15" fill="#435463">Winter survival probability</text><text x="13" y="141" transform="rotate(-90 13 141)" text-anchor="middle" font-size="15" fill="#435463">Density</text>';
+    root.querySelector('svg').innerHTML=markup;
+  }
+  root.querySelectorAll('input').forEach(el=>el.addEventListener('input',draw));
+  root.querySelectorAll('[data-sample]').forEach(el=>el.addEventListener('click',()=>{const n=Number(el.dataset.sample);set('n',n);get('y').max=n;set('y',n/3);draw();}));
+  root.querySelectorAll('[data-prior]').forEach(el=>el.addEventListener('click',()=>{const [a,b]=el.dataset.prior.split(',').map(Number);set('a',a);set('b',b);draw();}));
+  root.querySelector('[data-reset]').addEventListener('click',()=>{set('a',20);set('b',1);set('n',6);get('y').max=6;set('y',2);draw();});
+  root.addEventListener('keydown',e=>{if(e.target.matches('input,button')) e.stopPropagation();});
+  draw();
+})();
+</script>
+```
