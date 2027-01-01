@@ -1,0 +1,44 @@
+With the same Beta(20, 1) prior, which data set gives the prior more weight in the posterior mean?
+
+::: {.content-visible when-format="html:js"}
+
+```{=html}
+<div id="ba-weight" class="bayes-activity">
+  <div class="ba-quiz-options" role="group" aria-label="The same observed proportion">
+<label class="ba-option"><input type="radio" name="ba-weight" value="0"><span>2 survivors out of 6.</span></label>
+<label class="ba-option"><input type="radio" name="ba-weight" value="1"><span>19 survivors out of 57.</span></label>
+<label class="ba-option"><input type="radio" name="ba-weight" value="2"><span>Both give the prior the same weight.</span></label>
+  </div>
+  <div class="ba-buttons" style="margin-top:.55em"><button class="ba-primary" type="button" disabled>Check answer</button></div>
+  <div class="ba-feedback" role="status" aria-live="polite"></div>
+</div>
+<script>
+(() => {
+  const root=document.getElementById('ba-weight');
+  if(!root || root.dataset.ready) return;
+  root.dataset.ready='true';
+  const button=root.querySelector('button'), feedback=root.querySelector('.ba-feedback');
+  root.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{button.disabled=false; feedback.textContent=''; feedback.removeAttribute('data-state');}));
+  button.addEventListener('click',()=>{
+    const selected=root.querySelector('input:checked');
+    if(!selected) return;
+    const correct=Number(selected.value)===0;
+    feedback.dataset.state=correct?'correct':'incorrect';
+    feedback.textContent=(correct?'Correct! ':'Not quite. ')+'The weight is 21/(21+n): about 78% for n=6 and 27% for n=57. The proportion is the same, but the sample size is not.';
+  });
+  root.addEventListener('keydown',e=>{if(e.target.matches('input,button')) e.stopPropagation();});
+})();
+</script>
+```
+
+:::
+
+::: {.content-hidden when-format="html:js"}
+
+- 2 survivors out of 6.
+- 19 survivors out of 57.
+- Both give the prior the same weight.
+
+**Answer:** 2 survivors out of 6. The weight is 21/(21+n): about 78% for n=6 and 27% for n=57. The proportion is the same, but the sample size is not.
+
+:::
