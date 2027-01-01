@@ -1,0 +1,44 @@
+A Normal(0, 10²) prior is placed on logit survival. What does it imply on the survival scale?
+
+::: {.content-visible when-format="html:js"}
+
+```{=html}
+<div id="ba-scale" class="bayes-activity">
+  <div class="ba-quiz-options" role="group" aria-label="What does vague mean?">
+<label class="ba-option"><input type="radio" name="ba-scale" value="0"><span>An approximately uniform prior on survival.</span></label>
+<label class="ba-option"><input type="radio" name="ba-scale" value="1"><span>A strong concentration near 0 and 1.</span></label>
+<label class="ba-option"><input type="radio" name="ba-scale" value="2"><span>A strong concentration near 0.5.</span></label>
+  </div>
+  <div class="ba-buttons" style="margin-top:.55em"><button class="ba-primary" type="button" disabled>Check answer</button></div>
+  <div class="ba-feedback" role="status" aria-live="polite"></div>
+</div>
+<script>
+(() => {
+  const root=document.getElementById('ba-scale');
+  if(!root || root.dataset.ready) return;
+  root.dataset.ready='true';
+  const button=root.querySelector('button'), feedback=root.querySelector('.ba-feedback');
+  root.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{button.disabled=false; feedback.textContent=''; feedback.removeAttribute('data-state');}));
+  button.addEventListener('click',()=>{
+    const selected=root.querySelector('input:checked');
+    if(!selected) return;
+    const correct=Number(selected.value)===1;
+    feedback.dataset.state=correct?'correct':'incorrect';
+    feedback.textContent=(correct?'Correct! ':'Not quite. ')+'The inverse logit maps large negative and positive values close to 0 and 1. A wide prior on one scale may be highly informative on another.';
+  });
+  root.addEventListener('keydown',e=>{if(e.target.matches('input,button')) e.stopPropagation();});
+})();
+</script>
+```
+
+:::
+
+::: {.content-hidden when-format="html:js"}
+
+- An approximately uniform prior on survival.
+- A strong concentration near 0 and 1.
+- A strong concentration near 0.5.
+
+**Answer:** A strong concentration near 0 and 1. The inverse logit maps large negative and positive values close to 0 and 1. A wide prior on one scale may be highly informative on another.
+
+:::
