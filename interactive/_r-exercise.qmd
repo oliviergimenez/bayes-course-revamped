@@ -1,0 +1,84 @@
+Complete the two posterior shape parameters, then calculate the posterior mean and central 95% credible interval for the Beta(5, 5) prior and the 19/57 study.
+
+::: {.content-visible when-format="html:js"}
+
+```{=html}
+<div class="bayes-activity" id="ba-r">
+  <label for="ba-r-code" class="ba-small">Editable R code (replace both NA values)</label>
+  <textarea id="ba-r-code" spellcheck="false" rows="9">a <- 5; b <- 5
+n <- 57; y <- 19
+A <- NA
+B <- NA
+c(mean = A / (A + B),
+  lower = qbeta(.025, A, B),
+  upper = qbeta(.975, A, B))</textarea>
+  <div class="ba-buttons" style="margin-top:.5em">
+    <button class="ba-primary" type="button" data-run>Run &amp; check</button>
+    <button type="button" data-reset>Reset code</button>
+    <span class="ba-small">First run loads R in your browser.</span>
+  </div>
+  <div class="ba-console" role="status" aria-live="polite">Ready. No results yet.</div>
+  <details><summary>Hint</summary>Update the first shape with the survivors and the second with the non-survivors.</details>
+  <details><summary>Show solution</summary><code>A &lt;- a + y</code><br><code>B &lt;- b + n - y</code></details>
+</div>
+<script>
+(() => {
+  const root=document.getElementById('ba-r');
+  if(!root || root.dataset.ready) return;
+  root.dataset.ready='true';
+  const editor=root.querySelector('textarea'), initial=editor.value;
+  const run=root.querySelector('[data-run]'), reset=root.querySelector('[data-reset]'), out=root.querySelector('.ba-console');
+  let session;
+  const openR=()=>session??=(async()=>{
+    const {WebR,ChannelType}=await import('https://webr.r-wasm.org/v0.5.7/webr.mjs');
+    const r=new WebR({channelType:ChannelType.PostMessage});
+    await r.init();
+    return r;
+  })().catch(error=>{session=undefined;throw error;});
+  let busy=false;
+  async function execute() {
+    if(busy) return;
+    busy=true; run.disabled=reset.disabled=editor.disabled=true;
+    out.textContent='Loading R / running your code…';
+    try {
+      const r=await openR();
+      const code=editor.value;
+      const shelter=await new r.Shelter();
+      let got, expected;
+      try {
+        const result=await shelter.evalR('local({\n'+code+'\n})');
+        got=await result.toArray();
+        const reference=await shelter.evalR('c(24/67, qbeta(c(.025,.975),24,43))');
+        expected=await reference.toArray();
+      } finally { await shelter.purge(); }
+      if(got.length!==3 || got.some(v=>typeof v!=='number'||!Number.isFinite(v))) {
+        out.textContent='Not quite. Return three finite numbers: posterior mean, lower and upper limits. Replace the NA values first.';
+      } else {
+        const good=got.every((v,i)=>Math.abs(v-expected[i])<0.0005);
+        out.textContent='mean      lower     upper\n'+got.map(v=>v.toFixed(5)).join('   ')+'\n'+(good?'Correct! You updated the prior with both survivors and non-survivors.':'Not quite. Check the two posterior shapes and the quantile probabilities.');
+      }
+    } catch (e) {
+      out.textContent='Could not complete the run: '+(e?.message||String(e))+'\nIf R did not load, check your connection and try again. You can also copy the code into RStudio.';
+    } finally {busy=false;run.disabled=reset.disabled=editor.disabled=false;}
+  }
+  run.addEventListener('click',execute);
+  reset.addEventListener('click',()=>{editor.value=initial;out.textContent='Ready. No results yet.';});
+  root.addEventListener('keydown',e=>{if(e.target.matches('textarea,input,button,summary')) e.stopPropagation();});
+})();
+</script>
+```
+
+:::
+
+::: {.content-hidden when-format="html:js"}
+
+```r
+a <- 5; b <- 5
+n <- 57; y <- 19
+A <- a + y; B <- b + n - y
+c(mean = A / (A + B),
+  lower = qbeta(.025, A, B),
+  upper = qbeta(.975, A, B))
+```
+
+:::
