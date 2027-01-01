@@ -1,0 +1,44 @@
+Which procedure is a prior predictive check for our coypu study?
+
+::: {.content-visible when-format="html:js"}
+
+```{=html}
+<div id="ba-predictive" class="bayes-activity">
+  <div class="ba-quiz-options" role="group" aria-label="Check the prior before fieldwork">
+<label class="ba-option"><input type="radio" name="ba-predictive" value="0"><span>Draw survival probabilities from the fitted posterior.</span></label>
+<label class="ba-option"><input type="radio" name="ba-predictive" value="1"><span>Draw survival probabilities from the prior only.</span></label>
+<label class="ba-option"><input type="radio" name="ba-predictive" value="2"><span>Draw survival probabilities from the prior, then simulate survivor counts conditional on them.</span></label>
+  </div>
+  <div class="ba-buttons" style="margin-top:.55em"><button class="ba-primary" type="button" disabled>Check answer</button></div>
+  <div class="ba-feedback" role="status" aria-live="polite"></div>
+</div>
+<script>
+(() => {
+  const root=document.getElementById('ba-predictive');
+  if(!root || root.dataset.ready) return;
+  root.dataset.ready='true';
+  const button=root.querySelector('button'), feedback=root.querySelector('.ba-feedback');
+  root.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{button.disabled=false; feedback.textContent=''; feedback.removeAttribute('data-state');}));
+  button.addEventListener('click',()=>{
+    const selected=root.querySelector('input:checked');
+    if(!selected) return;
+    const correct=Number(selected.value)===2;
+    feedback.dataset.state=correct?'correct':'incorrect';
+    feedback.textContent=(correct?'Correct! ':'Not quite. ')+'A prior predictive check simulates observable data before conditioning on observed data. Inspect whether those counts are biologically plausible.';
+  });
+  root.addEventListener('keydown',e=>{if(e.target.matches('input,button')) e.stopPropagation();});
+})();
+</script>
+```
+
+:::
+
+::: {.content-hidden when-format="html:js"}
+
+- Draw survival probabilities from the fitted posterior.
+- Draw survival probabilities from the prior only.
+- Draw survival probabilities from the prior, then simulate survivor counts conditional on them.
+
+**Answer:** Draw survival probabilities from the prior, then simulate survivor counts conditional on them. A prior predictive check simulates observable data before conditioning on observed data. Inspect whether those counts are biologically plausible.
+
+:::
