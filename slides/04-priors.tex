@@ -393,7 +393,7 @@
 \subtitle{\texorpdfstring{Bayesian statistics with
 R}{Bayesian statistics with R}}
 \author{Olivier Gimenez}
-\date{Last updated on 31 December 2026}
+\date{Last updated on 1 January 2027}
 \institute{https://oliviergimenez.github.io/bayes-course-revamped/}
 
 \begin{document}
@@ -573,6 +573,15 @@ Dashed red is the prior. Solid blue is the posterior. The vertical line
 marks the observed proportion. Density scales vary by panel.
 \end{frame}
 
+\begin{frame}{Play with Bayes}
+\protect\phantomsection\label{play-with-bayes}
+Compare the prior and posterior for Beta(20, 1), with 2/6 and 19/57
+survivors. What would change if we used Beta(1, 1) instead?
+
+Predict what happens to the posterior before switching from 2/6 to
+19/57.
+\end{frame}
+
 \begin{frame}{Where does the posterior mean sit?}
 \protect\phantomsection\label{where-does-the-posterior-mean-sit}
 \[
@@ -601,6 +610,26 @@ needn't represent animals anyone actually observed.
 
 For Beta(20, 1), the weight drops from \(21/27\) to \(21/78\). That's
 still about \textbf{27\%} in the larger study.
+\end{frame}
+
+\begin{frame}{Check your understanding --- prior weight}
+\protect\phantomsection\label{check-your-understanding-prior-weight}
+With the same Beta(20, 1) prior, which data set gives the prior more
+weight in the posterior mean?
+
+\begin{itemize}
+\tightlist
+\item
+  2 survivors out of 6.
+\item
+  19 survivors out of 57.
+\item
+  Both give the prior the same weight.
+\end{itemize}
+
+\textbf{Answer:} 2 survivors out of 6. The weight is 21/(21+n): about
+78\% for n=6 and 27\% for n=57. The proportion is the same, but the
+sample size is not.
 \end{frame}
 
 \begin{frame}{Does the choice change our conclusion?}
@@ -634,6 +663,24 @@ widths of the intervals.
 
 \href{https://oliviergimenez.github.io/bayesian-stats-with-R/practicals/practical3.html}{Practical
 3}
+\end{frame}
+
+\begin{frame}[fragile]{Your turn --- run R in your browser}
+\protect\phantomsection\label{your-turn-run-r-in-your-browser}
+Complete the two posterior shape parameters, then calculate the
+posterior mean and central 95\% credible interval for the Beta(5, 5)
+prior and the 19/57 study.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{a }\OtherTok{\textless{}{-}} \DecValTok{5}\NormalTok{; b }\OtherTok{\textless{}{-}} \DecValTok{5}
+\NormalTok{n }\OtherTok{\textless{}{-}} \DecValTok{57}\NormalTok{; y }\OtherTok{\textless{}{-}} \DecValTok{19}
+\NormalTok{A }\OtherTok{\textless{}{-}}\NormalTok{ a }\SpecialCharTok{+}\NormalTok{ y; B }\OtherTok{\textless{}{-}}\NormalTok{ b }\SpecialCharTok{+}\NormalTok{ n }\SpecialCharTok{{-}}\NormalTok{ y}
+\FunctionTok{c}\NormalTok{(}\AttributeTok{mean =}\NormalTok{ A }\SpecialCharTok{/}\NormalTok{ (A }\SpecialCharTok{+}\NormalTok{ B),}
+  \AttributeTok{lower =} \FunctionTok{qbeta}\NormalTok{(.}\DecValTok{025}\NormalTok{, A, B),}
+  \AttributeTok{upper =} \FunctionTok{qbeta}\NormalTok{(.}\DecValTok{975}\NormalTok{, A, B))}
+\end{Highlighting}
+\end{Shaded}
 \end{frame}
 
 \section{How can we use prior
@@ -948,6 +995,26 @@ Outside roughly \([-4.6,4.6]\), the inverse logit maps every value to a
 probability within 0.01 of a boundary.
 \end{frame}
 
+\begin{frame}{Check your understanding --- prior scale}
+\protect\phantomsection\label{check-your-understanding-prior-scale}
+A Normal(0, 10²) prior is placed on logit survival. What does it imply
+on the survival scale?
+
+\begin{itemize}
+\tightlist
+\item
+  An approximately uniform prior on survival.
+\item
+  A strong concentration near 0 and 1.
+\item
+  A strong concentration near 0.5.
+\end{itemize}
+
+\textbf{Answer:} A strong concentration near 0 and 1. The inverse logit
+maps large negative and positive values close to 0 and 1. A wide prior
+on one scale may be highly informative on another.
+\end{frame}
+
 \begin{frame}{What about Jeffreys' prior?}
 \protect\phantomsection\label{what-about-jeffreys-prior}
 For a binomial probability, Jeffreys' rule gives
@@ -1018,6 +1085,27 @@ Let \(x\) be standardised rainfall and
 How often do these priors imply a change exceeding 80 percentage points?
 Try a smaller SD for the slope. Then simulate outcomes for 100 breeding
 pairs per site.
+\end{frame}
+
+\begin{frame}{Check your understanding --- prior prediction}
+\protect\phantomsection\label{check-your-understanding-prior-prediction}
+Which procedure is a prior predictive check for our coypu study?
+
+\begin{itemize}
+\tightlist
+\item
+  Draw survival probabilities from the fitted posterior.
+\item
+  Draw survival probabilities from the prior only.
+\item
+  Draw survival probabilities from the prior, then simulate survivor
+  counts conditional on them.
+\end{itemize}
+
+\textbf{Answer:} Draw survival probabilities from the prior, then
+simulate survivor counts conditional on them. A prior predictive check
+simulates observable data before conditioning on observed data. Inspect
+whether those counts are biologically plausible.
 \end{frame}
 
 \begin{frame}{What would you report?}

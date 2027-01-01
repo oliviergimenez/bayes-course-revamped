@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Interactive lab – Bayesian statistics with R</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../slides/bayes.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bayesian statistics with R</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lectures" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-easel" role="img">
+</i> 
+ <span class="menu-text">Lectures</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lectures">    
+        <li>
+    <a class="dropdown-item" href="../slides/01-principles.html">
+ <span class="dropdown-text">1. The Bayesian approach</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/02-mcmc.html">
+ <span class="dropdown-text">2. MCMC methods</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/03-implementation.html">
+ <span class="dropdown-text">3. Practical implementation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/04-priors.html">
+ <span class="dropdown-text">4. Prior distributions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/05-regression.html">
+ <span class="dropdown-text">5. Regression</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/06-glms.html">
+ <span class="dropdown-text">6. Generalized linear (mixed) models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/07-conclusions.html">
+ <span class="dropdown-text">7. Conclusions</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-pdf" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-file-earmark-pdf" role="img">
+</i> 
+ <span class="menu-text">PDF</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-pdf">    
+        <li>
+    <a class="dropdown-item" href="../slides/01-principles.pdf">
+ <span class="dropdown-text">1. The Bayesian approach</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/02-mcmc.pdf">
+ <span class="dropdown-text">2. MCMC methods</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/03-implementation.pdf">
+ <span class="dropdown-text">3. Practical implementation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/04-priors.pdf">
+ <span class="dropdown-text">4. Prior distributions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/05-regression.pdf">
+ <span class="dropdown-text">5. Regression</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/06-glms.pdf">
+ <span class="dropdown-text">6. Generalized linear (mixed) models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/07-conclusions.pdf">
+ <span class="dropdown-text">7. Conclusions</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-r-scripts" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-code-slash" role="img">
+</i> 
+ <span class="menu-text">R scripts</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-r-scripts">    
+        <li>
+    <a class="dropdown-item" href="../scripts/01-principles.R">
+ <span class="dropdown-text">1. The Bayesian approach</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scripts/02-mcmc.R">
+ <span class="dropdown-text">2. MCMC methods</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scripts/03-implementation.R">
+ <span class="dropdown-text">3. Practical implementation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scripts/04-priors.R">
+ <span class="dropdown-text">4. Prior distributions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scripts/05-regression.R">
+ <span class="dropdown-text">5. Regression</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scripts/06-glms.R">
+ <span class="dropdown-text">6. Generalized linear (mixed) models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scripts/07-conclusions.R">
+ <span class="dropdown-text">7. Conclusions</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">Book</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/oliviergimenez/bayes-course-revamped"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#play-with-bayes" id="toc-play-with-bayes" class="nav-link active" data-scroll-target="#play-with-bayes">Play with Bayes</a></li>
+  <li><a href="#quiz-1-prior-weight" id="toc-quiz-1-prior-weight" class="nav-link" data-scroll-target="#quiz-1-prior-weight">Quiz 1 — Prior weight</a></li>
+  <li><a href="#quiz-2-parameterisation" id="toc-quiz-2-parameterisation" class="nav-link" data-scroll-target="#quiz-2-parameterisation">Quiz 2 — Parameterisation</a></li>
+  <li><a href="#quiz-3-prior-predictive-checks" id="toc-quiz-3-prior-predictive-checks" class="nav-link" data-scroll-target="#quiz-3-prior-predictive-checks">Quiz 3 — Prior predictive checks</a></li>
+  <li><a href="#your-turn-in-r" id="toc-your-turn-in-r" class="nav-link" data-scroll-target="#your-turn-in-r">Your turn in R</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Interactive lab</h1>
+<p class="subtitle lead">Lecture 4 — Prior distributions</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Experiment with the coypu winter survival example from <a href="../slides/04-priors.html">Lecture 4</a>. Try making a prediction before moving a slider or running the code.</p>
+<section id="play-with-bayes" class="level2">
+<h2 class="anchored" data-anchor-id="play-with-bayes">Play with Bayes</h2>
+<p>Suppose we observe <span class="math inline">\(y\)</span> survivors out of <span class="math inline">\(n\)</span> coypus, with <span class="math inline">\(y\sim\mathrm{Binomial}(n,\theta)\)</span> and <span class="math inline">\(\theta\sim\mathrm{Beta}(a,b)\)</span>.</p>
+<p>The posterior is <span class="math inline">\(\mathrm{Beta}(a+y,b+n-y)\)</span>. The explorer uses positive integer prior shapes from 1 to 40.</p>
+<style>
+.bayes-activity { --ba-accent: var(--bayes-primary,#AA305B); --ba-pale: var(--bayes-code,#FCE9EF); color:#30343a; font:inherit; text-align:left; box-sizing:border-box; line-height:1.28; }
+.bayes-activity *, .bayes-activity *::before, .bayes-activity *::after { box-sizing:border-box; }
+.bayes-activity { border:1px solid #e8dfe3; border-radius:8px; padding:.7em; background:#fff; font-size:1rem; }
+.reveal .bayes-activity { font-size:21px; }
+.bayes-activity button { font:inherit; font-size:.86em; color:var(--ba-accent); padding:.38em .7em; border:1px solid var(--ba-accent); border-radius:5px; background:white; cursor:pointer; }
+.bayes-activity button:hover { background:var(--ba-pale); }
+.bayes-activity button:focus-visible, .bayes-activity input:focus-visible, .bayes-activity textarea:focus-visible { outline:2px solid var(--ba-accent); outline-offset:3px; }
+.bayes-activity button:disabled { opacity:.55; cursor:default; }
+.bayes-activity .ba-primary { background:var(--ba-accent); color:white; }
+.bayes-activity .ba-primary:hover { background:#792040; }
+.bayes-activity .ba-buttons { display:flex; flex-wrap:wrap; gap:.4em; align-items:center; }
+.bayes-activity .ba-grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.65fr); gap:.8em; align-items:start; }
+.bayes-activity .ba-control { display:block; margin:.42em 0; font-size:.92em; }
+.bayes-activity .ba-control span { display:flex; justify-content:space-between; gap:.4em; }
+.bayes-activity input[type=range] { width:100%; display:block; accent-color:var(--ba-accent); margin:.18em 0; }
+.bayes-activity .ba-chart { width:100%; height:auto; display:block; max-height:310px; }
+.bayes-activity .ba-chart text { font-family:inherit; }
+.bayes-activity .ba-key { display:flex; flex-wrap:wrap; gap:.65em; font-size:.8em; }
+.bayes-activity .ba-key span { display:inline-flex; align-items:center; gap:.3em; }
+.bayes-activity .ba-key i { width:1.4em; height:0; border-top:3px solid currentColor; }
+.bayes-activity .ba-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.45em; margin-top:.5em; }
+.bayes-activity .ba-stat { background:#fdf4f7; border-radius:4px; padding:.35em .5em; }
+.bayes-activity .ba-stat small { display:block; font-size:.75em; }
+.bayes-activity .ba-stat strong { display:block; color:#792040; font-variant-numeric:tabular-nums; font-size:1.05em; }
+.bayes-activity .ba-small { font-size:.8em; margin:.4em 0; }
+.bayes-activity .ba-quiz-options { display:grid; gap:.35em; }
+.bayes-activity .ba-option { display:flex; align-items:baseline; gap:.5em; border:1px solid #e8dfe3; border-radius:4px; padding:.42em .55em; cursor:pointer; }
+.bayes-activity .ba-option:has(input:checked) { background:var(--ba-pale); border-color:var(--ba-accent); }
+.bayes-activity input[type=radio] { accent-color:var(--ba-accent); flex:none; }
+.bayes-activity .ba-feedback { min-height:2.6em; margin:.5em 0 0; font-size:.92em; }
+.bayes-activity .ba-feedback[data-state=correct] { color:#147C75; }
+.bayes-activity .ba-feedback[data-state=incorrect] { color:#9b2b21; }
+.bayes-activity textarea { width:100%; min-height:9em; resize:vertical; display:block; border:1px solid #e8dfe3; border-left:4px solid var(--ba-accent); border-radius:5px; background:var(--ba-pale); color:#16343f; padding:.5em; font: .85em/1.35 ui-monospace,SFMono-Regular,Consolas,monospace; tab-size:2; }
+.bayes-activity .ba-console { white-space:pre-wrap; overflow-wrap:anywhere; background:#f8f6f7; color:#30343a; font: .82em/1.25 ui-monospace,monospace; border-radius:4px; padding:.55em; margin:.4em 0; min-height:2.5em; max-height:6.5em; overflow:auto; }
+.bayes-activity details { font-size:.86em; margin:.45em 0; }
+.bayes-activity summary { color:var(--ba-accent); cursor:pointer; }
+@media (max-width:640px) { body:not(.reveal-viewport) .bayes-activity .ba-grid {grid-template-columns:1fr;} body:not(.reveal-viewport) .bayes-activity .ba-stats {grid-template-columns:1fr;} }
+</style>
+<div class="bayes-activity" id="ba-beta">
+  <div class="ba-grid">
+    <div>
+      <div class="ba-buttons" aria-label="Sample presets">
+        <button type="button" data-sample="6">2 / 6</button>
+        <button type="button" data-sample="57">19 / 57</button>
+      </div>
+      <label class="ba-control"><span>Prior shape a <output data-out="a">20</output></span><input data-param="a" type="range" min="1" max="40" value="20"></label>
+      <label class="ba-control"><span>Prior shape b <output data-out="b">1</output></span><input data-param="b" type="range" min="1" max="40" value="1"></label>
+      <div class="ba-buttons" aria-label="Prior presets">
+        <button type="button" data-prior="1,1">Uniform</button>
+        <button type="button" data-prior="5,5">Beta(5, 5)</button>
+        <button type="button" data-prior="20,1">Beta(20, 1)</button>
+      </div>
+      <label class="ba-control"><span>Monitored (n) <output data-out="n">6</output></span><input data-param="n" type="range" min="0" max="200" value="6"></label>
+      <label class="ba-control"><span>Survived (y) <output data-out="y">2</output></span><input data-param="y" type="range" min="0" max="6" value="2"></label>
+      <button type="button" data-reset="">Reset</button>
+    </div>
+    <div>
+      <div class="ba-key">
+        <span style="color:#C94326"><i style="border-top-style:dashed"></i>Prior</span>
+        <span style="color:#147C75"><i style="border-top-style:dotted"></i>Scaled likelihood</span>
+        <span style="color:#33658A"><i></i>Posterior</span>
+      </div>
+      <svg class="ba-chart" viewbox="0 0 540 310" role="img" aria-label="Prior, scaled likelihood and posterior densities plotted against winter survival"></svg>
+      <div class="ba-small">Likelihood rescaled to integrate to one. The density axis changes as you move the sliders.</div>
+    </div>
+  </div>
+  <div class="ba-stats" aria-live="polite">
+    <div class="ba-stat"><small>Posterior</small><strong data-stat="posterior"></strong></div>
+    <div class="ba-stat"><small>Posterior mean</small><strong data-stat="mean"></strong></div>
+    <div class="ba-stat"><small>Prior weight in mean</small><strong data-stat="weight"></strong></div>
+  </div>
+  <noscript>Enable JavaScript to explore the distributions interactively.</noscript>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('ba-beta');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = 'true';
+  const get = k => root.querySelector('[data-param="'+k+'"]');
+  const val = k => Number(get(k).value);
+  const set = (k,v) => { get(k).value = v; };
+  const logFact = [0];
+  for (let i=1;i<=300;i++) logFact.push(logFact[i-1]+Math.log(i));
+  // Positive integer shapes: exact log normalising constant. Handle endpoints analytically.
+  function density(x,a,b) {
+    if (x===0) return a===1?b:0;
+    if (x===1) return b===1?a:0;
+    return Math.exp(logFact[a+b-1]-logFact[a-1]-logFact[b-1]+(a-1)*Math.log(x)+(b-1)*Math.log1p(-x));
+  }
+  function draw() {
+    const a=val('a'), b=val('b'), n=val('n');
+    get('y').max=n; get('y').value=Math.min(n,val('y'));
+    const y=val('y'), A=a+y, B=b+n-y;
+    for (const k of ['a','b','n','y']) root.querySelector('[data-out="'+k+'"]').textContent=val(k);
+    root.querySelector('[data-stat=posterior]').textContent='Beta('+A+', '+B+')';
+    root.querySelector('[data-stat=mean]').textContent=(A/(A+B)).toFixed(3);
+    root.querySelector('[data-stat=weight]').textContent=(100*(a+b)/(a+b+n)).toFixed(1)+'%';
+    const rows=[[a,b,'#C94326','8 5'],[y+1,n-y+1,'#147C75','2 5'],[A,B,'#33658A','']];
+    const curves=rows.map(([aa,bb])=>Array.from({length:601},(_,i)=>density(i/600,aa,bb)));
+    const ymax=Math.max(...curves.flat())*1.10;
+    const px=x=>54+465*x, py=d=>263-244*d/ymax;
+    let markup='';
+    for (let i=0;i<=4;i++) {
+      const t=i/4;
+      markup+='<path d="M54 '+py(t*ymax)+' H519" stroke="#e2dde0" stroke-width="1"/>';
+      markup+='<text x="46" y="'+(py(t*ymax)+4)+'" text-anchor="end" font-size="13" fill="#435463">'+(t*ymax).toFixed(ymax<10?1:0)+'</text>';
+      markup+='<text x="'+px(t)+'" y="280" text-anchor="middle" font-size="13" fill="#435463">'+t.toFixed(2)+'</text>';
+    }
+    markup+='<path d="M54 19 V263 H519" stroke="#435463" fill="none"/>';
+    if(n>0) markup+='<path d="M'+px(y/n)+' 19 V263" stroke="#a8a8a8" stroke-dasharray="4 4"/>';
+    rows.forEach((r,j)=>{
+      const d=curves[j].map((v,i)=>(i?'L':'M')+px(i/600).toFixed(2)+','+py(v).toFixed(2)).join(' ');
+      markup+='<path d="'+d+'" stroke="'+r[2]+'" stroke-width="3" stroke-dasharray="'+r[3]+'" fill="none"/>';
+    });
+    markup+='<text x="285" y="302" text-anchor="middle" font-size="15" fill="#435463">Winter survival probability</text><text x="13" y="141" transform="rotate(-90 13 141)" text-anchor="middle" font-size="15" fill="#435463">Density</text>';
+    root.querySelector('svg').innerHTML=markup;
+  }
+  root.querySelectorAll('input').forEach(el=>el.addEventListener('input',draw));
+  root.querySelectorAll('[data-sample]').forEach(el=>el.addEventListener('click',()=>{const n=Number(el.dataset.sample);set('n',n);get('y').max=n;set('y',n/3);draw();}));
+  root.querySelectorAll('[data-prior]').forEach(el=>el.addEventListener('click',()=>{const [a,b]=el.dataset.prior.split(',').map(Number);set('a',a);set('b',b);draw();}));
+  root.querySelector('[data-reset]').addEventListener('click',()=>{set('a',20);set('b',1);set('n',6);get('y').max=6;set('y',2);draw();});
+  root.addEventListener('keydown',e=>{if(e.target.matches('input,button')) e.stopPropagation();});
+  draw();
+})();
+</script>
+<p><strong>Try it yourself.</strong> Start with Beta(20, 1) and 2/6. Predict what happens to the posterior before selecting 19/57. What happens when <span class="math inline">\(n=0\)</span>? Can you find two priors with the same mean but different weights?</p>
+</section>
+<section id="quiz-1-prior-weight" class="level2">
+<h2 class="anchored" data-anchor-id="quiz-1-prior-weight">Quiz 1 — Prior weight</h2>
+<p>With the same Beta(20, 1) prior, which data set gives the prior more weight in the posterior mean?</p>
+<div id="ba-weight" class="bayes-activity">
+  <div class="ba-quiz-options" role="group" aria-label="The same observed proportion">
+<label class="ba-option"><input type="radio" name="ba-weight" value="0"><span>2 survivors out of 6.</span></label>
+<label class="ba-option"><input type="radio" name="ba-weight" value="1"><span>19 survivors out of 57.</span></label>
+<label class="ba-option"><input type="radio" name="ba-weight" value="2"><span>Both give the prior the same weight.</span></label>
+  </div>
+  <div class="ba-buttons" style="margin-top:.55em"><button class="ba-primary" type="button" disabled="">Check answer</button></div>
+  <div class="ba-feedback" role="status" aria-live="polite"></div>
+</div>
+<script>
+(() => {
+  const root=document.getElementById('ba-weight');
+  if(!root || root.dataset.ready) return;
+  root.dataset.ready='true';
+  const button=root.querySelector('button'), feedback=root.querySelector('.ba-feedback');
+  root.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{button.disabled=false; feedback.textContent=''; feedback.removeAttribute('data-state');}));
+  button.addEventListener('click',()=>{
+    const selected=root.querySelector('input:checked');
+    if(!selected) return;
+    const correct=Number(selected.value)===0;
+    feedback.dataset.state=correct?'correct':'incorrect';
+    feedback.textContent=(correct?'Correct! ':'Not quite. ')+'The weight is 21/(21+n): about 78% for n=6 and 27% for n=57. The proportion is the same, but the sample size is not.';
+  });
+  root.addEventListener('keydown',e=>{if(e.target.matches('input,button')) e.stopPropagation();});
+})();
+</script>
+</section>
+<section id="quiz-2-parameterisation" class="level2">
+<h2 class="anchored" data-anchor-id="quiz-2-parameterisation">Quiz 2 — Parameterisation</h2>
+<p>A Normal(0, 10²) prior is placed on logit survival. What does it imply on the survival scale?</p>
+<div id="ba-scale" class="bayes-activity">
+  <div class="ba-quiz-options" role="group" aria-label="What does vague mean?">
+<label class="ba-option"><input type="radio" name="ba-scale" value="0"><span>An approximately uniform prior on survival.</span></label>
+<label class="ba-option"><input type="radio" name="ba-scale" value="1"><span>A strong concentration near 0 and 1.</span></label>
+<label class="ba-option"><input type="radio" name="ba-scale" value="2"><span>A strong concentration near 0.5.</span></label>
+  </div>
+  <div class="ba-buttons" style="margin-top:.55em"><button class="ba-primary" type="button" disabled="">Check answer</button></div>
+  <div class="ba-feedback" role="status" aria-live="polite"></div>
+</div>
+<script>
+(() => {
+  const root=document.getElementById('ba-scale');
+  if(!root || root.dataset.ready) return;
+  root.dataset.ready='true';
+  const button=root.querySelector('button'), feedback=root.querySelector('.ba-feedback');
+  root.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{button.disabled=false; feedback.textContent=''; feedback.removeAttribute('data-state');}));
+  button.addEventListener('click',()=>{
+    const selected=root.querySelector('input:checked');
+    if(!selected) return;
+    const correct=Number(selected.value)===1;
+    feedback.dataset.state=correct?'correct':'incorrect';
+    feedback.textContent=(correct?'Correct! ':'Not quite. ')+'The inverse logit maps large negative and positive values close to 0 and 1. A wide prior on one scale may be highly informative on another.';
+  });
+  root.addEventListener('keydown',e=>{if(e.target.matches('input,button')) e.stopPropagation();});
+})();
+</script>
+</section>
+<section id="quiz-3-prior-predictive-checks" class="level2">
+<h2 class="anchored" data-anchor-id="quiz-3-prior-predictive-checks">Quiz 3 — Prior predictive checks</h2>
+<p>Which procedure is a prior predictive check for our coypu study?</p>
+<div id="ba-predictive" class="bayes-activity">
+  <div class="ba-quiz-options" role="group" aria-label="Check the prior before fieldwork">
+<label class="ba-option"><input type="radio" name="ba-predictive" value="0"><span>Draw survival probabilities from the fitted posterior.</span></label>
+<label class="ba-option"><input type="radio" name="ba-predictive" value="1"><span>Draw survival probabilities from the prior only.</span></label>
+<label class="ba-option"><input type="radio" name="ba-predictive" value="2"><span>Draw survival probabilities from the prior, then simulate survivor counts conditional on them.</span></label>
+  </div>
+  <div class="ba-buttons" style="margin-top:.55em"><button class="ba-primary" type="button" disabled="">Check answer</button></div>
+  <div class="ba-feedback" role="status" aria-live="polite"></div>
+</div>
+<script>
+(() => {
+  const root=document.getElementById('ba-predictive');
+  if(!root || root.dataset.ready) return;
+  root.dataset.ready='true';
+  const button=root.querySelector('button'), feedback=root.querySelector('.ba-feedback');
+  root.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{button.disabled=false; feedback.textContent=''; feedback.removeAttribute('data-state');}));
+  button.addEventListener('click',()=>{
+    const selected=root.querySelector('input:checked');
+    if(!selected) return;
+    const correct=Number(selected.value)===2;
+    feedback.dataset.state=correct?'correct':'incorrect';
+    feedback.textContent=(correct?'Correct! ':'Not quite. ')+'A prior predictive check simulates observable data before conditioning on observed data. Inspect whether those counts are biologically plausible.';
+  });
+  root.addEventListener('keydown',e=>{if(e.target.matches('input,button')) e.stopPropagation();});
+})();
+</script>
+</section>
+<section id="your-turn-in-r" class="level2">
+<h2 class="anchored" data-anchor-id="your-turn-in-r">Your turn in R</h2>
+<p>Complete the two posterior shape parameters, then calculate the posterior mean and central 95% credible interval for the Beta(5, 5) prior and the 19/57 study.</p>
+<div class="bayes-activity" id="ba-r">
+  <label for="ba-r-code" class="ba-small">Editable R code (replace both NA values)</label>
+  <textarea id="ba-r-code" spellcheck="false" rows="9">a &lt;- 5; b &lt;- 5
+n &lt;- 57; y &lt;- 19
+A &lt;- NA
+B &lt;- NA
+c(mean = A / (A + B),
+  lower = qbeta(.025, A, B),
+  upper = qbeta(.975, A, B))</textarea>
+  <div class="ba-buttons" style="margin-top:.5em">
+    <button class="ba-primary" type="button" data-run="">Run &amp; check</button>
+    <button type="button" data-reset="">Reset code</button>
+    <span class="ba-small">First run loads R in your browser.</span>
+  </div>
+  <div class="ba-console" role="status" aria-live="polite">Ready. No results yet.</div>
+  <details><summary>Hint</summary>Update the first shape with the survivors and the second with the non-survivors.</details>
+  <details><summary>Show solution</summary><code>A &lt;- a + y</code><br><code>B &lt;- b + n - y</code></details>
+</div>
+<script>
+(() => {
+  const root=document.getElementById('ba-r');
+  if(!root || root.dataset.ready) return;
+  root.dataset.ready='true';
+  const editor=root.querySelector('textarea'), initial=editor.value;
+  const run=root.querySelector('[data-run]'), reset=root.querySelector('[data-reset]'), out=root.querySelector('.ba-console');
+  let session;
+  const openR=()=>session??=(async()=>{
+    const {WebR,ChannelType}=await import('https://webr.r-wasm.org/v0.5.7/webr.mjs');
+    const r=new WebR({channelType:ChannelType.PostMessage});
+    await r.init();
+    return r;
+  })().catch(error=>{session=undefined;throw error;});
+  let busy=false;
+  async function execute() {
+    if(busy) return;
+    busy=true; run.disabled=reset.disabled=editor.disabled=true;
+    out.textContent='Loading R / running your code…';
+    try {
+      const r=await openR();
+      const code=editor.value;
+      const shelter=await new r.Shelter();
+      let got, expected;
+      try {
+        const result=await shelter.evalR('local({\n'+code+'\n})');
+        got=await result.toArray();
+        const reference=await shelter.evalR('c(24/67, qbeta(c(.025,.975),24,43))');
+        expected=await reference.toArray();
+      } finally { await shelter.purge(); }
+      if(got.length!==3 || got.some(v=>typeof v!=='number'||!Number.isFinite(v))) {
+        out.textContent='Not quite. Return three finite numbers: posterior mean, lower and upper limits. Replace the NA values first.';
+      } else {
+        const good=got.every((v,i)=>Math.abs(v-expected[i])<0.0005);
+        out.textContent='mean      lower     upper\n'+got.map(v=>v.toFixed(5)).join('   ')+'\n'+(good?'Correct! You updated the prior with both survivors and non-survivors.':'Not quite. Check the two posterior shapes and the quantile probabilities.');
+      }
+    } catch (e) {
+      out.textContent='Could not complete the run: '+(e?.message||String(e))+'\nIf R did not load, check your connection and try again. You can also copy the code into RStudio.';
+    } finally {busy=false;run.disabled=reset.disabled=editor.disabled=false;}
+  }
+  run.addEventListener('click',execute);
+  reset.addEventListener('click',()=>{editor.value=initial;out.textContent='Ready. No results yet.';});
+  root.addEventListener('keydown',e=>{if(e.target.matches('textarea,input,button,summary')) e.stopPropagation();});
+})();
+</script>
+<p>The explorer and quizzes work entirely in your browser. The R exercise requires an internet connection to load <a href="https://docs.r-wasm.org/webr/latest/">webR</a> on the first run; no R installation or Shiny server is needed.</p>
+<p><a href="../slides/04-priors.html">Back to Lecture 4</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/oliviergimenez\.github\.io\/bayes-course-revamped\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

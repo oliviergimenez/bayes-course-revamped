@@ -1,35 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://oliviergimenez.github.io/bayes-course-revamped/slides/07-conclusions.html</loc>
-    <lastmod>2026-12-31T13:32:12.702Z</lastmod>
+    <loc>https://oliviergimenez.github.io/bayes-course-revamped/interactive/index.html</loc>
+    <lastmod>2027-01-01T09:55:42.675Z</lastmod>
   </url>
   <url>
-    <loc>https://oliviergimenez.github.io/bayes-course-revamped/slides/05-regression.html</loc>
-    <lastmod>2026-12-31T13:33:31.669Z</lastmod>
+    <loc>https://oliviergimenez.github.io/bayes-course-revamped/slides/06-glms.html</loc>
+    <lastmod>2026-12-31T13:34:11.401Z</lastmod>
   </url>
   <url>
-    <loc>https://oliviergimenez.github.io/bayes-course-revamped/slides/03-implementation.html</loc>
-    <lastmod>2026-12-31T13:33:03.599Z</lastmod>
-  </url>
-  <url>
-    <loc>https://oliviergimenez.github.io/bayes-course-revamped/slides/01-principles.html</loc>
-    <lastmod>2026-12-31T13:32:44.379Z</lastmod>
-  </url>
-  <url>
-    <loc>https://oliviergimenez.github.io/bayes-course-revamped/index.html</loc>
-    <lastmod>2026-12-31T11:37:07.309Z</lastmod>
+    <loc>https://oliviergimenez.github.io/bayes-course-revamped/slides/04-priors.html</loc>
+    <lastmod>2027-01-01T09:55:42.676Z</lastmod>
   </url>
   <url>
     <loc>https://oliviergimenez.github.io/bayes-course-revamped/slides/02-mcmc.html</loc>
     <lastmod>2026-12-31T13:32:52.628Z</lastmod>
   </url>
   <url>
-    <loc>https://oliviergimenez.github.io/bayes-course-revamped/slides/04-priors.html</loc>
-    <lastmod>2026-12-31T13:33:16.538Z</lastmod>
+    <loc>https://oliviergimenez.github.io/bayes-course-revamped/index.html</loc>
+    <lastmod>2026-12-31T11:37:07.309Z</lastmod>
   </url>
   <url>
-    <loc>https://oliviergimenez.github.io/bayes-course-revamped/slides/06-glms.html</loc>
-    <lastmod>2026-12-31T13:34:11.401Z</lastmod>
+    <loc>https://oliviergimenez.github.io/bayes-course-revamped/slides/01-principles.html</loc>
+    <lastmod>2026-12-31T13:32:44.379Z</lastmod>
+  </url>
+  <url>
+    <loc>https://oliviergimenez.github.io/bayes-course-revamped/slides/03-implementation.html</loc>
+    <lastmod>2026-12-31T13:33:03.599Z</lastmod>
+  </url>
+  <url>
+    <loc>https://oliviergimenez.github.io/bayes-course-revamped/slides/05-regression.html</loc>
+    <lastmod>2026-12-31T13:33:31.669Z</lastmod>
+  </url>
+  <url>
+    <loc>https://oliviergimenez.github.io/bayes-course-revamped/slides/07-conclusions.html</loc>
+    <lastmod>2026-12-31T13:32:12.702Z</lastmod>
   </url>
 </urlset>
