@@ -4,6 +4,7 @@ project:
   render:
     - index.qmd
     - slides/*.qmd
+    - interactive/index.qmd
   resources:
     - scripts/
 
@@ -59,6 +60,10 @@ website:
             href: scripts/06-glms.R
           - text: "7. Conclusions"
             href: scripts/07-conclusions.R
+
+      - text: "Interactive lab"
+        icon: sliders
+        href: interactive/index.qmd
 
       - text: "Book"
         icon: book
