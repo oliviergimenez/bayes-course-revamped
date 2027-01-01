@@ -61,10 +61,6 @@ website:
           - text: "7. Conclusions"
             href: scripts/07-conclusions.R
 
-      - text: "Interactive lab"
-        icon: sliders
-        href: interactive/index.qmd
-
       - text: "Book"
         icon: book
         href: https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/
